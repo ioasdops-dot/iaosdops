@@ -479,6 +479,138 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 .vh-car{background:#fff;border-radius:18px;padding:14px;box-shadow:0 1px 8px rgba(0,0,0,.06)}.vh-ct{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.vh-ct b{font-size:21px}.vh-ct span{font-size:13px;font-weight:900;padding:4px 11px;border-radius:99px}
 .vh-cm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.vh-cm div{background:#F5F6F8;border-radius:12px;padding:8px 4px;text-align:center}.vh-cm small{display:block;color:var(--mut);font-weight:700;font-size:12px}.vh-cm b{font-size:16px}
 .vh-car details{margin:6px 0}.vh-car summary{cursor:pointer;font-weight:800;font-size:14px;padding:8px 2px;color:#34507A}.vh-tb{width:100%;border-collapse:collapse;font-size:13px}.vh-tb th{background:#EEF2F7;padding:6px 4px}.vh-tb td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:center}.vh-tb td.l{text-align:left}.vh-tb i{font-style:normal;color:var(--mut);font-size:12px}.vh-one{width:100%;margin-top:6px}
+#p-es{--teal:#00A99D;--teal2:#007A72;--navy:#1B3A6B;--g0:#FAFBFC;--g1:#F3F5F7;--g2:#E8EAED;--g3:#CDD1D6;--g4:#7C8894;--g5:#525E6C;--g6:#3A4250;--g7:#1E2530;--danger:#D94040;--success:#1A9E75;--warn:#C57C00;--purple:#6B4FA0}
+#p-es .es-wrap,#p-es .es-rpt{box-sizing:border-box}
+#p-es .wl-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 13px;background:#fff;border-bottom:1px solid var(--g2)}
+#p-es .wl-bar select,#p-es .wl-bar input[type=date]{padding:7px 8px;border:1px solid var(--g3);border-radius:8px;font-size:13.5px;background:#fff;font-weight:700;color:var(--g7)}
+#p-es .wl-btn{padding:8px 13px;border:none;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;background:var(--g2);color:var(--g7)}
+#p-es .wl-btn.pri{background:var(--teal);color:#fff}
+#p-es .wl-btn.warn{background:#fee2e2;color:#b91c1c}
+#p-es .wl-btn.sm{padding:5px 9px;font-size:12px}
+#p-es .wl-btn[disabled]{opacity:.45;cursor:default}
+#p-es .wl-chip{padding:7px 12px;border-radius:20px;border:1.5px solid var(--g3);background:#fff;font-size:13px;font-weight:800;color:var(--g6);cursor:pointer}
+#p-es .wl-chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+#p-es .wl-chip b{font-weight:800;margin-left:3px;opacity:.85}
+#p-es .wl-warn{margin:10px 13px 0;padding:9px 12px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:12.5px;font-weight:700;line-height:1.5}
+#p-es .es-wrap{padding:10px 13px}
+#p-es .es-rpt{background:#fff;border:1px solid var(--g3);border-radius:10px;padding:16px 18px;color:#111}
+#p-es .es-t{font-size:22px;font-weight:900;color:var(--g7);margin:0}
+#p-es .es-ts{font-size:13px;font-weight:700;color:var(--g4);margin:2px 0 12px}
+#p-es .es-flt{background:#fff;border-bottom:1px solid var(--g2);padding:8px 13px;display:flex;flex-direction:column;gap:8px}
+#p-es .es-fr{display:flex;flex-wrap:wrap;gap:6px}
+#p-es .es-kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 6px}
+#p-es .es-kp div{background:#fff;border:1px solid var(--g2);border-radius:10px;padding:10px 6px;text-align:center}
+#p-es .es-kp span{display:block;font-size:13px;font-weight:800;color:var(--g5)}
+#p-es .es-kp b{font-size:26px;font-weight:900;color:var(--g7)}
+#p-es .es-kp b small{font-size:12px;color:var(--g4);margin-left:1px}
+#p-es .es-h{font-size:16px;font-weight:900;color:var(--g7);margin:20px 0 8px}
+#p-es .es-h small{font-size:12px;font-weight:700;color:var(--g4)}
+#p-es .es-svg{width:100%;height:auto;display:block}
+#p-es .es-cmp{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+#p-es .es-dl{font-size:13px;font-weight:800;padding:5px 10px;border-radius:14px;background:var(--g1);color:var(--g5)}
+#p-es .es-dl.up{background:#FDECEA;color:#B42318}
+#p-es .es-dl.dn{background:#E6F0FF;color:#1D4ED8}
+#p-es .es-ins{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px 12px}
+#p-es .es-ins li{display:flex;gap:10px;font-size:14px;line-height:1.55;color:var(--g7);padding:9px 12px;background:#F7FAF9;border-left:4px solid var(--teal);border-radius:6px;font-weight:600}
+#p-es .es-ins li em{font-style:normal;font-weight:900;color:#0F766E;flex:none;width:88px}
+#p-es .es-ins li span{flex:1;min-width:0}
+#p-es .es-ins b{font-weight:900}
+#p-es .es-grid{display:grid;grid-template-columns:1fr;gap:0 28px}
+#p-es .es-cell{min-width:0}
+#p-es .es-dn{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#p-es .es-dsvg{width:150px;height:150px;flex:none}
+#p-es .es-dlg{flex:1;min-width:190px}
+#p-es .es-dlg div{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:var(--g7);padding:4px 0}
+#p-es .es-dlg i{width:12px;height:12px;border-radius:3px;flex:none}
+#p-es .es-dlg span{flex:1}
+#p-es .es-dlg b{font-weight:900}
+#p-es .es-dlg em{font-style:normal;color:var(--g4);width:46px;text-align:right}
+#p-es .es-hb{display:flex;flex-direction:column;gap:7px}
+#p-es .es-hr{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--g7)}
+#p-es .es-hr>span{width:44px;flex:none;white-space:nowrap}
+#p-es .es-hr>b{width:44px;text-align:right;flex:none;font-weight:900}
+#p-es .es-ht{flex:1;position:relative;height:18px;background:var(--g1);border-radius:6px;overflow:visible}
+#p-es .es-ht i{display:block;height:100%;border-radius:6px}
+#p-es .es-ht u{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed #475569}
+#p-es .es-hm{border-collapse:separate;border-spacing:2px;width:100%;font-size:11.5px;font-weight:800}
+#p-es .es-hm th{font-size:11px;color:var(--g5);padding:3px 0;text-align:center;white-space:nowrap}
+#p-es .es-hm td{text-align:center;padding:7px 0;border-radius:4px;min-width:22px}
+#p-es .es-sc{overflow-x:auto}
+#p-es .es-tb{width:100%;border-collapse:collapse;font-size:14px}
+#p-es .es-tb th{font-size:12.5px;color:var(--g5);padding:8px 5px;border-bottom:1.5px solid var(--g3);text-align:center;white-space:nowrap}
+#p-es .es-tb td{padding:9px 5px;border-bottom:1px solid var(--g1);text-align:center;white-space:nowrap;font-weight:700;color:var(--g7)}
+#p-es .es-tb td.z{color:#C3CAD6}
+#p-es .es-tb tr.es-tot td{background:var(--g1);border-top:1.5px solid var(--g3)}
+#p-es .es-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:700;color:var(--g5);margin-top:6px}
+#p-es .es-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#p-es .es-dw{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end}
+#p-es .es-dw>div{text-align:center}
+#p-es .es-dw b{display:block;font-size:13px;font-weight:900;color:var(--g7);margin-bottom:3px}
+#p-es .es-col{height:90px;background:var(--g1);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
+#p-es .es-col i{display:block;width:100%;background:var(--teal)}
+#p-es .es-dw span{display:block;font-size:13px;font-weight:800;color:var(--g5);margin-top:4px}
+@media(max-width:600px){#p-es .es-kp{grid-template-columns:repeat(2,minmax(0,1fr))}#p-es .es-kp div:last-child{grid-column:1/-1}#p-es .es-kp b{font-size:24px}}
+#p-es .es-note{font-size:12px;color:var(--g4);line-height:1.5;margin-top:16px}
+#p-es .ec-grid{display:grid;grid-template-columns:1fr;gap:12px}
+#p-es .ec{position:relative;overflow:hidden;background:linear-gradient(150deg,#FFFFFF 0%,#F1F8F7 100%);border:1px solid #D5E6E3;border-radius:16px;padding:14px 16px 14px;color:#1B2A44;box-shadow:0 3px 10px rgba(31,143,106,.08);min-width:0}
+#p-es .ec:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.16),transparent 70%)}
+#p-es .ec-h{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+#p-es .ec-h i{font-style:normal;font-size:18px}
+#p-es .ec-h span{font-size:14px;font-weight:900;color:#4B6A66;letter-spacing:.2px}
+#p-es .ec-h u{margin-left:auto;text-decoration:none;font-size:12px;font-weight:900;color:#0F766E;background:#DDF3EF;border:1px solid #B5E3DB;padding:3px 9px;border-radius:12px;white-space:nowrap}
+#p-es .ec-big{font-size:38px;font-weight:900;line-height:1.15;margin:8px 0 2px;color:#12304F;letter-spacing:-.5px;position:relative;z-index:1}
+#p-es .ec-big small{font-size:16px;font-weight:800;color:#6B7C93;margin-left:4px}
+#p-es .ec-sub{font-size:13.5px;font-weight:600;line-height:1.5;color:#475569;position:relative;z-index:1}
+#p-es .ec-sub b{color:#12304F;font-weight:900}
+#p-es .ec-sub em{font-style:normal;color:#B45309;font-weight:800}
+#p-es .ec-vis{margin-top:12px;position:relative;z-index:1}
+#p-es .ec-seg{display:flex;height:12px;border-radius:7px;overflow:hidden;background:#E3ECEA;gap:2px}
+#p-es .ec-seg i{display:block;height:100%}
+#p-es .ec-lg{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:8px;font-size:12px;font-weight:700;color:#475569}
+#p-es .ec-lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+#p-es .ec-bars{display:flex;align-items:flex-end;gap:4px;height:84px}
+#p-es .ec-bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+#p-es .ec-bars i{display:block;width:100%;border-radius:4px 4px 0 0;background:#C5D6E6}
+#p-es .ec-bars i.hi{background:#34B8A0}
+#p-es .ec-bars i.lo{background:#F6C453}
+#p-es .ec-bars em{font-style:normal;font-size:11px;font-weight:800;color:#6B7C93;margin-top:4px;height:13px;line-height:13px;white-space:nowrap}
+#p-es .ec-bars>div{height:100%;display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);justify-items:center}
+#p-es .ec-bars>div i{width:70%;max-width:26px}
+#p-es .ec-bars>div i{align-self:end}
+#p-es .ec-dv>div,#p-es .ec-cp>div{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:14px;font-weight:800}
+#p-es .ec-dv span,#p-es .ec-cp span{width:46px;flex:none;color:#475569}
+#p-es .ec-dt{flex:1;height:12px;border-radius:7px;background:#E3ECEA;overflow:hidden}
+#p-es .ec-dt i{display:block;height:100%;border-radius:7px}
+#p-es .ec-dt i.up{background:linear-gradient(90deg,#F5B041,#F8D27A)}
+#p-es .ec-dt i.dn{background:linear-gradient(90deg,#6EA8F0,#9CC4F7)}
+#p-es .ec-dt i.mid{background:#94A3B8}
+#p-es .ec-dv b,#p-es .ec-cp b{width:74px;text-align:right;flex:none}
+#p-es .ec-dv b.up{color:#B45309}
+#p-es .ec-dv b.dn{color:#2563EB}
+#p-es .ec-cp b{width:52px;color:#12304F}
+#p-es .ec-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#p-es .ec-two>div{background:#fff;border:1px solid #DCE8E6;border-radius:10px;padding:8px 10px}
+#p-es .ec-two em{display:block;font-style:normal;font-size:12px;font-weight:700;color:#6B7C93}
+#p-es .ec-two b{font-size:22px;font-weight:900}
+#p-es .ec-strip{position:relative;height:46px;margin:6px 4px 0;background:linear-gradient(#D3E0DE,#D3E0DE) center/100% 3px no-repeat}
+#p-es .ec-strip s{position:absolute;top:50%;transform:translate(-50%,-50%);width:23px;height:23px;border-radius:50%;background:#B9CEE4;color:#12304F;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#p-es .ec-strip s.hi{background:#F28B82;color:#fff}
+#p-es .ec-strip s.lo{background:#7DB2F2;color:#fff}
+#p-es .ec-strip u{position:absolute;top:2px;bottom:2px;border-left:2px dashed #14B8A6;text-decoration:none}
+#p-es .ec-ring{width:84px;height:84px;display:block}
+#p-es .ec-fn{font-size:12px;font-weight:600;color:#6B7C93;margin-top:8px;line-height:1.4}
+#p-es .ec-mute .ec-big{color:#9AA8BA;text-shadow:none}
+#p-es .ec-note{font-size:12px;color:var(--g4);margin-top:10px;font-weight:600}
+@media(min-width:760px){#p-es .ec-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1150px){#p-es .ec-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1700px){#p-es .ec-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){#p-es .ec-big{font-size:34px}}
+@media(min-width:768px){}
+@media(min-width:900px){#p-es .es-grid{grid-template-columns:1fr 1fr}
+#p-es .es-ins{grid-template-columns:1fr 1fr}}
+@media(min-width:1500px){#p-es .es-grid{grid-template-columns:1fr 1fr 1fr}
+#p-es .es-ins{grid-template-columns:1fr 1fr 1fr}
+#p-es .es-kp b{font-size:30px}}
 </style>
 </head>
 <body>
@@ -532,6 +664,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Gen29p8bEbT5FwoQzgJnxg_tduW0wMZ';
     <button data-t="oh" role="tab" style="display:none">인사발령</button>
     <button data-t="aw" role="tab" style="display:none">포상</button>
     <button data-t="fi" role="tab" style="display:none">FIELD ISSUE</button>
+    <button data-t="es" role="tab" style="display:none">근태 통계</button>
     <button data-t="pk" role="tab">주차 현황</button>
     <button data-t="dc" role="tab">출국장 혼잡도</button>
     <button data-t="tr" role="tab">교통정보</button>
@@ -575,6 +708,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Gen29p8bEbT5FwoQzgJnxg_tduW0wMZ';
   <section class="pane" id="p-oh"></section>
   <section class="pane" id="p-aw"></section>
   <section class="pane" id="p-fi"></section>
+  <section class="pane" id="p-es"></section>
   <section class="pane" id="p-mn"></section>
 </div>
 
@@ -774,12 +908,12 @@ var AT_GRP={id:'ALL',short:'그룹',name:'그룹 소속 관리자',color:'#6B728
 function admCanUse(){return state.role==='master'||state.role==='admin';}
 /* 기능 권한: 직급 기본값 + 개인 지정 (최고관리자가 관리 탭에서 지정) */
 var FEATS=[['now','현황판'],['div','사업부'],['at','근태'],['sp','특별근무'],['sc','일정'],['lb','자료실'],['stat','통계'],['vh','차량'],['fc','청결예보'],['px','여객'],['hr','인사·파견'],['ab','비정상상황'],['rep','리포트'],['sum','종합'],['rec','내역'],['ins','현장점검'],['wh','창고'],['en','교육·공지']];
-function featOk(k){ if(k==='mn'||k==='oh'||k==='aw'||k==='fi') return state.role==='master'; if((k==='sum'||k==='rec'||k==='ins'||k==='wh'||k==='en'||k==='ab'||k==='hr'||k==='pk'||k==='dc'||k==='tr'||k==='fa'||k==='eq'||k==='sv')&&(state.role==='master'||state.role==='group_viewer')) return true; return !state.feats||state.feats.indexOf(k)>=0; }
+function featOk(k){ if(k==='mn'||k==='oh'||k==='aw'||k==='fi'||k==='es') return state.role==='master'; if((k==='sum'||k==='rec'||k==='ins'||k==='wh'||k==='en'||k==='ab'||k==='hr'||k==='pk'||k==='dc'||k==='tr'||k==='fa'||k==='eq'||k==='sv')&&(state.role==='master'||state.role==='group_viewer')) return true; return !state.feats||state.feats.indexOf(k)>=0; }
 function applyFeats(){
   document.querySelectorAll('.tabs button').forEach(function(b){ var k=b.dataset.t; if(k==='adm') return; b.style.display=featOk(k)?'':'none'; });
   if(!featOk(state.tab)){ var f=FEATS.filter(function(x){return featOk(x[0]);})[0]; state.tab=f?f[0]:'now'; }
   document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===state.tab); });
-  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','adm'].forEach(function(k){ var e=$('p-'+k); if(e) e.classList.toggle('on',k===state.tab); });
+  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','es','adm'].forEach(function(k){ var e=$('p-'+k); if(e) e.classList.toggle('on',k===state.tab); });
 }
 function atCanEdit(){return state.role==='master'||(state.role==='admin'&&state.myDiv==='ALL');}
 function atIsGroupMe(){return state.role!=='group_viewer'&&state.role!=='group_staff'&&(state.myDiv==='ALL'||state.role==='master');}
@@ -1652,6 +1786,393 @@ function fgReportX(){ var rows=fgRows(), by={},fl={};
   b+='<h3>2. 층별 건수</h3><table><tr><th>층'+ds.map(function(d){return '<th>'+esc(d.short);}).join('')+'<th>합계</tr>'+(fls.length?fls.map(function(f){var sm=0;return '<tr><td class="t">'+esc(f)+ds.map(function(d){var n=fl[f][d.id]||0;sm+=n;return '<td>'+(n||'-');}).join('')+'<td>'+sm+'</tr>';}).join(''):'<tr><td colspan="'+(ds.length+2)+'">이슈 없음</tr>')+'</table>';
   b+='<h3>3. 이슈 내역 ('+rows.length+'건)</h3><table><tr><th>일시<th>사업부<th>층<th>구분<th>긴급<th>내용<th>처리결과</tr>'+(rows.length?rows.slice(0,300).map(function(r){var t=fgKst(r.created_at);return '<tr><td>'+t.md+' '+t.hm+'<td>'+esc(divById(r.division_id).short)+'<td>'+esc(r.floor)+'<td>'+(fgZ(r.zone)||'-')+'<td>'+(r.urgency==='긴급'?'긴급':'')+'<td style="text-align:left">'+esc(r.content||'')+'<td style="text-align:left">'+esc(r.result||'')+'</tr>';}).join(''):'<tr><td colspan="7">이슈 없음</tr>')+'</table>';
   repWin('환경미화운영그룹 FIELD ISSUE 보고서 (대외비)',(FG.from===FG.to?FG.from:FG.from+' ~ '+FG.to)+' · '+(FG.div==='ALL'?'통합':divById(FG.div).short),b); }
+
+/* ---------- 근태 통계 (master 전용, TOPS 근태 통계 공용 코드) ---------- */
+/* ===== 월별 근태 통계 (ERP 근태 신청 승인분: erp_leave 기준 · 관리자/마스터) ===== */
+var ES={year:null,month:0,shift:'all',loading:false,err:'',rows:null,emps:{},gen:{},years:[]}; var FES={div:'ALL',raw:null};
+var ES_CATS=[['연차','#1F8F6A'],['반차','#3B82F6'],['병가','#C0392B'],['보건휴가','#8B5CF6'],['건강검진','#F59E0B'],['경조·기타','#94A3B8']];
+function esCat(c){ c=String(c||''); return /창립/.test(c)?'창립기념일':/년차|연차/.test(c)?'연차':/반차/.test(c)?'반차':/병가/.test(c)?'병가':/보건휴가/.test(c)?'보건휴가':/건강검진/.test(c)?'건강검진':'경조·기타'; }
+function esCan(){ return state.role==='master'; }
+function esN(v,dash){ v=Number(v)||0; if(!v) return dash===false?'0':'-'; return (Math.round(v*10)/10).toLocaleString('ko-KR'); }
+function esR1(v){ return Math.round((Number(v)||0)*10)/10; }
+function esRender(){ var el=document.getElementById('esBody'); if(el) el.innerHTML=esView(); }
+function esToday(){ return new Date(Date.now()+9*3600000).toISOString().slice(0,10); }
+async function esLoad(force){
+  if(!esCan()) return;
+  ES.loading=true; ES.err=''; esRender();
+  try{
+    if(force||!FES.raw){ FES.raw=await rpc('group_es_data',{}); }
+    esApplyDiv();
+  }catch(err){ console.error(err); ES.err=(err&&err.message)||'불러오기에 실패했습니다'; }
+  ES.loading=false; esRender();
+}
+function esApplyDiv(){
+  var raw=FES.raw||{rows:[],emps:[],gen:[]}, d=FES.div;
+  ES.rows=(raw.rows||[]).filter(function(x){ return d==='ALL'||x.division_id===d; });
+  ES.emps={}; (raw.emps||[]).forEach(function(x){ if(d==='ALL'||x.division_id===d) ES.emps[x.emp_no]=x; });
+  ES.gen={}; (raw.gen||[]).forEach(function(x){ if(x.gender&&ES.emps[x.emp_no]) ES.gen[x.emp_no]=x.gender; });
+  var ys={}; ES.rows.forEach(function(x){ ys[String(x.start_date).slice(0,4)]=1; });
+  ES.years=Object.keys(ys).sort();
+  if(!ES.year||ES.years.indexOf(ES.year)<0) ES.year=ES.years.length?ES.years[ES.years.length-1]:String(new Date().getFullYear());
+}
+function esDivName(){ return FES.div==='ALL'?'환경미화운영그룹 통합':divById(FES.div).name; }
+function wlEsc(s){ return esc(s); }
+async function dlSaveWorkbook(wb,name){ XLSX.writeFile(wb,name); }
+function esSetYear(y){ ES.year=y; esRender(); }
+function esSetMonth(m){ ES.month=m; esRender(); }
+function esSetShift(k){ ES.shift=k; esRender(); }
+function esZ(){ var o={n:0,sum:0}; ES_CATS.forEach(function(c){ o[c[0]]=0; }); return o; }
+function esDim(Y,m){ return new Date(Number(Y),m,0).getDate(); }
+// 기간(연/월)과 오늘 중 빠른 날까지가 '집계 기간'
+function esPeriod(Y,mo){
+  var a=mo?Y+'-'+String(mo).padStart(2,'0')+'-01':Y+'-01-01', b=mo?Y+'-'+String(mo).padStart(2,'0')+'-'+String(esDim(Y,mo)).padStart(2,'0'):Y+'-12-31', t=esToday();
+  if(t<a) b=a; else if(t<b) b=t;
+  return {a:a,b:b,days:Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)+1};
+}
+// 환산 재직 인원: 기간 중 실제 재직한 일수 ÷ 기간 일수 (중도 이동·퇴사·입사 반영)
+function esFte(Y,mo){
+  var P=esPeriod(Y,mo), hc={}, g={'여':0,'남':0,'?':0}, tot=0;
+  Object.keys(ES.emps).forEach(function(k){
+    var e=ES.emps[k], s=e.start_date&&e.start_date>P.a?e.start_date:P.a, f=e.resign_date&&e.resign_date<P.b?e.resign_date:P.b;
+    if(f<s) return;
+    var fr=(Math.round((new Date(f+'T00:00:00')-new Date(s+'T00:00:00'))/86400000)+1)/P.days; if(fr>1) fr=1;
+    hc[e.team]=(hc[e.team]||0)+fr; tot+=fr; g[ES.gen[k]||'?']+=fr;
+  });
+  return {hc:hc,tot:tot,g:g,P:P};
+}
+function esAgg(Y,mo){
+  var M=[],T={},D=[0,0,0,0,0,0,0],P={},all=esZ(),i,Dd=[],GM={'여':[],'남':[]},GY={'여':0,'남':0,'?':0},fd=0;
+  for(i=0;i<12;i++){ M.push(esZ()); GM['여'].push(0); GM['남'].push(0); }
+  for(i=0;i<31;i++) Dd.push(esZ());
+  (ES.rows||[]).forEach(function(x){
+    var sd=String(x.start_date); if(sd.slice(0,4)!==Y) return;
+    var m=parseInt(sd.slice(5,7),10); if(mo&&m!==mo) return;
+    var ws=String(x.work_shift||''); if(ES.shift!=='all'&&ws.indexOf(ES.shift)<0) return;
+    var cat=esCat(x.att_code), d=Number(x.days)||1;
+    if(cat==='창립기념일'){ fd+=d; return; }
+    var e=ES.emps[x.emp_no]||{}, tm=e.team||'기타', gd=ES.gen[x.emp_no]||'?';
+    var o=M[m-1]; o[cat]+=d; o.sum+=d; o.n++;
+    var dd=Dd[parseInt(sd.slice(8,10),10)-1]; if(dd){ dd[cat]+=d; dd.sum+=d; }
+    all[cat]+=d; all.sum+=d; all.n++;
+    var t=T[tm]||(T[tm]=esZ()); t[cat]+=d; t.sum+=d; t.n++;
+    D[new Date(sd+'T00:00:00').getDay()]+=d;
+    if(cat==='연차'){ GY[gd]+=d; if(GM[gd]) GM[gd][m-1]+=d; }
+    var p=P[x.emp_no]||(P[x.emp_no]={name:x.name||e.name,team:tm,y:0,h:0,b:0,s:0,g:gd}); p.s+=d;
+    if(cat==='연차') p.y+=d; else if(cat==='반차') p.h+=d; else if(cat==='병가') p.b+=d;
+  });
+  var fte=esFte(Y,mo), act=[];
+  Object.keys(ES.emps).forEach(function(k){ var e=ES.emps[k]; if(!e.resign_date) act.push(k); });
+  return {M:M,T:T,D:D,P:P,all:all,hc:fte.hc,fte:fte,act:act,Dd:Dd,GM:GM,GY:GY,fd:fd};
+}
+function esTeamOrder(a,b){ var x=parseInt(a),y=parseInt(b); if(isNaN(x)&&isNaN(y)) return String(a).localeCompare(String(b),'ko'); if(isNaN(x)) return 1; if(isNaN(y)) return -1; return x-y; }
+function esPct(a,b){ return b?Math.round((a-b)/b*1000)/10:null; }
+function esSg(p){ return (p>0?'+':'')+(Math.round(p*10)/10).toLocaleString('ko-KR')+'%'; }
+function esDelta(a,b,label){
+  var p=esPct(a,b); if(p===null) return '<span class="es-dl z">'+label+' 자료 없음</span>';
+  var cl=p>0?'up':p<0?'dn':'z'; return '<span class="es-dl '+cl+'">'+label+' '+(p>0?'▲ ':p<0?'▼ ':'')+Math.abs(p).toLocaleString('ko-KR')+'%</span>';
+}
+var ES_TEAMS10=/^([1-9]|10)팀$/;
+// ── 분석 문장 ──
+function esInsights(d,Y,mo){
+  var out=[], a=d.all, fte=d.fte, n=fte.tot, isM=mo>0, P=fte.P, I=function(l,t){ out.push([l,t]); };
+  var dn=['일','월','화','수','목','금','토'];
+  var yb=a['연차']+a['반차']*1;
+  if(a.sum>0&&n>0) I('총괄','합계 <b>'+esN(a.sum,false)+'일</b> (연차 '+esN(a['연차'],false)+' · 반차 '+esN(a['반차'],false)+' · 병가 '+esN(a['병가'],false)+') · 재직 환산 <b>'+esN(n,false)+'명</b> 기준 1인당 <b>'+esR1(a.sum/n).toLocaleString('ko-KR')+'일</b>, 이 중 연차는 '+esR1(a['연차']/n).toLocaleString('ko-KR')+'일');
+  if(!isM){
+    var ms=d.M.map(function(o){return o.sum;}), nz=ms.filter(function(v){return v>0;});
+    if(nz.length>=3){ var avg=nz.reduce(function(x,y){return x+y;},0)/nz.length, sd=Math.sqrt(nz.reduce(function(x,y){return x+(y-avg)*(y-avg);},0)/nz.length), mxI=ms.indexOf(Math.max.apply(null,ms)), mnV=Math.min.apply(null,nz), mnI=ms.indexOf(mnV);
+      var hi=[]; ms.forEach(function(v,i){ if(v>avg+sd) hi.push((i+1)+'월'); });
+      I('월별 흐름','월평균 <b>'+esN(avg)+'일</b> · 가장 많은 달 <b>'+(mxI+1)+'월('+esN(ms[mxI])+'일)</b> · 가장 적은 달 <b>'+(mnI+1)+'월('+esN(mnV)+'일)</b>'+(hi.length?' · 평균+표준편차를 넘은 달: <b>'+hi.join(', ')+'</b>':'')+(P.b<Y+'-12-31'?' (이미 승인된 예정 휴가 포함)':'')); }
+    // 시즌(10~12월, 김장철) — 하루 평균 연차로 비교
+    var rate=function(m){ var t=esToday(), st=Y+'-'+String(m).padStart(2,'0')+'-01'; if(t<st) return null; return d.M[m-1]['연차']/esDim(Y,m); };
+    var base=[],bi; for(bi=1;bi<=9;bi++){ var rr=rate(bi); if(rr!==null&&d.M[bi-1]['연차']>0) base.push(rr); }
+    if(base.length>=4){ var bavg=base.reduce(function(x,y){return x+y;},0)/base.length, parts=[];
+      [10,11,12].forEach(function(m){ var r2=rate(m); if(r2!==null&&d.M[m-1]['연차']>0) parts.push('<b>'+m+'월</b> 하루 '+esR1(r2).toLocaleString('ko-KR')+'일('+esSg(esPct(r2,bavg))+')'); });
+      if(parts.length) I('연차 시즌(10~12월)','하루 평균 연차 사용량을 1~9월 평균(<b>'+esR1(bavg).toLocaleString('ko-KR')+'일</b>)과 비교하면 '+parts.join(' · ')+'. 11월 전후는 김장철과 겹치는 시기로, 가을·겨울 연차 증가분이 여기에 해당함'); }
+    // 성별 시즌
+    var gF=d.GM['여'],gM=d.GM['남'], nF=fte.g['여'],nM=fte.g['남'];
+    if(nF>0&&nM>0&&(d.GY['여']+d.GY['남'])>0){
+      var pf=d.GY['여']/nF, pm=d.GY['남']/nM, fb=0,mb=0,cb=0; for(bi=1;bi<=9;bi++){ if(d.M[bi-1]['연차']>0){ fb+=gF[bi-1]; mb+=gM[bi-1]; cb++; } }
+      var s2='';
+      if(cb>=4){ var fN=(gF[10]||0)/nF, mN=(gM[10]||0)/nM, fA=fb/cb/nF, mA=mb/cb/nM;
+        if((gF[10]||gM[10])&&rate(11)!==null&&fA>0&&mA>0) s2=' · 11월 1인당 연차는 여성 <b>'+esR1(fN).toLocaleString('ko-KR')+'일</b>(1~9월 월평균 '+esR1(fA).toLocaleString('ko-KR')+'일, '+esSg(esPct(fN,fA))+'), 남성 <b>'+esR1(mN).toLocaleString('ko-KR')+'일</b>(월평균 '+esR1(mA).toLocaleString('ko-KR')+'일, '+esSg(esPct(mN,mA))+')'; }
+      I('성별','재직 환산 여성 <b>'+esN(nF,false)+'명('+Math.round(nF/(nF+nM)*100)+'%)</b> · 남성 <b>'+esN(nM,false)+'명</b> · 기간 내 1인당 연차 여성 <b>'+esR1(pf).toLocaleString('ko-KR')+'일</b> / 남성 <b>'+esR1(pm).toLocaleString('ko-KR')+'일</b>'+s2); }
+  } else {
+    var ddv=d.Dd.map(function(o){return o.sum;}), mxd=Math.max.apply(null,ddv);
+    if(mxd>0){ var di=ddv.indexOf(mxd); I('집중일','휴가 시작이 가장 몰린 날 <b>'+mo+'월 '+(di+1)+'일('+dn[new Date(Y+'-'+String(mo).padStart(2,'0')+'-'+String(di+1).padStart(2,'0')+'T00:00:00').getDay()]+'요일, '+esN(mxd)+'일)</b>'); }
+    var nF2=fte.g['여'],nM2=fte.g['남'];
+    if(nF2>0&&nM2>0&&(d.GY['여']+d.GY['남'])>0) I('성별','이 달 1인당 연차 여성 <b>'+esR1(d.GY['여']/nF2).toLocaleString('ko-KR')+'일</b> / 남성 <b>'+esR1(d.GY['남']/nM2).toLocaleString('ko-KR')+'일</b> (재직 환산 여성 '+esN(nF2,false)+'명 · 남성 '+esN(nM2,false)+'명)');
+    if(mo>=10&&mo<=12){ var yAll=esAgg(Y,0), bs=[],bj,rt=esPeriod(Y,mo); for(bj=1;bj<=9;bj++){ if(yAll.M[bj-1]['연차']>0) bs.push(yAll.M[bj-1]['연차']/esDim(Y,bj)); }
+      if(bs.length>=4){ var ba=bs.reduce(function(x,y){return x+y;},0)/bs.length, cur=a['연차']/rt.days; I('연차 시즌','이 달 하루 평균 연차 <b>'+esR1(cur).toLocaleString('ko-KR')+'일</b> — 1~9월 평균 '+esR1(ba).toLocaleString('ko-KR')+'일 대비 <b>'+esSg(esPct(cur,ba))+'</b>'+(mo===11?' (김장철과 겹치는 시기)':'')); } }
+  }
+  // 퇴직자 연차 몰아쓰기 (사업부 이동 제외)
+  var ret=Object.keys(ES.emps).filter(function(k){ var e=ES.emps[k]; return e.resign_date&&e.exit_type!=='사업부이동'&&e.resign_date>=P.a&&e.resign_date<=P.b; });
+  var mv=Object.keys(ES.emps).filter(function(k){ var e=ES.emps[k]; return e.resign_date&&e.exit_type==='사업부이동'&&e.resign_date>=P.a&&e.resign_date<=P.b; }).length;
+  if(ret.length){
+    var rl=0, parts2=[];
+    ret.forEach(function(k){ var e=ES.emps[k], to=e.resign_date, fr=new Date(new Date(to+'T00:00:00').getTime()-60*86400000).toISOString().slice(0,10), s=0;
+      (ES.rows||[]).forEach(function(x){ if(x.emp_no!==k) return; var c=esCat(x.att_code); if(c!=='연차'&&c!=='반차') return; if(x.start_date>=fr&&x.start_date<=to) s+=Number(x.days)||1; });
+      rl+=s; parts2.push(s); });
+    var per=n>0&&P.days>0?(a['연차']+a['반차'])/n/P.days*60:0, avgR=rl/ret.length;
+    I('퇴직자 연차','기간 내 퇴직 <b>'+ret.length+'명</b> — 퇴직일 직전 60일간 연차·반차 1인 평균 <b>'+esR1(avgR).toLocaleString('ko-KR')+'일</b> (재직자 60일 환산 평균 '+esR1(per).toLocaleString('ko-KR')+'일'+(per>0?', '+esSg(esPct(avgR,per)):'')+')'+(ret.some(function(k){return ES.emps[k].exit_type==='정년퇴직';})?' · 정년퇴직 포함':' · 퇴직 구분(정년/자진)이 등록돼 있지 않아 전체 퇴직자 기준'));
+  } else I('퇴직자 연차','기간 내 퇴직자(사업부 이동 제외)가 없어 비교할 자료가 없음'+(mv?' · 사업부 이동 '+mv+'명은 이동일까지만 재직 인원에 반영':''));
+  if(ret.length&&mv) out[out.length-1][1]+=' · 사업부 이동 '+mv+'명은 이동일까지만 재직 인원에 반영';
+  // 요일
+  var wk=d.D[1]+d.D[2]+d.D[3]+d.D[4]+d.D[5];
+  if(wk>0){ var mf=(d.D[1]+d.D[5])/wk*100, top=[1,2,3,4,5].sort(function(x,y){return d.D[y]-d.D[x];})[0];
+    I('요일','평일 휴가 시작 중 월·금요일이 <b>'+Math.round(mf*10)/10+'%</b> (평일 균등이면 40%) · 가장 많은 요일 <b>'+dn[top]+'요일('+esN(d.D[top])+'일)</b>'+(mf>=44?' → 주말 앞뒤로 붙여 쓰는 경향':'')); }
+  // 팀
+  var pt=Object.keys(d.T).filter(function(t){ return ES_TEAMS10.test(t)&&d.hc[t]>=5; }).map(function(t){ return {t:t,v:d.T[t]['연차']/d.hc[t]}; });
+  if(pt.length>=3){ var av=pt.reduce(function(x,p){return x+p.v;},0)/pt.length, ps=pt.slice().sort(function(x,y){return y.v-x.v;}), hiT=pt.filter(function(p){return p.v>av*1.15;}).map(function(p){return p.t;}), loT=pt.filter(function(p){return p.v<av*0.85;}).map(function(p){return p.t;});
+    I('팀 비교(1~10팀)','1인당 연차 최고 <b>'+ps[0].t+' '+esR1(ps[0].v).toLocaleString('ko-KR')+'일</b> · 최저 <b>'+ps[ps.length-1].t+' '+esR1(ps[ps.length-1].v).toLocaleString('ko-KR')+'일</b> (평균 '+esR1(av).toLocaleString('ko-KR')+'일, 격차 '+esR1(ps[0].v-ps[ps.length-1].v).toLocaleString('ko-KR')+'일)'+(hiT.length?' · 평균보다 15% 이상 많은 팀 <b>'+hiT.join(', ')+'</b>':'')+(loT.length?' · 15% 이상 적은 팀 <b>'+loT.join(', ')+'</b>':'')); }
+  // 병가
+  if(a['병가']>0){ var bl=Object.keys(d.P).map(function(k){return d.P[k].b;}).filter(function(v){return v>=10;}), bsum=bl.reduce(function(x,y){return x+y;},0);
+    I('병가','합계 <b>'+esN(a['병가'],false)+'일</b>(전체의 '+Math.round(a['병가']/a.sum*1000)/10+'%) · 10일 이상 장기 병가 <b>'+bl.length+'명</b>이 병가 일수의 <b>'+Math.round(bsum/a['병가']*100)+'%</b>를 차지'); }
+  if(!isM){ var zero=d.act.filter(function(k){return !(d.P[k]&&d.P[k].y);}).length; if(d.act.length) I('연차 미사용','현재 재직자 중 연차 사용 기록이 없는 인원 <b>'+zero.toLocaleString('ko-KR')+'명</b> (사용 촉진 참고)'); }
+  if(d.fd>0) I('참고','창립기념일(전 직원 공동 휴무) '+esN(d.fd,false)+'일은 개인 휴가가 아니므로 위 합계에서 제외');
+  return out;
+}
+// ── SVG 차트 ──
+function esStack(vals,labels,hi,avg){
+  var W=600,H=230,L=6,R=6,T=22,B=26, n=vals.length, pw=(W-L-R)/n, bw=Math.min(pw*0.66,40);
+  var mx=Math.max.apply(null,vals.map(function(o){return o.sum;}).concat([1])), ch=H-T-B, s='';
+  if(avg){ var ay=T+ch-(avg/mx*ch); s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ay+'" y2="'+ay+'" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5 4"/><text x="'+(W-R)+'" y="'+(ay-4)+'" text-anchor="end" font-size="11" font-weight="800" fill="#475569">평균 '+esN(avg)+'</text>'; }
+  vals.forEach(function(o,i){
+    var x=L+pw*i+(pw-bw)/2, y=T+ch, k;
+    ES_CATS.forEach(function(c){ var v=o[c[0]]; if(!v) return; k=v/mx*ch; y-=k; s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+k+'" fill="'+c[1]+'"'+(hi&&hi!==i+1?' opacity=".45"':'')+'/>'; });
+    if(o.sum&&(n<=12||o.sum===mx)) s+='<text x="'+(x+bw/2)+'" y="'+(y-4)+'" text-anchor="middle" font-size="'+(n<=12?12:10)+'" font-weight="900" fill="#1B2A44">'+esN(o.sum)+'</text>';
+    if(n<=12||(i+1)%5===0||i===0) s+='<text x="'+(x+bw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="'+(n<=12?13:11)+'" font-weight="800" fill="#64748B">'+labels[i]+'</text>';
+  });
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T+ch)+'" y2="'+(T+ch)+'" stroke="#CBD5E1"/>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="es-svg">'+s+'</svg>';
+}
+function esLine(vals,labels,hi){
+  var W=600,H=200,L=14,R=14,T=24,B=26, n=vals.length, pw=(W-L-R)/(n-1||1), mx=Math.max.apply(null,vals.concat([1])), ch=H-T-B, pts=[],s='';
+  vals.forEach(function(v,i){ pts.push([L+pw*i,T+ch-(v/mx*ch)]); });
+  s+='<polyline fill="none" stroke="#1F8F6A" stroke-width="3" stroke-linejoin="round" points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'"/>';
+  pts.forEach(function(p,i){ s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(hi===i+1?6:4)+'" fill="'+(hi===i+1?'#C0392B':'#1F8F6A')+'"/><text x="'+p[0]+'" y="'+(p[1]-9)+'" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1B2A44">'+esN(vals[i],false)+'</text><text x="'+p[0]+'" y="'+(H-8)+'" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748B">'+labels[i]+'</text>'; });
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="es-svg">'+s+'</svg>';
+}
+function esLine2(cur,prev){
+  var W=600,H=210,L=14,R=14,T=24,B=26,n=12,pw=(W-L-R)/(n-1),mx=Math.max.apply(null,cur.concat(prev).concat([1])),ch=H-T-B,s='';
+  var pt=function(v,i){ return [L+pw*i,T+ch-(v/mx*ch)]; };
+  s+='<polyline fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 5" points="'+prev.map(function(v,i){var p=pt(v,i);return p[0]+','+p[1];}).join(' ')+'"/>';
+  s+='<polyline fill="none" stroke="#1F8F6A" stroke-width="3" stroke-linejoin="round" points="'+cur.map(function(v,i){var p=pt(v,i);return p[0]+','+p[1];}).join(' ')+'"/>';
+  cur.forEach(function(v,i){ var p=pt(v,i); s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#1F8F6A"/><text x="'+p[0]+'" y="'+(H-8)+'" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748B">'+(i+1)+'월</text>'; });
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="es-svg">'+s+'</svg>';
+}
+function esDonut(all){
+  var tot=all.sum||0, R=64, C=2*Math.PI*R, off=0, s='<circle cx="80" cy="80" r="'+R+'" fill="none" stroke="#F1F5F9" stroke-width="26"/>';
+  ES_CATS.forEach(function(c){ var v=all[c[0]]; if(!v||!tot) return; var l=v/tot*C; s+='<circle cx="80" cy="80" r="'+R+'" fill="none" stroke="'+c[1]+'" stroke-width="26" stroke-dasharray="'+l+' '+(C-l)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 80 80)"/>'; off+=l; });
+  s+='<text x="80" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#64748B">전체</text><text x="80" y="98" text-anchor="middle" font-size="22" font-weight="900" fill="#1B2A44">'+esN(tot,false)+'</text>';
+  var lg=ES_CATS.map(function(c){ var v=all[c[0]]; return '<div><i style="background:'+c[1]+'"></i><span>'+c[0]+'</span><b>'+esN(v,false)+'일</b><em>'+(tot?(Math.round(v/tot*1000)/10):0)+'%</em></div>'; }).join('');
+  return '<div class="es-dn"><svg viewBox="0 0 160 160" class="es-dsvg">'+s+'</svg><div class="es-dlg">'+lg+'</div></div>';
+}
+function esHBars(items,fmt,avg){
+  var mx=Math.max.apply(null,items.map(function(x){return x.v;}).concat([avg||0,0.0001]));
+  return '<div class="es-hb">'+items.map(function(x){ return '<div class="es-hr"><span>'+wlEsc(x.k)+'</span><div class="es-ht"><i style="width:'+(x.v/mx*100)+'%;background:'+(x.c||'#1F8F6A')+'"></i>'+(avg?'<u style="left:'+(avg/mx*100)+'%"></u>':'')+'</div><b>'+fmt(x.v)+'</b></div>'; }).join('')+'</div>';
+}
+function esHeat(d,Y){
+  var teams=Object.keys(d.T).filter(function(t){return ES_TEAMS10.test(t)&&d.hc[t];}).sort(esTeamOrder); if(!teams.length) return '<p class="es-note">팀 인원 자료가 없습니다</p>';
+  var rowsM={}; teams.forEach(function(t){ rowsM[t]=[]; for(var m=0;m<12;m++) rowsM[t][m]=0; });
+  (ES.rows||[]).forEach(function(x){ var sd=String(x.start_date); if(sd.slice(0,4)!==Y||esCat(x.att_code)!=='연차') return; var ws=String(x.work_shift||''); if(ES.shift!=='all'&&ws.indexOf(ES.shift)<0) return; var e=ES.emps[x.emp_no]||{}; if(!rowsM[e.team]) return; rowsM[e.team][parseInt(sd.slice(5,7),10)-1]+=Number(x.days)||1; });
+  var mx=0; teams.forEach(function(t){ for(var m=0;m<12;m++){ rowsM[t][m]=rowsM[t][m]/d.hc[t]; if(rowsM[t][m]>mx) mx=rowsM[t][m]; } });
+  var h='<div class="es-sc"><table class="es-hm"><tr><th></th>'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<th>'+m+'월</th>';}).join('')+'</tr>';
+  teams.forEach(function(t){ h+='<tr><th>'+wlEsc(t)+'</th>'+rowsM[t].map(function(v){ var a=mx?v/mx:0; return '<td style="background:rgba(31,143,106,'+(v?(0.12+a*0.8):0)+');color:'+(a>0.55?'#fff':'#1B2A44')+'">'+(v?(Math.round(v*10)/10):'')+'</td>'; }).join('')+'</tr>'; });
+  return h+'</table></div>';
+}
+function esTeamRows(d){ return Object.keys(d.T).sort(esTeamOrder); }
+function esCards(d,Y,mo){
+  var a=d.all, fte=d.fte, n=fte.tot, isM=mo>0, P=fte.P, dn=['일','월','화','수','목','금','토'], T=[], f1=function(v){return esR1(v).toLocaleString('ko-KR');};
+  var tile=function(ic,lb,chip,big,unit,sub,vis,cl){ T.push('<div class="ec '+(cl||'')+'"><div class="ec-h"><span>'+lb+'</span>'+(chip?'<u>'+chip+'</u>':'')+'</div><div class="ec-big">'+big+(unit?'<small>'+unit+'</small>':'')+'</div><div class="ec-sub">'+sub+'</div>'+(vis?'<div class="ec-vis">'+vis+'</div>':'')+'</div>'); };
+  var bars=function(vals,labs,hiI,loI){ var mx=Math.max.apply(null,vals.concat([1])); return '<div class="ec-bars">'+vals.map(function(v,i){ return '<div><i style="height:'+Math.max(4,v/mx*100)+'%" class="'+(i===hiI?'hi':i===loI?'lo':'')+'"></i><em>'+labs[i]+'</em></div>'; }).join('')+'</div>'; };
+  // 1인당 연차
+  if(a.sum>0&&n>0){
+    var seg=ES_CATS.map(function(c){ var v=a[c[0]]; return v?'<i style="width:'+(v/a.sum*100)+'%;background:'+c[1]+'" title="'+c[0]+'"></i>':''; }).join('');
+    tile('🧮','1인당 연차','', f1(a['연차']/n),'일','전체 휴가 1인당 <b>'+f1(a.sum/n)+'일</b> · 재직 환산 '+esN(n,false)+'명','<div class="ec-seg">'+seg+'</div><div class="ec-lg">'+ES_CATS.filter(function(c){return a[c[0]];}).map(function(c){return '<span><i style="background:'+c[1]+'"></i>'+c[0]+' '+Math.round(a[c[0]]/a.sum*100)+'%</span>';}).join('')+'</div>');
+  }
+  if(!isM){
+    var ms=d.M.map(function(o){return o.sum;}), nz=ms.filter(function(v){return v>0;});
+    if(nz.length>=3){ var avg=nz.reduce(function(x,y){return x+y;},0)/nz.length, mxI=ms.indexOf(Math.max.apply(null,ms)), mnV=Math.min.apply(null,nz), mnI=ms.indexOf(mnV);
+      tile('📈','월별 피크','월평균 '+esN(avg)+'일',(mxI+1)+'월','','<b>'+esN(ms[mxI])+'일</b> 가장 많음 · 최저 '+(mnI+1)+'월('+esN(mnV)+'일)'+(P.b<Y+'-12-31'?' <em>예정 승인분 포함</em>':''),bars(ms,[1,2,3,4,5,6,7,8,9,10,11,12],mxI,mnI)); }
+  } else {
+    var ddv=d.Dd.map(function(o){return o.sum;}), mxd=Math.max.apply(null,ddv);
+    if(mxd>0){ var di=ddv.indexOf(mxd), dl=esDim(Y,mo); tile('📍','집중일','',(di+1)+'일','('+dn[new Date(Y+'-'+String(mo).padStart(2,'0')+'-'+String(di+1).padStart(2,'0')+'T00:00:00').getDay()]+')','휴가 시작이 가장 몰린 날 · <b>'+esN(mxd)+'일</b>',bars(ddv.slice(0,dl),Array.apply(null,Array(dl)).map(function(_,i){return (i+1)%5===0||i===0?(i+1):'';}),di,-1)); }
+  }
+  // 시즌(10~12월)
+  var rate=function(m){ var t=esToday(), st=Y+'-'+String(m).padStart(2,'0')+'-01'; if(t<st) return null; return d.M[m-1]['연차']/esDim(Y,m); };
+  var yAll=isM?esAgg(Y,0):d, base=[],bi; for(bi=1;bi<=9;bi++){ if(yAll.M[bi-1]['연차']>0) base.push(yAll.M[bi-1]['연차']/esDim(Y,bi)); }
+  if(base.length>=4&&(!isM||mo>=10)){
+    var bavg=base.reduce(function(x,y){return x+y;},0)/base.length, rows=[], mm=isM?[mo]:[10,11,12], bestP=-1e9,bestM=0;
+    mm.forEach(function(m){ var r2=isM?a['연차']/P.days:rate(m); if(r2===null||!(yAll.M[m-1]['연차']>0)) return; var p=esPct(r2,bavg); rows.push([m,p,r2]); if(p>bestP){bestP=p;bestM=m;} });
+    if(rows.length){ var mxp=Math.max.apply(null,rows.map(function(r){return Math.abs(r[1]);}).concat([1]));
+      tile('🍂','연차 시즌','김장철 11월',esSg(bestP),'','하루 평균 연차 · 1~9월 평균 <b>'+f1(bavg)+'일</b> 대비 ('+bestM+'월)',
+        '<div class="ec-dv">'+rows.map(function(r){ var up=r[1]>=0; return '<div><span>'+r[0]+'월</span><div class="ec-dt"><i class="'+(up?'up':'dn')+'" style="width:'+(Math.abs(r[1])/mxp*100)+'%"></i></div><b class="'+(up?'up':'dn')+'">'+esSg(r[1])+'</b></div>'; }).join('')+'</div>'); }
+  }
+  // 성별
+  var nF=fte.g['여'],nM=fte.g['남'];
+  if(nF>0&&nM>0&&(d.GY['여']+d.GY['남'])>0){ var pf=d.GY['여']/nF, pm=d.GY['남']/nM, pc=Math.round(nF/(nF+nM)*100);
+    tile('👥','성별',isM?mo+'월':'1인당 연차',pc>=50?'여성 '+pc+'%':'남성 '+(100-pc)+'%','','재직 환산 여성 <b>'+esN(nF,false)+'명</b> · 남성 <b>'+esN(nM,false)+'명</b>',
+      '<div class="ec-seg"><i style="width:'+(nF/(nF+nM)*100)+'%;background:#F472B6"></i><i style="flex:1;background:#60A5FA"></i></div><div class="ec-two"><div><em>여성 1인당 연차</em><b style="color:#DB2777">'+f1(pf)+'일</b></div><div><em>남성 1인당 연차</em><b style="color:#2563EB">'+f1(pm)+'일</b></div></div>'); }
+  // 퇴직자
+  var ret=Object.keys(ES.emps).filter(function(k){ var e=ES.emps[k]; return e.resign_date&&e.exit_type!=='사업부이동'&&e.resign_date>=P.a&&e.resign_date<=P.b; });
+  var mv=Object.keys(ES.emps).filter(function(k){ var e=ES.emps[k]; return e.resign_date&&e.exit_type==='사업부이동'&&e.resign_date>=P.a&&e.resign_date<=P.b; }).length;
+  if(ret.length){ var rl=0; ret.forEach(function(k){ var e=ES.emps[k], to=e.resign_date, fr=new Date(new Date(to+'T00:00:00').getTime()-60*86400000).toISOString().slice(0,10);
+      (ES.rows||[]).forEach(function(x){ if(x.emp_no!==k) return; var c=esCat(x.att_code); if(c!=='연차'&&c!=='반차') return; if(x.start_date>=fr&&x.start_date<=to) rl+=Number(x.days)||1; }); });
+    var per=n>0&&P.days>0?(a['연차']+a['반차'])/n/P.days*60:0, avgR=rl/ret.length, mx2=Math.max(avgR,per,1);
+    tile('🎓','퇴직 전 연차',per>0?esSg(esPct(avgR,per))+' vs 재직자':'',f1(avgR),'일','퇴직 <b>'+ret.length+'명</b> · 퇴직일 직전 60일 연차·반차 1인 평균'+(mv?' · 사업부 이동 '+mv+'명 제외':''),
+      '<div class="ec-cp"><div><span>퇴직자</span><div class="ec-dt"><i class="up" style="width:'+(avgR/mx2*100)+'%"></i></div><b>'+f1(avgR)+'일</b></div><div><span>재직자</span><div class="ec-dt"><i class="mid" style="width:'+(per/mx2*100)+'%"></i></div><b>'+f1(per)+'일</b></div></div>'+(ret.some(function(k){return ES.emps[k].exit_type==='정년퇴직';})?'':'<div class="ec-fn">퇴직 구분(정년/자진) 미등록 → 전체 퇴직자 기준</div>'));
+  } else tile('🎓','퇴직 전 연차','','0','명','기간 내 퇴직자(사업부 이동 제외) 없음'+(mv?' · 사업부 이동 <b>'+mv+'명</b>은 이동일까지 재직 반영':''),'<div class="ec-fn">퇴직자가 생기면 퇴직 전 60일 연차 사용을 자동 비교</div>','ec-mute');
+  // 요일
+  var wk=d.D[1]+d.D[2]+d.D[3]+d.D[4]+d.D[5];
+  if(wk>0){ var mf=(d.D[1]+d.D[5])/wk*100, top=[1,2,3,4,5].sort(function(x,y){return d.D[y]-d.D[x];})[0], wv=[1,2,3,4,5,6,0].map(function(i){return d.D[i];});
+    tile('📅','요일 패턴',mf>=44?'주말 연계':'',(Math.round(mf*10)/10)+'','%','월·금 시작 비중(평일 균등 40%) · 최다 <b>'+dn[top]+'요일 '+esN(d.D[top])+'일</b>',bars(wv,['월','화','수','목','금','토','일'],[1,2,3,4,5,6,0].indexOf(top),-1)); }
+  // 팀
+  var pt=Object.keys(d.T).filter(function(t){ return ES_TEAMS10.test(t)&&d.hc[t]>=5; }).map(function(t){ return {t:t,v:d.T[t]['연차']/d.hc[t]}; });
+  if(pt.length>=3){ var av=pt.reduce(function(x,p){return x+p.v;},0)/pt.length, ps=pt.slice().sort(function(x,y){return y.v-x.v;}), lo=ps[ps.length-1].v, hi=ps[0].v, rg=Math.max(hi-lo,0.0001);
+    tile('🏢','팀 비교 (1~10팀)','평균 '+f1(av)+'일',f1(hi-lo),'일 격차','1인당 연차 · 최고 <b>'+ps[0].t+' '+f1(hi)+'일</b> / 최저 <b>'+ps[ps.length-1].t+' '+f1(lo)+'일</b>',
+      '<div class="ec-strip"><u style="left:'+((av-lo)/rg*88+6)+'%"></u>'+pt.map(function(p){ var c=p.v>av*1.15?'hi':p.v<av*0.85?'lo':''; return '<s class="'+c+'" style="left:'+((p.v-lo)/rg*88+6)+'%" title="'+p.t+'">'+p.t.replace(/[^0-9]/g,'')+'</s>'; }).join('')+'</div><div class="ec-fn">점 = 팀 번호 · 점선 = 평균 · 붉은 점 평균 +15% 이상 · 푸른 점 −15% 이하</div>'); }
+  // 병가
+  if(a['병가']>0){ var bl=Object.keys(d.P).map(function(k){return d.P[k].b;}).filter(function(v){return v>=10;}), bsum=bl.reduce(function(x,y){return x+y;},0), sh=a['병가']/a.sum, C=2*Math.PI*30;
+    tile('🩺','병가','전체의 '+Math.round(sh*1000)/10+'%',esN(a['병가'],false),'일','10일 이상 장기 병가 <b>'+bl.length+'명</b>이 병가 일수의 <b>'+Math.round(bsum/a['병가']*100)+'%</b>',
+      '<svg viewBox="0 0 80 80" class="ec-ring"><circle cx="40" cy="40" r="30" fill="none" stroke="#E3ECEA" stroke-width="10"/><circle cx="40" cy="40" r="30" fill="none" stroke="#F28B82" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(sh*C)+' '+C+'" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="16" font-weight="900" fill="#12304F">'+Math.round(sh*100)+'%</text></svg>'); }
+  if(!isM&&d.act.length){ var zero=d.act.filter(function(k){return !(d.P[k]&&d.P[k].y);}).length;
+    tile('🔔','연차 미사용',zero?'사용 촉진':'',zero.toLocaleString('ko-KR'),'명','현재 재직자 중 연차 사용 기록 없는 인원 (재직 '+d.act.length.toLocaleString('ko-KR')+'명)','<div class="ec-seg"><i style="width:'+(zero/d.act.length*100)+'%;background:#F6C453"></i><i style="flex:1;background:#E3ECEA"></i></div>'); }
+  return '<div class="ec-grid">'+T.join('')+'</div>'+(d.fd>0?'<div class="ec-note">※ 창립기념일(전 직원 공동 휴무) '+esN(d.fd,false)+'일은 개인 휴가가 아니므로 합계에서 제외</div>':'');
+}
+function esView(){
+  var chip=function(on,fn,t,cl){ return '<div class="wl-chip'+(on?' on':'')+(cl?' '+cl:'')+'" onclick="'+fn+'">'+t+'</div>'; };
+  if(ES.loading||!ES.rows) return '<div style="text-align:center;padding:40px;color:var(--g3)">집계 중...</div>';
+  if(ES.err) return '<div class="wl-warn">⚠️ '+wlEsc(ES.err)+'</div>';
+  if(!ES.rows.length) return '<div class="wl-warn">저장된 근태 자료가 없습니다. 현장작업일지 → ERP 근태 업로드에서 엑셀을 올리면 자동으로 누적됩니다.</div>';
+  var Y=ES.year, mo=ES.month, isM=mo>0, esc=wlEsc;
+  var h='<div class="wl-bar no-print" style="gap:6px"><button class="wl-btn pri sm" onclick="esExcel()">엑셀 다운로드</button><button class="wl-btn pri sm" onclick="esPrint()">A4 가로 보고서(PDF)</button></div>';
+  h+='<div class="es-flt no-print"><div class="es-fr">'+(ES.years.length?ES.years:[Y]).map(function(y){ return chip(Y===y,"esSetYear('"+y+"')",y+'년'); }).join('')+'</div>';
+  var mc=chip(!isM,'esSetMonth(0)','연간 전체','es-all'); for(var m=1;m<=12;m++) mc+=chip(mo===m,'esSetMonth('+m+')',m+'월');
+  h+='<div class="es-fr es-mg">'+mc+'</div>';
+  h+='<div class="es-fr es-sh">'+[['all','전체'],['오전','오전'],['오후','오후'],['야간','야간']].map(function(k){ return chip(ES.shift===k[0],"esSetShift('"+k[0]+"')",k[1]); }).join('')+'</div></div>';
+  var d=esAgg(Y,mo), a=d.all, shn=ES.shift==='all'?'전체 근무조':ES.shift;
+  var py=String(Number(Y)-1), pm=mo?(mo===1?12:mo-1):0, pmY=mo===1?py:Y;
+  var dly=esAgg(py,mo), dpm=isM?esAgg(pmY,pm):null;
+  var body='<div class="es-t">'+Y+'년 '+(isM?mo+'월':'연간')+' 근태 통계</div><div class="es-ts">'+shn+' · ERP 근태 신청 승인분(취소 제외) · 재직 환산 '+esN(d.fte.tot,false)+'명 기준</div>';
+  var kp=[['연차',a['연차'],'#1F8F6A'],['반차',a['반차'],'#3B82F6'],['병가',a['병가'],'#C0392B'],['보건휴가',a['보건휴가'],'#8B5CF6'],['전체 합계',a.sum,'#1B2A44']];
+  body+='<div class="es-kp">'+kp.map(function(k){ return '<div style="border-top:4px solid '+k[2]+'"><span>'+k[0]+'</span><b>'+esN(k[1],false)+'<small>일</small></b></div>'; }).join('')+'</div>';
+  body+='<div class="es-cmp">'+esDelta(a.sum,dly.all.sum,'전년 '+(isM?mo+'월':'동기')+' 대비')+(isM?esDelta(a.sum,dpm.all.sum,'전월 대비'):'')+'</div>';
+  var ins=esInsights(d,Y,mo);
+  body+='<h3 class="es-h">핵심 분석</h3>'+esCards(d,Y,mo);
+  body+='<div class="es-grid">';
+  if(!isM){
+    var nzv=d.M.filter(function(o){return o.sum>0;}), avg2=nzv.length?nzv.reduce(function(x,o){return x+o.sum;},0)/nzv.length:0;
+    body+='<div class="es-cell"><h3 class="es-h">월별 휴가 일수 <small>(종류별 누적 막대)</small></h3>'+esStack(d.M,[1,2,3,4,5,6,7,8,9,10,11,12].map(function(x){return x+'월';}),0,avg2)+esLg()+'</div>';
+    var pms=esAgg(py,0).M.map(function(o){return o.sum;});
+    if(pms.some(function(v){return v>0;})) body+='<div class="es-cell"><h3 class="es-h">전년 대비 월별 추이 <small>(실선 '+Y+'년 / 점선 '+py+'년)</small></h3>'+esLine2(d.M.map(function(o){return o.sum;}),pms)+'</div>';
+  } else {
+    body+='<div class="es-cell"><h3 class="es-h">일별 휴가 시작 일수 <small>('+mo+'월 · 종류별 누적)</small></h3>'+esStack(d.Dd.slice(0,esDim(Y,mo)),Array.apply(null,Array(31)).map(function(_,i){return (i+1)+'일';}),0,0)+esLg()+'</div>';
+    body+='<div class="es-cell"><h3 class="es-h">'+Y+'년 월별 추이 <small>(선택한 '+mo+'월 강조)</small></h3>'+esLine(esAgg(Y,0).M.map(function(o){return o.sum;}),[1,2,3,4,5,6,7,8,9,10,11,12].map(function(x){return x+'월';}),mo)+'</div>';
+  }
+  body+='<div class="es-cell"><h3 class="es-h">종류별 비중</h3>'+esDonut(a)+'</div>';
+  var dnm=['일','월','화','수','목','금','토'], dmx=Math.max.apply(null,d.D.concat([1]));
+  body+='<div class="es-cell"><h3 class="es-h">요일별 휴가 시작 일수</h3><div class="es-dw">'+[1,2,3,4,5,6,0].map(function(w){ return '<div><b>'+esN(d.D[w],false)+'</b><div class="es-col"><i style="height:'+(d.D[w]/dmx*100)+'%"></i></div><span>'+dnm[w]+'</span></div>'; }).join('')+'</div></div>';
+  var perT=Object.keys(d.T).filter(function(t){return ES_TEAMS10.test(t)&&d.hc[t]>=1;}).sort(esTeamOrder).map(function(t){ return {t:t,v:d.T[t]['연차']/d.hc[t]}; });
+  if(perT.length){ var avgT=perT.reduce(function(x,p){return x+p.v;},0)/perT.length;
+    body+='<div class="es-cell"><h3 class="es-h">팀별 1인당 연차 <small>(1~10팀 · 점선은 팀 평균)</small></h3>'+esHBars(perT.map(function(p){ return {k:p.t,v:p.v,c:p.v>avgT*1.15?'#C0392B':p.v<avgT*0.85?'#3B82F6':'#1F8F6A'}; }),function(v){return esN(v,false);},avgT)+'<div class="es-lg"><span><i style="background:#C0392B"></i>평균보다 15% 이상 많음</span><span><i style="background:#3B82F6"></i>15% 이상 적음</span></div></div>'; }
+  if(!isM) body+='<div class="es-cell"><h3 class="es-h">팀·월별 1인당 연차 <small>(진할수록 많이 사용)</small></h3>'+esHeat(d,Y)+'</div>';
+  body+='</div>';
+  if(!isM){
+    body+='<h3 class="es-h">월별 현황 <small>(일수 · 시작일 기준)</small></h3><div class="es-sc"><table class="es-tb"><tr><th>월</th>'+ES_CATS.map(function(c){ return '<th style="color:'+c[1]+'">'+c[0]+'</th>'; }).join('')+'<th>합계</th></tr>';
+    d.M.forEach(function(o,i){ body+='<tr><td><b>'+(i+1)+'월</b></td>'+ES_CATS.map(function(c){ return '<td'+(o[c[0]]?'':' class="z"')+'>'+esN(o[c[0]])+'</td>'; }).join('')+'<td><b>'+esN(o.sum)+'</b></td></tr>'; });
+    body+='<tr class="es-tot"><td><b>합계</b></td>'+ES_CATS.map(function(c){ return '<td>'+esN(a[c[0]])+'</td>'; }).join('')+'<td>'+esN(a.sum)+'</td></tr></table></div>';
+  }
+  body+='<h3 class="es-h">팀별 현황 <small>(일수 · 인원은 기간 재직 환산)</small></h3><div class="es-sc"><table class="es-tb"><tr><th>팀</th><th>인원</th>'+ES_CATS.map(function(c){ return '<th style="color:'+c[1]+'">'+c[0]+'</th>'; }).join('')+'<th>합계</th><th>1인당 연차</th></tr>';
+  esTeamRows(d).forEach(function(t){ var o=d.T[t], n=d.hc[t]||0; body+='<tr><td><b>'+esc(t)+'</b></td><td>'+(n?esN(n):'-')+'</td>'+ES_CATS.map(function(c){ return '<td'+(o[c[0]]?'':' class="z"')+'>'+esN(o[c[0]])+'</td>'; }).join('')+'<td><b>'+esN(o.sum)+'</b></td><td>'+(n>=1?esN(o['연차']/n):'-')+'</td></tr>'; });
+  body+='</table></div><div class="es-grid">';
+  var pl=Object.keys(d.P).map(function(k){ var p=d.P[k]; return {name:p.name,team:p.team,y:p.y,h:p.h,b:p.b,t:p.y+p.h}; }).sort(function(x,y){ return y.t-x.t; }).slice(0,10);
+  body+='<div class="es-cell"><h3 class="es-h">연차·반차 사용 상위 10명 <small>(일수)</small></h3><div class="es-sc"><table class="es-tb"><tr><th>순위</th><th>이름</th><th>팀</th><th>연차</th><th>반차</th><th>합계</th></tr>';
+  pl.forEach(function(p,i){ body+='<tr><td>'+(i+1)+'</td><td><b>'+esc(p.name||'')+'</b></td><td>'+esc(p.team)+'</td><td>'+esN(p.y)+'</td><td>'+esN(p.h)+'</td><td><b>'+esN(p.t)+'</b></td></tr>'; });
+  if(!pl.length) body+='<tr><td colspan="6" class="z">해당 자료 없음</td></tr>';
+  body+='</table></div></div>';
+  if(!isM){
+    var lo=d.act.map(function(k){ var e=ES.emps[k], p=d.P[k]; return {name:e.name,team:e.team,t:p?p.y+p.h:0}; }).sort(function(x,y){ return x.t-y.t; }).slice(0,10);
+    body+='<div class="es-cell"><h3 class="es-h">연차·반차 사용이 가장 적은 재직자 10명 <small>(사용 촉진 참고)</small></h3><div class="es-sc"><table class="es-tb"><tr><th>순위</th><th>이름</th><th>팀</th><th>연차+반차</th></tr>';
+    lo.forEach(function(p,i){ body+='<tr><td>'+(i+1)+'</td><td><b>'+esc(p.name||'')+'</b></td><td>'+esc(p.team)+'</td><td>'+esN(p.t,false)+'</td></tr>'; });
+    body+='</table></div></div>';
+  }
+  body+='</div><p class="es-note">· 승인된 신청만 집계(승인취소·반려·신청 중 제외) · 여러 날에 걸친 휴가는 시작일이 속한 달·요일로 집계 · 일수는 ERP 신청 일수(반차 0.5) · 인원은 인사 자료의 재직 기간을 일수로 환산(이동·퇴사·입사 반영) · 승인이 끝난 앞으로의 휴가도 시작일 기준으로 포함 · 올린 ERP 자료가 있는 기간만 집계</p>';
+  return '<div class="es-wrap">'+h+'<div class="es-rpt">'+body+'</div></div>';
+}
+function esLg(){ return '<div class="es-lg">'+ES_CATS.map(function(c){ return '<span><i style="background:'+c[1]+'"></i>'+c[0]+'</span>'; }).join('')+'</div>'; }
+function wlOpenFromEs(){ go('worklog'); setTimeout(function(){ try{ erpOpen(); }catch(e){} },300); }
+// ── A4 가로 보고서(인쇄/PDF) ──
+function esPrint(){
+  if(!esCan()||!ES.rows){ return; }
+  var Y=ES.year, mo=ES.month, isM=mo>0, d=esAgg(Y,mo), a=d.all, esc=wlEsc, shn=ES.shift==='all'?'전체 근무조':ES.shift;
+  var ins=esInsights(d,Y,mo), now=new Date(Date.now()+9*3600000).toISOString().slice(0,16).replace('T',' ');
+  var kp=[['연차',a['연차'],'#1F8F6A'],['반차',a['반차'],'#3B82F6'],['병가',a['병가'],'#C0392B'],['보건휴가',a['보건휴가'],'#8B5CF6'],['건강검진',a['건강검진'],'#F59E0B'],['전체 합계',a.sum,'#1B2A44']];
+  var kph='<div class="kp">'+kp.map(function(k){ return '<div style="border-top:5px solid '+k[2]+'"><span>'+k[0]+'</span><b>'+esN(k[1],false)+'<small>일</small></b></div>'; }).join('')+'</div>';
+  var chart=!isM?esStack(d.M,[1,2,3,4,5,6,7,8,9,10,11,12].map(function(x){return x+'월';}),0,(function(){ var z=d.M.filter(function(o){return o.sum>0;}); return z.length?z.reduce(function(x,o){return x+o.sum;},0)/z.length:0; })())
+    :esStack(d.Dd.slice(0,esDim(Y,mo)),Array.apply(null,Array(31)).map(function(_,i){return (i+1)+'일';}),0,0);
+  var tcol=ES_CATS.map(function(c){ return '<th style="color:'+c[1]+'">'+c[0]+'</th>'; }).join('');
+  var mtab=!isM?'<table><tr><th>월</th>'+tcol+'<th>합계</th></tr>'+d.M.map(function(o,i){ return '<tr><td><b>'+(i+1)+'월</b></td>'+ES_CATS.map(function(c){ return '<td>'+esN(o[c[0]])+'</td>'; }).join('')+'<td><b>'+esN(o.sum)+'</b></td></tr>'; }).join('')+'<tr class="tot"><td><b>합계</b></td>'+ES_CATS.map(function(c){ return '<td>'+esN(a[c[0]])+'</td>'; }).join('')+'<td>'+esN(a.sum)+'</td></tr></table>'
+    :'<table><tr><th>순위</th><th>이름</th><th>팀</th><th>연차</th><th>반차</th><th>병가</th></tr>'+Object.keys(d.P).map(function(k){return d.P[k];}).sort(function(x,y){return (y.y+y.h)-(x.y+x.h);}).slice(0,12).map(function(p,i){ return '<tr><td>'+(i+1)+'</td><td><b>'+esc(p.name||'')+'</b></td><td>'+esc(p.team)+'</td><td>'+esN(p.y)+'</td><td>'+esN(p.h)+'</td><td>'+esN(p.b)+'</td></tr>'; }).join('')+'</table>';
+  var ttab='<table><tr><th>팀</th><th>인원</th>'+tcol+'<th>합계</th><th>1인당 연차</th></tr>'+esTeamRows(d).map(function(t){ var o=d.T[t], n=d.hc[t]||0; return '<tr><td><b>'+esc(t)+'</b></td><td>'+(n?esN(n):'-')+'</td>'+ES_CATS.map(function(c){ return '<td>'+esN(o[c[0]])+'</td>'; }).join('')+'<td><b>'+esN(o.sum)+'</b></td><td>'+(n>=1?esN(o['연차']/n):'-')+'</td></tr>'; }).join('')+'</table>';
+  var perT=Object.keys(d.T).filter(function(t){return ES_TEAMS10.test(t)&&d.hc[t]>=1;}).sort(esTeamOrder).map(function(t){ return {t:t,v:d.T[t]['연차']/d.hc[t]}; }), avgT=perT.length?perT.reduce(function(x,p){return x+p.v;},0)/perT.length:0;
+  var hb=perT.length?esHBars(perT.map(function(p){ return {k:p.t,v:p.v,c:p.v>avgT*1.15?'#C0392B':p.v<avgT*0.85?'#3B82F6':'#1F8F6A'}; }),function(v){return esN(v,false);},avgT):'';
+  var dnm=['일','월','화','수','목','금','토'], dmx=Math.max.apply(null,d.D.concat([1]));
+  var dw='<div class="dw">'+[1,2,3,4,5,6,0].map(function(w){ return '<div><b>'+esN(d.D[w],false)+'</b><div class="col"><i style="height:'+(d.D[w]/dmx*100)+'%"></i></div><span>'+dnm[w]+'</span></div>'; }).join('')+'</div>';
+  var css='@page{size:A4 landscape;margin:8mm}*{box-sizing:border-box}body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1B2A44;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+   +'.pg{width:281mm;height:193mm;padding:0;page-break-after:always;display:flex;flex-direction:column;gap:3mm;overflow:hidden}.pg:last-child{page-break-after:auto}'
+   +'.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #1B2A44;padding-bottom:2mm}.hd h1{margin:0;font-size:21pt;font-weight:900}.hd small{font-size:9pt;color:#64748B;font-weight:700;text-align:right;line-height:1.5}'
+   +'.kp{display:grid;grid-template-columns:repeat(6,1fr);gap:3mm}.kp div{border:1px solid #D5DBE4;border-radius:6px;text-align:center;padding:2.2mm 1mm}.kp span{display:block;font-size:9.5pt;font-weight:800;color:#475569}.kp b{font-size:20pt;font-weight:900}.kp small{font-size:9pt;color:#64748B}'
+   +'.row{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}.col2{display:flex;flex-direction:column;min-height:0;gap:2mm}'
+   +'h2{margin:0 0 1.5mm;font-size:11.5pt;font-weight:900;border-left:4px solid #1F8F6A;padding-left:2mm}h2 small{font-size:8.5pt;color:#64748B;font-weight:700}'
+   +'svg{width:100%;height:auto;display:block}.es-svg{max-height:78mm}'
+   +'ul{margin:0;padding:0;list-style:none}li{font-size:9.6pt;line-height:1.5;padding:1.4mm 2.4mm;margin-bottom:1.3mm;background:#F5F8F7;border-left:3px solid #1F8F6A;border-radius:3px}li em{font-style:normal;font-weight:900;color:#1F8F6A;margin-right:2mm}li b{font-weight:900}'
+   +'table{width:100%;border-collapse:collapse;font-size:9.4pt}th{font-size:8.8pt;color:#475569;padding:1.2mm 1mm;border-bottom:1.5px solid #94A3B8;text-align:center}td{padding:1.15mm 1mm;border-bottom:1px solid #E5E9F0;text-align:center;font-weight:700}tr.tot td{background:#EEF2F7;border-top:1.5px solid #94A3B8}'
+   +'.lg{display:flex;flex-wrap:wrap;gap:1mm 4mm;font-size:8.5pt;font-weight:700;color:#475569;margin-top:1.5mm}.lg i{display:inline-block;width:2.6mm;height:2.6mm;border-radius:1px;margin-right:1mm}'
+   +'.es-hb{display:flex;flex-direction:column;gap:1.5mm}.es-hr{display:flex;align-items:center;gap:2mm;font-size:9.4pt;font-weight:800}.es-hr>span{width:11mm}.es-hr>b{width:10mm;text-align:right}.es-ht{flex:1;position:relative;height:4mm;background:#F1F5F9;border-radius:2px}.es-ht i{display:block;height:100%;border-radius:2px}.es-ht u{position:absolute;top:-1mm;bottom:-1mm;border-left:1.5px dashed #475569}'
+   +'.dw{display:grid;grid-template-columns:repeat(7,1fr);gap:2.5mm;align-items:end;margin-top:1mm}.dw div{text-align:center}.dw b{display:block;font-size:9.5pt;font-weight:900}.dw .col{height:26mm;background:#F1F5F9;border-radius:2px;display:flex;align-items:flex-end}.dw .col i{display:block;width:100%;background:#00A99D}.dw span{display:block;font-size:9.5pt;font-weight:800;margin-top:1mm}'
+   +'.ft{font-size:8pt;color:#64748B;line-height:1.4;margin-top:auto}';
+  var p1='<section class="pg"><div class="hd"><h1>'+Y+'년 '+(isM?mo+'월':'연간')+' 근태 통계 보고서</h1><small>'+esDivName()+' · '+shn+'<br>ERP 근태 신청 승인분(취소 제외) · 출력 '+now+'</small></div>'+kph
+    +'<div class="row"><div class="col2"><h2>'+(isM?'일별 휴가 시작 일수':'월별 휴가 일수')+' <small>(종류별 누적)</small></h2>'+chart+'<div class="lg">'+ES_CATS.map(function(c){ return '<span><i style="background:'+c[1]+'"></i>'+c[0]+'</span>'; }).join('')+'</div><h2 style="margin-top:2mm">요일별 휴가 시작 일수</h2>'+dw+'</div>'
+    +'<div class="col2"><h2>분석 요약</h2><ul>'+ins.map(function(x){ return '<li><em>'+x[0]+'</em>'+x[1]+'</li>'; }).join('')+'</ul></div></div><div class="ft">· 재직 인원은 인사 자료의 재직 기간을 일수로 환산(이동·퇴사·입사 반영) · 반차 0.5일 · 여러 날 휴가는 시작일 기준 집계</div></section>';
+  var p2='<section class="pg"><div class="hd"><h1>'+Y+'년 '+(isM?mo+'월':'연간')+' 근태 통계 — 상세</h1><small>'+esDivName()+' · '+shn+'</small></div><div class="row"><div class="col2"><h2>'+(isM?'연차·반차 사용 상위 12명':'월별 현황')+' <small>(일수)</small></h2>'+mtab+'</div><div class="col2"><h2>팀별 현황 <small>(일수)</small></h2>'+ttab+(hb?'<h2 style="margin-top:3mm">팀별 1인당 연차 <small>(1~10팀 · 점선=평균)</small></h2>'+hb:'')+'</div></div><div class="ft">'+ES_CATS.map(function(c){return c[0];}).join(' · ')+' / 일수 기준 · 창립기념일(전 직원 공동 휴무)은 합계에서 제외</div></section>';
+  var html='<!doctype html><html><head><meta charset="utf-8"><title>'+Y+'년 '+(isM?mo+'월':'연간')+' 근태 통계 보고서</title><style>'+css+'</style></head><body>'+p1+p2+'</body></html>';
+  var f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+  var w=f.contentWindow.document; w.open(); w.write(html); w.close();
+  setTimeout(function(){ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ toast('출력창을 열지 못했습니다'); } setTimeout(function(){ f.remove(); },60000); },400);
+}
+async function esExcel(){
+  if(typeof XLSX==='undefined'){ toast('엑셀 라이브러리를 불러오지 못했습니다'); return; }
+  var Y=ES.year, mo=ES.month, d=esAgg(Y,mo), hd=ES_CATS.map(function(c){return c[0];}), shn=ES.shift==='all'?'전체 근무조':ES.shift;
+  var strip=function(t){ return String(t).replace(/<[^>]+>/g,''); };
+  var R0=[[Y+'년 '+(mo?mo+'월':'연간')+' 근태 통계 보고서'],['근무조',shn,'재직 환산 인원',Math.round(d.fte.tot*10)/10],[],['구분','일수']].concat(hd.map(function(k){return [k,d.all[k]];})).concat([['전체 합계',d.all.sum],[],['분석 요약']]);
+  esInsights(d,Y,mo).forEach(function(x){ R0.push([x[0],strip(x[1])]); });
+  var R1=[['월'].concat(hd).concat(['합계'])];
+  d.M.forEach(function(o,i){ R1.push([(i+1)+'월'].concat(hd.map(function(k){return o[k];})).concat([o.sum])); });
+  R1.push(['합계'].concat(hd.map(function(k){return d.all[k];})).concat([d.all.sum]));
+  var R2=[['팀','재직환산 인원'].concat(hd).concat(['합계','1인당 연차'])];
+  esTeamRows(d).forEach(function(t){ var o=d.T[t],n=d.hc[t]||0; R2.push([t,Math.round(n*10)/10].concat(hd.map(function(k){return o[k];})).concat([o.sum,n>=1?Math.round(o['연차']/n*10)/10:''])); });
+  var R3=[['사번','이름','팀','성별','연차','반차','병가']];
+  Object.keys(d.P).map(function(k){ return [k,d.P[k].name,d.P[k].team,d.P[k].g==='?'?'':d.P[k].g,d.P[k].y,d.P[k].h,d.P[k].b]; }).sort(function(a,b){ return (b[4]+b[5])-(a[4]+a[5]); }).forEach(function(r){ R3.push(r); });
+  var wb=XLSX.utils.book_new(), ws0=XLSX.utils.aoa_to_sheet(R0); ws0['!cols']=[{wch:22},{wch:110}];
+  XLSX.utils.book_append_sheet(wb,ws0,'요약·분석');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(R1),'월별');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(R2),'팀별');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(R3),'개인별');
+  try{ await dlSaveWorkbook(wb,'근태통계_'+Y+(mo?'_'+mo+'월':'')+(ES.shift==='all'?'':'_'+ES.shift)+'.xlsx'); toast('📊 엑셀을 내려받았습니다'); }
+  catch(e){ console.error(e); toast('⚠️ 엑셀 생성 실패: '+(e.message||e)); }
+}
+
+function loadEs(){
+  var el=$('p-es'); if(!el.innerHTML) el.innerHTML='<div class="card" style="margin:0 0 10px"><div class="rc-chips" id="esDivChips"></div></div><div id="esBody"><div class="card empty">불러오는 중…</div></div>';
+  esDivChips(); return esLoad(true);
+}
+function esDivChips(){
+  var c=$('esDivChips'); if(!c) return;
+  c.innerHTML='<i data-esd="ALL" class="'+(FES.div==='ALL'?'on':'')+'">통합</i>'+divs.map(function(d){return '<i data-esd="'+esc(d.id)+'" class="'+(FES.div===d.id?'on':'')+'" style="'+(FES.div===d.id?'background:'+d.color+';border-color:'+d.color+';color:#fff':'')+'">'+esc(d.short)+'</i>';}).join('');
+  c.querySelectorAll('[data-esd]').forEach(function(b){b.onclick=function(){FES.div=b.dataset.esd;esDivChips();esApplyDiv();esRender();};});
+}
+window.esSetYear=esSetYear; window.esSetMonth=esSetMonth; window.esSetShift=esSetShift; window.esExcel=esExcel; window.esPrint=esPrint;
 
 /* ---------- 시설·장비 데이터 검증 + 엑셀·보고서 ---------- */
 function vfBar(k){return '<div style="display:flex;gap:8px;margin:0 0 10px"><button type="button" class="sp-btn g" data-x3="'+k+'x" style="flex:1;margin:0">📥 엑셀</button><button type="button" class="sp-btn" data-x3="'+k+'r" style="flex:1;margin:0">🖨️ 보고서 (A4)</button></div>';}
@@ -3815,7 +4336,7 @@ document.addEventListener('click',function(e){
 
 function load(){
   stamp(); wxLoad();
-  var p = state.tab==='sum' ? loadSum() : state.tab==='rec' ? loadRec() : state.tab==='ins' ? loadIns() : state.tab==='wh' ? loadWh() : state.tab==='en' ? loadEn() : state.tab==='oh' ? loadOh() : state.tab==='aw' ? loadAg() : state.tab==='fi' ? loadFg() : state.tab==='pk' ? loadPk() : state.tab==='dc' ? loadDc() : state.tab==='fa' ? loadFa() : state.tab==='eq' ? loadEq() : state.tab==='tr' ? loadTr() : state.tab==='sv' ? loadSv() : state.tab==='mn' ? loadMn() : state.tab==='now' ? loadNow() : (state.tab==='div' ? loadDiv() : state.tab==='at' ? loadAt() : state.tab==='sp' ? loadSp() : state.tab==='sc' ? loadSc() : state.tab==='lb' ? loadLb() : state.tab==='vh' ? loadVh() : state.tab==='fc' ? loadFc() : state.tab==='px' ? loadPx() : state.tab==='ab' ? loadAb() : state.tab==='hr' ? loadHr() : state.tab==='adm' ? loadAdm() : (state.tab==='stat' ? loadStat() : loadRep()));
+  var p = state.tab==='sum' ? loadSum() : state.tab==='rec' ? loadRec() : state.tab==='ins' ? loadIns() : state.tab==='wh' ? loadWh() : state.tab==='en' ? loadEn() : state.tab==='oh' ? loadOh() : state.tab==='aw' ? loadAg() : state.tab==='fi' ? loadFg() : state.tab==='es' ? loadEs() : state.tab==='pk' ? loadPk() : state.tab==='dc' ? loadDc() : state.tab==='fa' ? loadFa() : state.tab==='eq' ? loadEq() : state.tab==='tr' ? loadTr() : state.tab==='sv' ? loadSv() : state.tab==='mn' ? loadMn() : state.tab==='now' ? loadNow() : (state.tab==='div' ? loadDiv() : state.tab==='at' ? loadAt() : state.tab==='sp' ? loadSp() : state.tab==='sc' ? loadSc() : state.tab==='lb' ? loadLb() : state.tab==='vh' ? loadVh() : state.tab==='fc' ? loadFc() : state.tab==='px' ? loadPx() : state.tab==='ab' ? loadAb() : state.tab==='hr' ? loadHr() : state.tab==='adm' ? loadAdm() : (state.tab==='stat' ? loadStat() : loadRep()));
   return p.catch(function(e){
     var msg=(e&&e.message)||'알 수 없는 오류';
     $('p-'+state.tab).innerHTML='<div class="card empty">데이터를 불러오지 못했어요.<br>'+esc(msg)+'<br>잠시 후 새로고침을 눌러 주세요.</div>';
@@ -3825,7 +4346,7 @@ function showTab(t){
   if(t!=='adm'&&!featOk(t)) return;
   state.tab=t;
   document.querySelectorAll('.tabs button').forEach(function(b){var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
-  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','pk','dc','tr','fa','eq','sv','mn','adm'].forEach(function(k){$('p-'+k).classList.toggle('on',k===t);});
+  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','es','pk','dc','tr','fa','eq','sv','mn','adm'].forEach(function(k){$('p-'+k).classList.toggle('on',k===t);});
   load();
 }
 
@@ -4006,7 +4527,7 @@ window.__mn={rcmCell:rcmCell,rcmGroup:rcmGroup,rcmOpen:rcmOpen,rcmPreset:rcmPres
 
 /* ===== 하단 메뉴 + 더보기 ===== */
 var GNAV_MAIN=[['now','현황판','🏠'],['div','사업부','🏢'],['at','근태','🗓️'],['ab','비정상상황','🚨']];
-var GNAV_MORE=[['mn','메뉴 권한','🔐'],['sp','특별근무','⏰'],['sc','일정','📅'],['lb','자료실','📁'],['stat','통계','📈'],['vh','차량','🚗'],['fc','청결예보','🧹'],['px','여객','🛫'],['hr','인사·파견','👥'],['oh','인사발령','🗂️'],['aw','포상','🏅'],['fi','FIELD ISSUE','🚨'],['rep','리포트','📝'],['pk','주차 현황','🅿️'],['dc','출국장 혼잡도','🛃'],['tr','교통정보','🚆'],['fa','시설 현황','🏢'],['eq','장비 현황','🔧'],['sv','이용 설문','🗳️'],['adm','관리','⚙️']];
+var GNAV_MORE=[['mn','메뉴 권한','🔐'],['sp','특별근무','⏰'],['sc','일정','📅'],['lb','자료실','📁'],['stat','통계','📈'],['vh','차량','🚗'],['fc','청결예보','🧹'],['px','여객','🛫'],['hr','인사·파견','👥'],['oh','인사발령','🗂️'],['aw','포상','🏅'],['fi','FIELD ISSUE','🚨'],['es','근태 통계','📈'],['rep','리포트','📝'],['pk','주차 현황','🅿️'],['dc','출국장 혼잡도','🛃'],['tr','교통정보','🚆'],['fa','시설 현황','🏢'],['eq','장비 현황','🔧'],['sv','이용 설문','🗳️'],['adm','관리','⚙️']];
 function gnavOk(k){ if(k==='adm'){var b=$('tabAdm');return !!b&&b.style.display!=='none';} return featOk(k); }
 function gnavDraw(){
   var box=document.querySelector('#gnav .in'); if(!box) return;
@@ -4017,7 +4538,7 @@ function gnavDraw(){
   box.innerHTML=h;
   box.querySelectorAll('button').forEach(function(b){b.onclick=function(){ if(b.dataset.g==='more') gmoreOpen(); else showTab(b.dataset.g); };});
 }
-var GSIDE=[['인력·근태',['now','div','at','sp','hr','oh','aw','fi']],['운영',['ab','vh','fc','px','pk','dc','tr','fa','eq','stat','rep']],['기타',['sc','lb','sv','mn','adm']]];
+var GSIDE=[['인력·근태',['now','div','at','sp','hr','oh','aw','fi','es']],['운영',['ab','vh','fc','px','pk','dc','tr','fa','eq','stat','rep']],['기타',['sc','lb','sv','mn','adm']]];
 function gsideDraw(){
   var box=$('gside'); if(!box) return;
   var all={}; GNAV_MAIN.concat(GNAV_MORE).forEach(function(x){all[x[0]]=x;});

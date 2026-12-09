@@ -559,7 +559,7 @@ var T1C_TTL=300000; // 5분
 function t1CKey(k){ var u='x'; try{ if(typeof me!=='undefined'&&me&&me.id) u=me.id; }catch(e){} return 't1c_'+u+'_'+k; }
 function t1CGet(k,ttl){ try{ var s=localStorage.getItem(t1CKey(k)); if(!s) return null; var o=JSON.parse(s); if(!o||typeof o.t!=='number'||(Date.now()-o.t)>(ttl||t1cTtl(k))) return null; return o.d; }catch(e){ return null; } }
 // ★ 2026-10-28 갱신 주기 설정(마스터 전용 화면에서 조절, DB app_settings 'refresh' 에 저장) — 값이 없으면 아래 기본값 그대로
-var T1CFG_DEF={cache:{voc:5,lost:5,acc:5,quota:5,slothist:5},poll:{notif:30,mpfix:180,acct:30,dash:60,fc:180,beat:60},chat:false,num:{leader:false,manager:false,admin:false},pre:{stats:false},xteam:false,menu:{execdash:{on:true,roles:['admin','manager','leader']},forecast:{on:true,roles:['admin','manager','leader','acting_leader']},floorrpt:{on:true,roles:['admin','manager','leader'],am:true,pm:true},pax:{on:true,roles:['admin','manager','leader','acting_leader']},statsdash:{on:true,roles:['admin','manager','leader','acting_leader','group_leader','division_head','other']},mreport:{on:true,roles:['admin','manager','leader','acting_leader','group_leader','division_head','other']},park:{on:true,roles:[]},cong:{on:true,roles:[]},traffic:{on:true,roles:[]}}}; // menu=마스터가 정하는 메뉴 사용 여부·역할(기본값=기존 동작) / pre.stats=메인 진입 시 월간 통계 미리 조회(기본 끔, 마스터가 켬) / cache=분, poll=초 / num=숫자 직접 입력 허용(마스터 설정)
+var T1CFG_DEF={cache:{voc:5,lost:5,acc:5,quota:5,slothist:5},poll:{notif:30,mpfix:180,acct:30,dash:60,fc:180,beat:60},chat:false,num:{leader:false,manager:false,admin:false},pre:{stats:false},xteam:false,menu:{execdash:{on:true,roles:['admin','manager','leader']},forecast:{on:true,roles:['admin','manager','leader','acting_leader']},floorrpt:{on:true,roles:['admin','manager','leader'],am:true,pm:true},pax:{on:true,roles:['admin','manager','leader','acting_leader']},statsdash:{on:true,roles:['admin','manager','leader','acting_leader','group_leader','division_head','other']},mreport:{on:true,roles:['admin','manager','leader','acting_leader','group_leader','division_head','other']},park:{on:true,roles:[]},cong:{on:true,roles:[]},traffic:{on:true,roles:[]},fieldissue:{on:true,roles:[]}}}; // menu=마스터가 정하는 메뉴 사용 여부·역할(기본값=기존 동작) / pre.stats=메인 진입 시 월간 통계 미리 조회(기본 끔, 마스터가 켬) / cache=분, poll=초 / num=숫자 직접 입력 허용(마스터 설정)
 var T1CFG=JSON.parse(JSON.stringify(T1CFG_DEF));
 // 숫자 직접 입력 허용 여부: 마스터는 항상, 조장·대리조장/팀장/어드민은 마스터가 켠 경우만
 // 메뉴 사용 가능 여부: master는 항상 허용 / 끄면 모두 차단 / 켜져 있으면 체크된 역할만 (역할 목록에 없는 계정은 'other')
@@ -1743,6 +1743,12 @@ function t1CClear(name){ try{ for(var i=localStorage.length-1;i>=0;i--){ var key
         <span class="menu-arrow">입력하기 →</span>
       </button>
 
+      <button class="menu-btn" id="fiMenuBtn" onclick="go('fieldissue')" style="display:none">
+        <span class="menu-icon" style="font-size:18px">🚨</span>
+        <div class="menu-title">FIELD ISSUE</div>
+        <div class="menu-desc">현장 돌발상황 작성·공유</div>
+        <span class="menu-arrow">작성/조회 →</span>
+      </button>
       <button class="menu-btn" id="menuBtnAwards" onclick="go('awards')" style="display:none">
         <span class="menu-icon" style="font-size:18px;line-height:18px">🏅</span>
         <div class="menu-title">포상관리</div>
@@ -2024,6 +2030,17 @@ function t1CClear(name){ try{ for(var i=localStorage.length-1;i>=0;i--){ var key
         <div style="font-size:12px;color:var(--g5)">기타 <b id="dW_misc" style="color:var(--g7)">0</b></div>
       </div>
     </div>
+  </div>
+  <!-- FIELD ISSUE 카드 (권한자) -->
+  <div class="stat-box" id="fiHomeCard" style="margin:8px 13px;cursor:pointer;display:none" onclick="go('fieldissue')">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div class="s-lbl">🚨 FIELD ISSUE</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div id="fiHomeCount" style="font-size:13px;font-weight:800;color:var(--g5)">오늘 0건</div>
+        <button onclick="event.stopPropagation();fiOpenNew()" style="padding:6px 12px;border:none;border-radius:16px;background:#CE8079;color:#fff;font-size:13px;font-weight:800;cursor:pointer">＋ 작성</button>
+      </div>
+    </div>
+    <div id="fiHomeBody"><div style="color:var(--g3);font-size:13px">불러오는 중...</div></div>
   </div>
   <!-- 관리자 출근 현황 카드 -->
   <div class="stat-box" style="margin:8px 13px;cursor:pointer" onclick="mpTab(4);go('mp')">
@@ -5470,7 +5487,129 @@ body.wl-printing #sWorkLog #wlBody{padding:0 !important}body.wl-printing #sWorkL
   .wf-ehl{max-height:none;overflow:visible;border:none;background:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px;align-items:start}
   .wf-ehl>div{border:1px solid var(--g2)!important;border-radius:12px;background:#fff;padding:12px 14px!important}
 }
+/* FIELD ISSUE */
+.fiWrap{padding:13px;max-width:1200px;margin:0 auto}
+.fiNewBtn{width:100%;margin-bottom:12px;font-size:16px;padding:13px;background:linear-gradient(135deg,#CE8079,#B0645D)!important;color:#fff!important}
+.fiSide{display:none}
+.fiRow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.fiChip{padding:8px 14px;border-radius:20px;background:var(--g1);color:var(--g5);font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid transparent}
+.fiChip.on{background:#FBEDEB;color:#B0645D;border-color:#CE8079}
+.fiSummary{font-size:14px;font-weight:800;color:var(--g7);margin:4px 2px 10px}
+.fiList{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.fiCard{background:#fff;border-radius:14px;box-shadow:0 1px 6px rgba(0,0,0,.07);padding:14px 15px 12px;border-left:6px solid var(--g2);min-width:0}
+.fiCard{border-left-color:#F3DEDB}.fiCard.urg{border-left-color:#CE8079;background:#FFFCFB}
+.fiTop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.fiTime{font-size:14px;font-weight:900;color:var(--navy);margin-right:2px}
+.fiTag{display:inline-block;padding:3px 10px;border-radius:8px;font-size:12.5px;font-weight:800;background:var(--navy-bg);color:var(--navy)}
+.fiTag.ls{background:#E7F0FF;color:#1B4FBE}.fiTag.as{background:#E6F6F1;color:#0B6B5E}
+.fiTag.u{background:#FBEDEB;color:#B0645D}
+.fiBody{font-size:16px;line-height:1.55;color:var(--g7);white-space:pre-wrap;word-break:break-word}
+.fiPhoto{margin-top:10px;max-width:100%;max-height:200px;border-radius:10px;border:1px solid var(--g2);cursor:zoom-in;display:block}
+.fiFoot{margin-top:9px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--g4)}
+.fiFoot button{padding:5px 11px;border:1.5px solid var(--g2);border-radius:8px;background:#fff;color:var(--g6);font-size:13px;font-weight:700;cursor:pointer}
+.fiAuto{background:var(--g1);border-radius:12px;padding:11px 13px;margin-bottom:12px;font-size:14px;color:var(--g6);line-height:1.7}
+.fiAuto b{color:var(--g7)}
+.fiRes{margin-top:8px;padding:9px 12px;border-radius:10px;background:#F1F6F3;color:#2F5E4E;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.fiRes b{display:block;font-size:12.5px;color:#4C8A74;margin-bottom:2px}
+.fiUrg{display:flex;gap:8px}
+.fiUrg>div{flex:1;text-align:center;padding:12px 0;border-radius:12px;background:var(--g1);color:var(--g5);font-size:16px;font-weight:800;cursor:pointer;border:2px solid transparent}
+.fiUrg>div.on{background:#EEF3F8;color:var(--navy);border-color:var(--navy)}
+.fiUrg>div.on.u{background:#FBEDEB;color:#B0645D;border-color:#CE8079}
+.fiPhotoBtn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--navy-bg);color:var(--navy);font-size:14px;font-weight:800;cursor:pointer}
+.fiHomeRow{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--g1);font-size:14px;min-width:0}
+.fiHomeRow:first-child{border-top:none}
+.fiHomeRow .t{flex:none;font-weight:900;color:var(--navy)}
+.fiHomeRow .x{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--g6)}
+#fiSaveBtn{background:linear-gradient(135deg,#CE8079,#B0645D)!important;color:#fff!important}
+.fiNavRow{display:flex;align-items:center;gap:8px;margin-bottom:12px}.fiNav{cursor:pointer;padding:7px 12px;border-radius:10px;background:var(--g1);font-size:15px;font-weight:800;color:var(--g5);flex:none}.fiDate{flex:1;min-width:0;padding:8px 10px;border:1.5px solid var(--g2);border-radius:10px;font-size:15px;font-weight:700;color:var(--g7);background:#fff}
+.fiSideBox{background:#fff;border-radius:14px;box-shadow:0 1px 6px rgba(0,0,0,.07);padding:16px;margin-bottom:12px}
+.fiSideT{font-size:13px;font-weight:800;color:var(--g4);margin-bottom:9px}
+.fiBig{display:flex;gap:10px}
+.fiBig>div{flex:1;background:var(--g1);border-radius:12px;padding:12px 8px;text-align:center}
+.fiBig>div.u{background:#FDF3F2}
+.fiBig b{display:block;font-size:30px;font-weight:900;color:var(--navy);line-height:1.1}
+.fiBig>div.u b{color:#B0645D}
+.fiBig span{font-size:13px;color:var(--g5);font-weight:700}
+.fiFRow{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:10px;font-size:15px;font-weight:700;color:var(--g6);cursor:pointer}
+.fiFRow:hover{background:var(--g1)}
+.fiFRow.on{background:#FBEDEB;color:#B0645D}
+.fiFRow i{font-style:normal;font-weight:900;min-width:26px;text-align:right}
+@media(min-width:900px){
+  .fiWrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start;padding:18px}
+  .fiMain{min-width:0}
+  .fiSide{display:block;position:sticky;top:12px}
+  .fiMain>.fiNewBtn,.fiMain>.fiFilters{display:none}
+  .fiList{grid-template-columns:minmax(0,1fr);gap:12px}
+  .fiCard{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:16px;padding:16px 18px}
+  .fiCard .fiTop,.fiCard .fiBody,.fiCard .fiRes,.fiCard .fiFoot{grid-column:1}
+  .fiCard .fiPhoto{grid-column:2;grid-row:1/span 3;margin:0;max-height:170px;width:100%;object-fit:cover}
+  .fiNewBtn{width:100%;padding:14px}
+}
 </style>
+<!-- ══ FIELD ISSUE (현장 돌발상황 공유) ══ -->
+<div id="sFieldIssue" class="scr" style="display:none">
+  <div class="pg-hd">
+    <div><h1>🚨 FIELD ISSUE</h1><div class="pg-sub">현장 돌발상황 작성·공유</div></div>
+    <button class="hd-back" onclick="go('main')">← 메뉴</button>
+  </div>
+  <div class="fiWrap">
+    <div class="fiSide" id="fiSide"></div>
+    <div class="fiMain">
+    <button class="btn-prim fiNewBtn" onclick="fiOpenNew()">＋ 새 이슈 작성</button>
+    <div class="fiFilters">
+      <div class="fiRow" id="fiFPeriod"></div>
+      <div class="fiRow" id="fiFFloor"></div>
+    </div>
+    <div id="fiSummary" class="fiSummary"></div>
+    <div id="fiList" class="fiList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="fiModal" class="modal-bg">
+  <div class="modal" style="max-width:480px;width:100%">
+    <div class="m-hd" style="background:linear-gradient(135deg,var(--navy),#B27570)"><h3 id="fiModalTitle">🚨 FIELD ISSUE 작성</h3><button onclick="hideM('fiModal')" class="m-x">×</button></div>
+    <div style="padding:15px 17px;overflow-y:auto">
+      <div id="fiAutoInfo" class="fiAuto"></div>
+      <div class="fg">
+        <label class="f-lbl">발생 일시 *</label>
+        <input type="datetime-local" id="fiDT" class="ri" style="font-size:16px">
+      </div>
+      <div class="fg">
+        <label class="f-lbl">구역</label>
+        <div class="rg" id="fiZoneG" style="flex-wrap:wrap;gap:6px"></div>
+      </div>
+      <div class="fg">
+        <label class="f-lbl">층 *</label>
+        <div class="rg" id="fiFloorG" style="flex-wrap:wrap;gap:6px"></div>
+      </div>
+      <div class="fg">
+        <label class="f-lbl">긴급도 *</label>
+        <div class="fiUrg"><div id="fiUrg0" onclick="fiSetUrg('일반')">일반</div><div id="fiUrg1" onclick="fiSetUrg('긴급')">🔥 긴급</div></div>
+      </div>
+      <div class="fg">
+        <label class="f-lbl">이슈 내용 *</label>
+        <textarea id="fiContent" class="ri" rows="5" maxlength="2000" placeholder="예) 3F 동편 화장실 배관 누수로 바닥에 물이 고여 있음. 안전 표지 설치 후 시설팀 연락함" style="resize:vertical;font-size:16px"></textarea>
+      </div>
+      <div class="fg">
+        <label class="f-lbl">처리결과 <span style="font-weight:600;color:var(--g4)">(선택 · 나중에 입력 가능)</span></label>
+        <textarea id="fiResult" class="ri" rows="3" maxlength="2000" placeholder="예) 시설팀 보수 완료, 14:20 바닥 청소 후 안전 표지 철거" style="resize:vertical;font-size:16px"></textarea>
+      </div>
+      <div class="fg" id="fiPhotoBox">
+        <label class="f-lbl">사진 (1장 · 자동 축소)</label>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <label class="fiPhotoBtn">📷 사진 선택<input type="file" id="fiPhotoIn" accept="image/*" style="display:none" onchange="fiPickPhoto(this)"></label>
+          <button type="button" id="fiPhotoDel" onclick="fiClearPhoto()" style="display:none;padding:9px 14px;border:1.5px solid var(--g2);border-radius:10px;background:#fff;color:var(--g5);font-size:14px;font-weight:700;cursor:pointer">사진 삭제</button>
+          <span id="fiPhotoInfo" style="font-size:13px;color:var(--g4)"></span>
+        </div>
+        <img id="fiPhotoPrev" style="display:none;max-width:100%;max-height:220px;border-radius:12px;margin-top:10px;border:1px solid var(--g2)">
+      </div>
+      <button class="btn-prim" id="fiSaveBtn" onclick="fiSave()" style="width:100%">💾 등록</button>
+      <button id="fiDelBtn" onclick="fiDelete()" style="display:none;width:100%;margin-top:8px;padding:11px;background:var(--danger-bg);color:var(--danger);border:1.5px solid var(--danger);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer">🗑 삭제</button>
+    </div>
+  </div>
+</div>
+<div id="fiPhotoView" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);align-items:center;justify-content:center" onclick="this.style.display='none'"><img id="fiPhotoViewImg" style="max-width:96vw;max-height:92vh;border-radius:10px"></div>
+
 <!-- ══ 항공 여객 (업로드·수정 + 통계) ══ -->
 <div id="sPax" class="scr">
   <div class="pg-hd">
@@ -8977,7 +9116,7 @@ window.addEventListener('popstate', function(e){
 });
 
 // ─ 화면 전환 (단순! display:block/none만 사용) ─
-const SCREENS=['sAwards','sHr','sEduRpt','sRefreshCfg','sHazard','sLogin','sReg','sMain','sMp','sHo','sChat','sIso9001','sNews','sSafety','sManual','sRisk','sTraining','sAccident','sGroupChat','sAdmin','sVeh','sKpi','sFacility','sVoc','sLost','sEquipment','sWaste','sNotice','sStatsDash','sMReport','sExecDash','sDownloadCenter','sWorkVeh','sJointWork','sToiletMgmt','sShowerMgmt','sSmokingMgmt','sRestMgmt','sStorageMgmt','sBabyMgmt','sOfficeMgmt','sActiveUsers','sPerf','sDeleteLogs','sAdc','sEduEvent','sEduAttend','sWorkforce','sWorkSchedule','sSpecialWork','sForecast','sPax','sPark','sCong','sTraffic','sWorkLog','sCampaign','sCampaignDetail','sEmpRoster','sNcf','sMtg','sMtgWeekDetail','sMtgMonthDetail','sMtgWeekWrite','sMtgMonthWrite','sMtgWeekReport','sMtgMonthReport','sMtgMonthItemEdit','sMtgWeekItemEdit'];
+const SCREENS=['sFieldIssue','sAwards','sHr','sEduRpt','sRefreshCfg','sHazard','sLogin','sReg','sMain','sMp','sHo','sChat','sIso9001','sNews','sSafety','sManual','sRisk','sTraining','sAccident','sGroupChat','sAdmin','sVeh','sKpi','sFacility','sVoc','sLost','sEquipment','sWaste','sNotice','sStatsDash','sMReport','sExecDash','sDownloadCenter','sWorkVeh','sJointWork','sToiletMgmt','sShowerMgmt','sSmokingMgmt','sRestMgmt','sStorageMgmt','sBabyMgmt','sOfficeMgmt','sActiveUsers','sPerf','sDeleteLogs','sAdc','sEduEvent','sEduAttend','sWorkforce','sWorkSchedule','sSpecialWork','sForecast','sPax','sPark','sCong','sTraffic','sWorkLog','sCampaign','sCampaignDetail','sEmpRoster','sNcf','sMtg','sMtgWeekDetail','sMtgMonthDetail','sMtgWeekWrite','sMtgMonthWrite','sMtgWeekReport','sMtgMonthReport','sMtgMonthItemEdit','sMtgWeekItemEdit'];
 function goStatsDash(){
   go('statsdash');
   loadMonthlyStats();
@@ -11980,6 +12119,7 @@ async function wlAnExcel(){
 }
 
 function go(name){
+  if(name==='fieldissue'&&!fiCan()){ toast('⚠️ FIELD ISSUE 사용 권한이 없습니다. master에게 요청하세요'); return; }
   if(name==='awards'&&!awCan()){ toast('⚠️ 포상관리 열람 권한이 없습니다. master에게 요청하세요'); return; }
   if(name==='hr'&&me&&me.role!=='master'&&HR.allowed===false){ toast('⚠️ 열람 권한이 없습니다. master에게 요청하세요'); return; }
   if(name==='refreshcfg'&&(!me||me.role!=='master')){ toast('⚠️ 최고관리자만 접근할 수 있습니다'); return; }
@@ -12032,7 +12172,7 @@ function go(name){
   resumeSave();
   if(typeof FACILITY_MENU_KEYS!=='undefined'&&FACILITY_MENU_KEYS.indexOf(name)!==-1) bumpFacilityMenuView(name);
   updateIosBackBtn();
-  const map={awards:'sAwards',hr:'sHr',eduRpt:'sEduRpt',login:'sLogin',reg:'sReg',main:'sMain',mp:'sMp',ho:'sHo',chat:'sChat',iso9001:'sIso9001',news:'sNews',safety:'sSafety',manual:'sManual',risk:'sRisk',training:'sTraining',accident:'sAccident',groupchat:'sGroupChat',admin:'sAdmin',veh:'sVeh',kpi:'sKpi',facility:'sFacility',voc:'sVoc',lost:'sLost',equipment:'sEquipment',waste:'sWaste',notice:'sNotice',statsdash:'sStatsDash',mreport:'sMReport',execdash:'sExecDash',downloadcenter:'sDownloadCenter',workveh:'sWorkVeh',jointwork:'sJointWork',toilet:'sToiletMgmt',shower:'sShowerMgmt',smoking:'sSmokingMgmt',rest:'sRestMgmt',storage:'sStorageMgmt',baby:'sBabyMgmt',office:'sOfficeMgmt',activeUsers:'sActiveUsers',refreshcfg:'sRefreshCfg',hazard:'sHazard',perf:'sPerf',deleteLogs:'sDeleteLogs',admconfirm:'sAdc',eduevent:'sEduEvent',eduattend:'sEduAttend',workforce:'sWorkforce',workschedule:'sWorkSchedule',specialwork:'sSpecialWork',forecast:'sForecast',pax:'sPax',park:'sPark',cong:'sCong',traffic:'sTraffic',worklog:'sWorkLog',campaign:'sCampaign',campaigndetail:'sCampaignDetail',emproster:'sEmpRoster',noticeconfirm:'sNcf',mtgmaterial:'sMtg',mtgweekdetail:'sMtgWeekDetail',mtgmonthdetail:'sMtgMonthDetail',mtgweekwrite:'sMtgWeekWrite',mtgmonthwrite:'sMtgMonthWrite',mtgweekreport:'sMtgWeekReport',mtgmonthreport:'sMtgMonthReport',mtgmonthitemedit:'sMtgMonthItemEdit',mtgweekitemedit:'sMtgWeekItemEdit'};
+  const map={fieldissue:'sFieldIssue',awards:'sAwards',hr:'sHr',eduRpt:'sEduRpt',login:'sLogin',reg:'sReg',main:'sMain',mp:'sMp',ho:'sHo',chat:'sChat',iso9001:'sIso9001',news:'sNews',safety:'sSafety',manual:'sManual',risk:'sRisk',training:'sTraining',accident:'sAccident',groupchat:'sGroupChat',admin:'sAdmin',veh:'sVeh',kpi:'sKpi',facility:'sFacility',voc:'sVoc',lost:'sLost',equipment:'sEquipment',waste:'sWaste',notice:'sNotice',statsdash:'sStatsDash',mreport:'sMReport',execdash:'sExecDash',downloadcenter:'sDownloadCenter',workveh:'sWorkVeh',jointwork:'sJointWork',toilet:'sToiletMgmt',shower:'sShowerMgmt',smoking:'sSmokingMgmt',rest:'sRestMgmt',storage:'sStorageMgmt',baby:'sBabyMgmt',office:'sOfficeMgmt',activeUsers:'sActiveUsers',refreshcfg:'sRefreshCfg',hazard:'sHazard',perf:'sPerf',deleteLogs:'sDeleteLogs',admconfirm:'sAdc',eduevent:'sEduEvent',eduattend:'sEduAttend',workforce:'sWorkforce',workschedule:'sWorkSchedule',specialwork:'sSpecialWork',forecast:'sForecast',pax:'sPax',park:'sPark',cong:'sCong',traffic:'sTraffic',worklog:'sWorkLog',campaign:'sCampaign',campaigndetail:'sCampaignDetail',emproster:'sEmpRoster',noticeconfirm:'sNcf',mtgmaterial:'sMtg',mtgweekdetail:'sMtgWeekDetail',mtgmonthdetail:'sMtgMonthDetail',mtgweekwrite:'sMtgWeekWrite',mtgmonthwrite:'sMtgMonthWrite',mtgweekreport:'sMtgWeekReport',mtgmonthreport:'sMtgMonthReport',mtgmonthitemedit:'sMtgMonthItemEdit',mtgweekitemedit:'sMtgWeekItemEdit'};
   const id=map[name]||name;
   SCREENS.forEach(s=>{
     const el=document.getElementById(s);
@@ -12078,6 +12218,7 @@ function go(name){
   if(name==='eduevent'){ eeTab(0); }
   if(name==='mtgmaterial'){ mtgTab(_mtgLastTab); }
   if(name==='workschedule'){ loadWfEmployees(); try{ wfPlanInit(); }catch(e){} }
+  if(name==='fieldissue') fiEnter();
   if(name==='awards'){ awEnter(); }
   if(name==='hr'){ hrEnter(); }
   if(name==='eduRpt'){ erEnter(); }
@@ -12511,6 +12652,7 @@ var ALL_MENU_ITEMS=[
   {key:'workschedule', icon:'📅', title:'휴무계획', action:"go('workschedule')"},
   {key:'specialwork', icon:'📌', title:'특별근무', action:"go('specialwork')"},
   {key:'hr', icon:'🗂️', title:'인사발령 이력', action:"go('hr')", hidden:function(){ return !hrCan(); }},
+  {key:'fieldissue', icon:'🚨', title:'FIELD ISSUE', action:"go('fieldissue')", hidden:function(){ return !fiCan(); }},
   {key:'awards', icon:'🏅', title:'포상관리', action:"go('awards')", hidden:function(){ return !awCan(); }},
   {key:'eduRpt', icon:'📋', title:'교육 실적 보고서', action:"go('eduRpt')", hidden:function(){ return !erCan(); }},
   {key:'worklog', icon:'📝', title:'현장작업일지', action:"go('worklog')"},
@@ -12808,6 +12950,7 @@ async function tabCfgReset(){
 // 카테고리 안의 메뉴 버튼이 전부 숨겨져 있으면(권한 없음) 카테고리 제목도 같이 숨김
 function updateMenuCatVisibility(){
   try{ if(me&&me.role!=='master'&&AW.allowed===undefined&&!AW._chk) awCheckAccess(); }catch(e){}
+  try{ var _fib=document.getElementById('fiMenuBtn'); if(_fib) _fib.style.display=fiCan()?'':'none'; var _fic=document.getElementById('fiHomeCard'); if(_fic){ if(!fiCan()) _fic.style.display='none'; else if(_fic.style.display==='none') fiLoadHome(); } }catch(e){}
   try{ var _awb=document.getElementById('menuBtnAwards'); if(_awb) _awb.style.display=awCan()?'':'none'; }catch(e){}
   try{ if(me&&me.role!=='master'&&HR.allowed===undefined&&!HR._chk) hrCheckAccess(); }catch(e){}
   try{ var _hrb=document.getElementById('menuBtnHr'); if(_hrb) _hrb.style.display=hrCan()?'':'none'; }catch(e){}
@@ -40054,7 +40197,7 @@ function rcmHtml(card){
     +head+cnt+rows
     +'<div style="font-size:11.5px;color:#6B7280;margin-top:8px;line-height:1.45">현황판·통계·청결예보·항공여객·주차·출국장·교통정보는 위쪽 「통계·현황 메뉴 사용 설정」에서 정합니다. 「팀장·총괄·임원 전체」는 해당 열을 모두 켭니다.</div></div>';
 }
-var RC_MENU=[['execdash','현황판','경영진 실시간 운영 현황판 (기존과 같이 관리자·팀장·조장만 선택 가능)',['admin','manager','leader']],['forecast','T1청결예보','민원 기반 청소수요 예보 (앱을 열 때 1회 팝업)',['admin','manager','leader','acting_leader']],['floorrpt','층별 인력현황 리포트','매일 08:20·14:00 전체화면 팝업과 푸시 알림. 끄면 팝업만 멈추고 누적 기록은 계속 쌓입니다.',['admin','manager','leader']],['pax','항공 여객','공항 엑셀 업로드·여객 통계',['admin','manager','leader','acting_leader']],['statsdash','통계 대시보드','일간·월간·연간 운영 통계',null],['mreport','월간·연간 리포트','항목별 종합 리포트',null],['park','주차현황','T1·T2 주차 현황과 청결예보 "지금 현황"의 주차 카드 (처음에는 마스터만)',['admin','manager','leader','acting_leader']],['cong','터미널 실시간 현황','T1·T2 출국장·입국장 대기·공기질 현황과 청결예보 "지금 현황"의 출국장 카드 (처음에는 마스터만)',['admin','manager','leader','acting_leader']],['traffic','직원 교통정보','공항철도·공항버스·셔틀버스 시간 정보 (처음에는 마스터만)',null]];
+var RC_MENU=[['execdash','현황판','경영진 실시간 운영 현황판 (기존과 같이 관리자·팀장·조장만 선택 가능)',['admin','manager','leader']],['forecast','T1청결예보','민원 기반 청소수요 예보 (앱을 열 때 1회 팝업)',['admin','manager','leader','acting_leader']],['floorrpt','층별 인력현황 리포트','매일 08:20·14:00 전체화면 팝업과 푸시 알림. 끄면 팝업만 멈추고 누적 기록은 계속 쌓입니다.',['admin','manager','leader']],['pax','항공 여객','공항 엑셀 업로드·여객 통계',['admin','manager','leader','acting_leader']],['statsdash','통계 대시보드','일간·월간·연간 운영 통계',null],['mreport','월간·연간 리포트','항목별 종합 리포트',null],['park','주차현황','T1·T2 주차 현황과 청결예보 "지금 현황"의 주차 카드 (처음에는 마스터만)',['admin','manager','leader','acting_leader']],['cong','터미널 실시간 현황','T1·T2 출국장·입국장 대기·공기질 현황과 청결예보 "지금 현황"의 출국장 카드 (처음에는 마스터만)',['admin','manager','leader','acting_leader']],['traffic','직원 교통정보','공항철도·공항버스·셔틀버스 시간 정보 (처음에는 마스터만)',null],['fieldissue','FIELD ISSUE','현장 돌발상황 작성·조회·푸시알림·홈 카드 (처음에는 마스터만)',['admin','manager','leader']]];
 var RC_ROLES=[['admin','관리자'],['manager','팀장'],['leader','조장'],['acting_leader','조장대행'],['group_leader','그룹장'],['division_head','본부장'],['other','기타 계정']];
 function rcFrSlot(k,on){ if(!RC) return; RC.menu.floorrpt[k]=!!on; rcRender(); }
 function rcMenuOn(k,on){ if(!RC) return; RC.menu[k].on=!!on; rcRender(); }
@@ -52168,6 +52311,238 @@ async function pushOptInEnable(){
     pushOptInDismiss();
   }catch(e){ toast('알림 설정 실패: '+(e&&_safeErrMsg(e)?_safeErrMsg(e):e)); }
 }
+// ═══ FIELD ISSUE — 현장 돌발상황 작성·공유 ═══
+var FI={rows:[],mode:'live',d:'',y:0,m:0,period:'today',floor:'',editId:null,floor_sel:'',urg:'일반',photo:null,photoOld:null,clearPhoto:false};
+var FI_FLOORS=['B2F','B1F','1F','2F','3F','4F','집하장','기타'];
+function fiCan(){ return !!me&&(me.role==='master'||((me.role==='admin'||me.role==='manager'||me.role==='leader')&&menuAccess('fieldissue'))); }
+function fiPushRoles(){ var c=(T1CFG.menu&&T1CFG.menu.fieldissue)||{on:true,roles:[]}; var r=['master']; if(c.on!==false) ['admin','manager','leader'].forEach(function(x){ if(c.roles.indexOf(x)!==-1) r.push(x); }); return r; }
+function fiZoneOf(){ if(!me||me.division_id!=='T1') return null; var m=String((me&&me.team)||'').match(/^(\d+)팀/); if(!m) return null; var n=parseInt(m[1],10); return [1,2,5,6,7].indexOf(n)>=0?'LS':([3,4,8,9,10].indexOf(n)>=0?'AS':null); }
+function fiZoneLbl(z){ return z==='LS'?'랜드':(z==='AS'?'에어':''); }
+function fiMyTeamLbl(){ var t=String((me&&me.team)||''); return t==='운영'?'운영팀':t; }
+function fiPad(n){ return String(n).padStart(2,'0'); }
+function fiFmt(iso){ var d=new Date(new Date(iso).getTime()+9*3600000); return fiPad(d.getUTCMonth()+1)+'/'+fiPad(d.getUTCDate())+' '+fiPad(d.getUTCHours())+':'+fiPad(d.getUTCMinutes()); }
+function fiHM(iso){ var d=new Date(new Date(iso).getTime()+9*3600000); return fiPad(d.getUTCHours())+':'+fiPad(d.getUTCMinutes()); }
+function fiTodayStr(){ return new Date(Date.now()+9*3600000).toISOString().slice(0,10); }
+function fiIsToday(iso){ return new Date(new Date(iso).getTime()+9*3600000).toISOString().slice(0,10)===fiTodayStr(); }
+async function fiFetch(days){
+  var q=sb.from('field_issues').select('*').order('created_at',{ascending:false});
+  if(days) q=q.gte('created_at',new Date(Date.now()-days*86400000).toISOString());
+  var r=await q.limit(300);
+  return r;
+}
+async function fiLoadHome(){
+  var card=document.getElementById('fiHomeCard'); if(!card) return;
+  if(!fiCan()){ card.style.display='none'; return; }
+  card.style.display='block';
+  try{
+    var r=await fiFetch(3); if(r.error) throw r.error;
+    var rows=r.data||[], td=rows.filter(function(x){ return fiIsToday(x.created_at); });
+    var urg=td.filter(function(x){ return x.urgency==='긴급'; }).length;
+    document.getElementById('fiHomeCount').innerHTML='오늘 '+td.length+'건'+(urg?' · <span style="color:#B0645D">긴급 '+urg+'</span>':'');
+    var show=rows.slice(0,3), b=document.getElementById('fiHomeBody');
+    b.innerHTML=show.length?show.map(function(x){ var z=fiZoneLbl(x.zone);
+      return '<div class="fiHomeRow"><span class="t">'+fiFmt(x.created_at).slice(6)+'</span><span style="flex:none;font-weight:800;color:#B0645D">'+(x.urgency==='긴급'?'긴급 ':'')+'</span><span style="flex:none;color:var(--g5);font-weight:700">'+sfEsc(x.floor)+(z?' · '+z:'')+'</span><span class="x">'+sfEsc(String(x.content||'').replace(/\s+/g,' '))+'</span></div>'; }).join('')
+      :'<div style="color:var(--g4);font-size:14px;padding:4px 0">최근 3일간 등록된 이슈가 없습니다</div>';
+  }catch(e){ document.getElementById('fiHomeBody').innerHTML='<div style="color:var(--g4);font-size:13px">불러오지 못했습니다</div>'; }
+}
+async function fiEnter(quiet){
+  if(!fiCan()){ toast('⚠️ 사용 권한이 없습니다'); return; }
+  fiRenderFilters();
+  if(!FI.uid){ try{ var _u=await sb.auth.getUser(); FI.uid=_u&&_u.data&&_u.data.user&&_u.data.user.id; }catch(e){} }
+  if(!quiet) document.getElementById('fiList').innerHTML='<div style="padding:20px;color:var(--g3)">불러오는 중...</div>';
+  try{ var rg=fiRange(); var rows=await msFetchAll(function(){ return sb.from('field_issues').select('*').order('created_at',{ascending:false}).gte('created_at',new Date(rg[0]+'T00:00:00+09:00').toISOString()).lte('created_at',new Date(rg[1]+'T23:59:59+09:00').toISOString()); }); FI.rows=(rows&&rows.data)||[]; if(rows&&rows.error) throw rows.error; }catch(e){ FI.rows=[]; toast('불러오기 오류'); }
+  fiRenderList();
+}
+function fiRange(){
+  var t=fiTodayStr();
+  if(FI.mode==='live') return [t,t];
+  if(FI.mode==='day') return [FI.d||t,FI.d||t];
+  var pad=function(n){ return (n<10?'0':'')+n; };
+  if(FI.mode==='month'){ var ld=new Date(Date.UTC(FI.y,FI.m,0)).getUTCDate(); return [FI.y+'-'+pad(FI.m)+'-01',FI.y+'-'+pad(FI.m)+'-'+pad(ld)]; }
+  return [FI.y+'-01-01',FI.y+'-12-31'];
+}
+function fiInitDate(){ var t=fiTodayStr(); if(!FI.d) FI.d=t; if(!FI.y){ FI.y=+t.slice(0,4); FI.m=+t.slice(5,7); } }
+function fiSetMode(m){ FI.mode=m; fiInitDate(); if(m==='day') FI.d=fiTodayStr(); if(m==='month'||m==='year'){ FI.y=+fiTodayStr().slice(0,4); FI.m=+fiTodayStr().slice(5,7); } FI.floor=''; fiEnter(); }
+function fiMove(dir){
+  fiInitDate(); var t=fiTodayStr(), ty=+t.slice(0,4), tm=+t.slice(5,7);
+  if(FI.mode==='day'){ var dt=new Date(FI.d+'T00:00:00Z'); dt.setUTCDate(dt.getUTCDate()+dir); var n=dt.toISOString().slice(0,10); if(n>t) return; FI.d=n; }
+  else if(FI.mode==='month'){ var y=FI.y, m=FI.m+dir; if(m<1){ m=12; y--; } if(m>12){ m=1; y++; } if(y>ty||(y===ty&&m>tm)) return; FI.y=y; FI.m=m; }
+  else if(FI.mode==='year'){ if(FI.y+dir>ty) return; FI.y+=dir; }
+  fiEnter();
+}
+function fiPickDate(v){ if(!v||v>fiTodayStr()) return; FI.d=v; fiEnter(); }
+function fiPeriodHtml(){
+  fiInitDate();
+  var M=[['live','실시간'],['day','일자'],['month','월간'],['year','연간']];
+  var h='<div class="fiRow" style="margin:0 0 10px">'+M.map(function(p){ return '<div class="fiChip'+(FI.mode===p[0]?' on':'')+'" onclick="fiSetMode(\''+p[0]+'\')">'+p[1]+'</div>'; }).join('')+'</div>';
+  var nav='font-size:15px;font-weight:800;color:var(--g6)';
+  var btn='<span onclick="fiMove(-1)" class="fiNav">◀</span>', btn2='<span onclick="fiMove(1)" class="fiNav">▶</span>';
+  if(FI.mode==='live') h+='<div style="'+nav+';margin-bottom:12px">🔴 오늘 · 1분마다 자동 갱신</div>';
+  else if(FI.mode==='day') h+='<div class="fiNavRow">'+btn+'<input type="date" class="fiDate" value="'+FI.d+'" max="'+fiTodayStr()+'" onchange="fiPickDate(this.value)">'+btn2+'</div>';
+  else if(FI.mode==='month') h+='<div class="fiNavRow">'+btn+'<span style="'+nav+'">'+FI.y+'년 '+FI.m+'월</span>'+btn2+'</div>';
+  else h+='<div class="fiNavRow">'+btn+'<span style="'+nav+'">'+FI.y+'년</span>'+btn2+'</div>';
+  return h;
+}
+function fiRenderFilters(){
+  document.getElementById('fiFPeriod').innerHTML=fiPeriodHtml();
+  document.getElementById('fiFFloor').innerHTML=['전체'].concat(FI_FLOORS).map(function(f){ var v=f==='전체'?'':f; return '<div class="fiChip'+(FI.floor===v?' on':'')+'" onclick="fiSetFloor(\''+v+'\')">'+f+'</div>'; }).join('')+'<div class="fiChip'+(FI.floor==='__u'?' on':'')+'" onclick="fiSetFloor(\'__u\')">🔥 긴급만</div>';
+}
+function fiSetPeriod(p){ fiSetMode(p==='today'?'live':'month'); }
+function fiSetFloor(f){ FI.floor=f; fiRenderFilters(); fiRenderList(); }
+function fiPeriodRows(){ return FI.rows; }
+function fiRenderSide(){
+  var box=document.getElementById('fiSide'); if(!box) return;
+  var pr=fiPeriodRows(), u=pr.filter(function(x){ return x.urgency==='긴급'; }).length;
+  var ls=pr.filter(function(x){ return x.zone==='LS'; }).length, as=pr.filter(function(x){ return x.zone==='AS'; }).length;
+  var h='<button class="btn-prim fiNewBtn" onclick="fiOpenNew()">＋ 새 이슈 작성</button>';
+  h+='<div class="fiSideBox"><div class="fiSideT">기간</div>'+fiPeriodHtml();
+  h+='<div class="fiBig"><div><b>'+pr.length+'</b><span>전체</span></div><div class="u"><b>'+u+'</b><span>긴급</span></div></div>';
+  h+='<div class="fiBig" style="margin-top:10px"><div><b style="font-size:24px">'+ls+'</b><span>랜드</span></div><div><b style="font-size:24px">'+as+'</b><span>에어</span></div></div></div>';
+  h+='<div class="fiSideBox"><div class="fiSideT">층별 (클릭하면 해당 층만)</div>';
+  h+='<div class="fiFRow'+(!FI.floor?' on':'')+'" onclick="fiSetFloor(\'\')">전체<i>'+pr.length+'</i></div>';
+  FI_FLOORS.forEach(function(f){ var n=pr.filter(function(x){ return x.floor===f; }).length; h+='<div class="fiFRow'+(FI.floor===f?' on':'')+'" onclick="fiSetFloor(\''+f+'\')">'+f+'<i>'+n+'</i></div>'; });
+  h+='<div class="fiFRow'+(FI.floor==='__u'?' on':'')+'" onclick="fiSetFloor(\'__u\')">🔥 긴급만<i>'+u+'</i></div></div>';
+  box.innerHTML=h;
+}
+function fiRenderList(){
+  fiRenderSide();
+  var rows=FI.rows.filter(function(x){
+    if(FI.floor==='__u') return x.urgency==='긴급';
+    return !FI.floor||x.floor===FI.floor;
+  });
+  var u=rows.filter(function(x){ return x.urgency==='긴급'; }).length;
+  document.getElementById('fiSummary').innerHTML='총 '+rows.length+'건'+(u?' · <span style="color:#B0645D">긴급 '+u+'건</span>':'');
+  var box=document.getElementById('fiList');
+  if(!rows.length){ box.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:34px;color:var(--g4);font-size:15px;background:#fff;border-radius:14px">등록된 이슈가 없습니다</div>'; return; }
+  box.innerHTML=rows.map(function(x){
+    var z=fiZoneLbl(x.zone), mine=me&&(me.role==='master'||me.role==='admin'||(!!FI.uid&&x.writer_uid===FI.uid));
+    return '<div class="fiCard'+(x.urgency==='긴급'?' urg':'')+'" id="fiC'+x.id+'">'
+      +'<div class="fiTop"><span class="fiTime">'+fiFmt(x.created_at)+'</span>'+(x.urgency==='긴급'?'<span class="fiTag u">🔥 긴급</span>':'')+'<span class="fiTag">'+sfEsc(x.floor)+'</span>'+(z?'<span class="fiTag '+(x.zone==='LS'?'ls':'as')+'">'+z+'</span>':'')+'</div>'
+      +'<div class="fiBody">'+sfEsc(x.content)+'</div>'
+      +(x.result?'<div class="fiRes"><b>처리결과</b>'+sfEsc(x.result)+'</div>':'')
+      +(x.photo_path?'<img class="fiPhoto" id="fiP'+x.id+'" alt="현장 사진" onclick="fiViewPhoto(this)">':'')
+      +'<div class="fiFoot"><span>'+sfEsc(x.writer_team||'')+' '+sfEsc(x.writer||'')+'</span>'+(mine?'<button onclick="fiOpenEdit('+x.id+')">수정</button>':'')+'</div></div>';
+  }).join('');
+  rows.forEach(function(x){ if(x.photo_path) getSignedFileUrl('fieldissue',x.photo_path).then(function(u){ var im=document.getElementById('fiP'+x.id); if(im&&u) im.src=u; }); });
+}
+function fiViewPhoto(img){ if(!img||!img.src) return; document.getElementById('fiPhotoViewImg').src=img.src; document.getElementById('fiPhotoView').style.display='flex'; }
+function fiAutoInfoHtml(){
+  var z=fiZoneLbl(fiZoneOf());
+  return '<div>👤 작성자 <b>'+sfEsc(fiMyTeamLbl())+' '+sfEsc(me?me.name:'')+'</b></div>';
+}
+function fiRenderFloorG(){
+  var g=document.getElementById('fiFloorG'); g.innerHTML='';
+  FI_FLOORS.forEach(function(f){ var b=document.createElement('div'); b.className='rp'+(FI.floor_sel===f?' on':''); b.textContent=f; b.style.cssText='font-size:15px;padding:9px 15px'; b.onclick=function(){ FI.floor_sel=f; fiRenderFloorG(); }; g.appendChild(b); });
+}
+function fiRenderZoneG(){
+  var g=document.getElementById('fiZoneG'); if(!g) return; g.innerHTML='';
+  [['LS','랜드'],['AS','에어'],['','구분 없음']].forEach(function(z){ var b=document.createElement('div'); b.className='rp'+((FI.zone_sel||'')===z[0]?' on':''); b.textContent=z[1]; b.style.cssText='font-size:15px;padding:9px 15px'; b.onclick=function(){ FI.zone_sel=z[0]; fiRenderZoneG(); }; g.appendChild(b); });
+}
+function fiToLocalInput(iso){ var d=new Date(new Date(iso).getTime()+9*3600000); return d.toISOString().slice(0,16); }
+function fiSetUrg(u){ FI.urg=u; document.getElementById('fiUrg0').className=u==='일반'?'on':''; document.getElementById('fiUrg1').className=u==='긴급'?'on u':''; }
+function fiOpenNew(){
+  if(!fiCan()){ toast('⚠️ 사용 권한이 없습니다'); return; }
+  FI.editId=null; FI.floor_sel=''; FI.photo=null; FI.photoOld=null; FI.clearPhoto=false; FI.zone_sel=fiZoneOf()||'';
+  document.getElementById('fiModalTitle').textContent='🚨 FIELD ISSUE 작성';
+  var _dt=document.getElementById('fiDT'); _dt.value=fiToLocalInput(new Date().toISOString()); _dt.max=_dt.value; document.getElementById('fiResult').value=''; fiRenderZoneG();
+  document.getElementById('fiSaveBtn').textContent='💾 등록'; document.getElementById('fiDelBtn').style.display='none';
+  document.getElementById('fiAutoInfo').innerHTML=fiAutoInfoHtml();
+  document.getElementById('fiContent').value=''; fiSetUrg('일반'); fiRenderFloorG(); fiPhotoUi();
+  showM('fiModal');
+}
+function fiOpenEdit(id){
+  var x=FI.rows.find(function(r){ return r.id===id; }); if(!x) return;
+  FI.editId=id; FI.floor_sel=x.floor; FI.photo=null; FI.photoOld=x.photo_path||null; FI.clearPhoto=false; FI.zone_sel=x.zone||'';
+  var _dt=document.getElementById('fiDT'); _dt.value=fiToLocalInput(x.created_at); _dt.max=fiToLocalInput(new Date().toISOString()); document.getElementById('fiResult').value=x.result||''; fiRenderZoneG();
+  document.getElementById('fiModalTitle').textContent='🚨 FIELD ISSUE 수정';
+  document.getElementById('fiSaveBtn').textContent='💾 수정 저장'; document.getElementById('fiDelBtn').style.display='block';
+  document.getElementById('fiAutoInfo').innerHTML='<div>👤 작성자 <b>'+sfEsc(x.writer_team||'')+' '+sfEsc(x.writer||'')+'</b></div>';
+  document.getElementById('fiContent').value=x.content||''; fiSetUrg(x.urgency||'일반'); fiRenderFloorG(); fiPhotoUi();
+  if(x.photo_path) getSignedFileUrl('fieldissue',x.photo_path).then(function(u){ var im=document.getElementById('fiPhotoPrev'); if(im&&u&&!FI.photo&&!FI.clearPhoto){ im.src=u; im.style.display='block'; } });
+  showM('fiModal');
+}
+function fiPhotoUi(){
+  var im=document.getElementById('fiPhotoPrev'), has=!!FI.photo||(!!FI.photoOld&&!FI.clearPhoto);
+  if(FI.photo){ im.src=URL.createObjectURL(FI.photo); im.style.display='block'; document.getElementById('fiPhotoInfo').textContent='저용량 '+Math.round(FI.photo.size/1024)+'KB'; }
+  else if(!has){ im.removeAttribute('src'); im.style.display='none'; document.getElementById('fiPhotoInfo').textContent=''; }
+  else document.getElementById('fiPhotoInfo').textContent='';
+  document.getElementById('fiPhotoDel').style.display=has?'inline-block':'none';
+  document.getElementById('fiPhotoIn').value='';
+}
+function fiClearPhoto(){ FI.photo=null; if(FI.photoOld) FI.clearPhoto=true; fiPhotoUi(); }
+// 사진 1장: 긴 변 960px·JPEG로 줄이고 약 70KB 이하가 될 때까지 화질을 낮춘다
+function fiCompress(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file), im=new Image();
+    im.onload=function(){
+      var mx=960, sc=Math.min(1,mx/Math.max(im.width,im.height)), w=Math.round(im.width*sc), h=Math.round(im.height*sc);
+      var cv=document.createElement('canvas'); cv.width=w; cv.height=h; cv.getContext('2d').drawImage(im,0,0,w,h);
+      var q=0.72, tries=0;
+      (function step(){ cv.toBlob(function(b){
+        if(!b){ rej(new Error('변환 실패')); return; }
+        if(b.size>70*1024&&tries<6){ tries++; q-=0.08; if(tries>=3&&w>640){ w=Math.round(w*0.8); h=Math.round(h*0.8); cv.width=w; cv.height=h; cv.getContext('2d').drawImage(im,0,0,w,h); } step(); }
+        else{ URL.revokeObjectURL(url); res(b); }
+      },'image/jpeg',Math.max(q,0.3)); })();
+    };
+    im.onerror=function(){ rej(new Error('이미지를 열 수 없습니다')); };
+    im.src=url;
+  });
+}
+async function fiPickPhoto(inp){
+  var f=inp.files&&inp.files[0]; if(!f) return;
+  try{ toast('사진 줄이는 중...'); FI.photo=await fiCompress(f); FI.clearPhoto=false; fiPhotoUi(); toast('✓ '+Math.round(FI.photo.size/1024)+'KB로 줄였습니다'); }
+  catch(e){ toast('⚠️ 사진 처리 실패: '+(e&&e.message||e)); }
+}
+async function fiUpload(blob){
+  var d=new Date(Date.now()+9*3600000), path=d.getUTCFullYear()+fiPad(d.getUTCMonth()+1)+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.jpg';
+  var resp=await fetch(SUPABASE_URL+'/storage/v1/object/fieldissue/'+path,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+(_sbAccessToken||SUPABASE_KEY),'Content-Type':'image/jpeg'},body:blob});
+  if(!resp.ok) throw new Error('사진 업로드 실패('+resp.status+')');
+  return path;
+}
+async function fiRemoveFile(path){ try{ await fetch(SUPABASE_URL+'/storage/v1/object/fieldissue/'+path,{method:'DELETE',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+(_sbAccessToken||SUPABASE_KEY)}}); }catch(e){} }
+async function fiSave(){
+  if(!fiCan()){ toast('⚠️ 사용 권한이 없습니다'); return; }
+  var content=document.getElementById('fiContent').value.trim();
+  if(!FI.floor_sel){ toast('⚠️ 층을 선택해주세요'); return; }
+  var dtv=document.getElementById('fiDT').value; if(!dtv){ toast('⚠️ 발생 일시를 입력해주세요'); return; }
+  var dtIso=new Date(dtv+':00+09:00'); if(isNaN(dtIso.getTime())){ toast('⚠️ 발생 일시를 확인해주세요'); return; }
+  if(dtIso.getTime()>Date.now()+60000){ toast('⚠️ 미래 시각은 입력할 수 없습니다'); return; }
+  var resultTxt=document.getElementById('fiResult').value.trim()||null;
+  if(!content){ toast('⚠️ 이슈 내용을 입력해주세요'); return; }
+  var btn=document.getElementById('fiSaveBtn'); btn.disabled=true;
+  try{
+    var photoPath=FI.photoOld||null;
+    if(FI.photo){ photoPath=await fiUpload(FI.photo); }
+    else if(FI.clearPhoto){ photoPath=null; }
+    var res;
+    if(FI.editId){
+      res=await sb.from('field_issues').update({floor:FI.floor_sel,zone:FI.zone_sel||null,urgency:FI.urg,content:content,result:resultTxt,created_at:dtIso.toISOString(),photo_path:photoPath}).eq('id',FI.editId);
+    }else{
+      res=await sb.from('field_issues').insert({writer:me.name||'',writer_team:fiMyTeamLbl(),zone:FI.zone_sel||null,floor:FI.floor_sel,urgency:FI.urg,content:content,result:resultTxt,created_at:dtIso.toISOString(),photo_path:photoPath});
+    }
+    if(res.error){ if(FI.photo&&photoPath) fiRemoveFile(photoPath); toast('저장 오류: '+_safeErrMsg(res.error)); return; }
+    if(FI.editId&&FI.photoOld&&(FI.photo||FI.clearPhoto)) fiRemoveFile(FI.photoOld);
+    if(!FI.editId){
+      var _z=fiZoneLbl(FI.zone_sel);
+      pushSendNotification('field_issue','🚨 FIELD ISSUE'+(FI.urg==='긴급'?' · 긴급':''), FI.floor_sel+(_z?' · '+_z:'')+' · '+fiMyTeamLbl()+'\n'+content.replace(/\s+/g,' ').slice(0,60),'./index.html',fiPushRoles());
+    }
+    toast('✓ 등록되었습니다'); hideM('fiModal');
+    fiLoadHome(); if(_curScreenName==='fieldissue') fiEnter();
+  }catch(e){ toast('저장 오류: '+String((e&&e.message)||e)); }
+  finally{ btn.disabled=false; }
+}
+t1Every('fi',60,function(){ var m=document.getElementById('fiModal'); if(typeof _curScreenName!=='undefined'&&_curScreenName==='fieldissue'&&FI.mode==='live'&&!(m&&m.classList.contains('on'))&&document.visibilityState==='visible') fiEnter(true); });
+async function fiDelete(){
+  if(!FI.editId) return;
+  if(!confirm('이 이슈를 삭제할까요?')) return;
+  var x=FI.rows.find(function(r){ return r.id===FI.editId; });
+  var res=await sb.from('field_issues').delete().eq('id',FI.editId);
+  if(res.error){ toast('삭제 오류: '+_safeErrMsg(res.error)); return; }
+  if(x&&x.photo_path) fiRemoveFile(x.photo_path);
+  toast('삭제되었습니다'); hideM('fiModal'); fiLoadHome(); fiEnter();
+}
+try{ fiLoadHome(); }catch(e){}
+
 async function pushSendNotification(topic, title, body, url){
   try{ await sb.functions.invoke('send-push', { body: { topic:topic, title:title, body:body||'', url:url||'./index.html', division_id:iaosDID() } }); }
   catch(e){ /* 알림 발송 실패해도 원 작업은 유지 */ }

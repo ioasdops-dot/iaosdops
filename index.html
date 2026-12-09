@@ -5009,18 +5009,29 @@ textarea.rpt-edit{resize:vertical;min-height:36px}
     <label style="font-size:12.5px;font-weight:700;color:var(--g6)">시간코드 <span style="font-weight:500;color:var(--g4)">("자동"은 팀·근무 구분에 따라 정해짐)</span></label>
     <select id="wfEditTmCode" onchange="wfTmSelChange('wfEditTmCode')" style="width:100%;padding:9px 10px;border:1.5px solid var(--g2);border-radius:8px;font-size:14px;margin:6px 0 4px;box-sizing:border-box"></select>
     <div id="wfEditTmAuto" style="font-size:11.5px;color:var(--g4);margin-bottom:12px"></div>
-    <label style="font-size:12.5px;font-weight:700;color:var(--g6)">고정휴무요일 (분기 기준, 2일 선택)</label>
+    <label id="wfEditOffLbl" style="font-size:12.5px;font-weight:700;color:var(--g6)">고정휴무요일 (분기 기준, 2일 선택)</label>
     <div id="wfEditDayPicker" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px"></div>
+    <label style="display:flex;align-items:center;gap:6px;font-size:14px;color:var(--g6);font-weight:700;cursor:pointer;margin:0 0 8px"><input type="checkbox" id="wfEditChgChk" style="accent-color:#2563EB" onchange="wfEditChgToggle()"> 📅 특정 기간만 다른 휴무로 변경</label>
+    <div id="wfEditChgWrap" style="display:none;background:#EEF5FF;border:1px solid #BCD4F6;border-radius:8px;padding:10px;margin-bottom:14px">
+      <div style="font-size:12px;color:var(--g5);line-height:1.5;margin-bottom:8px">고정휴무는 그대로 두고, 아래 <b>기간 동안만</b> 다른 휴무요일을 적용합니다. 기간이 끝나면 고정휴무로 돌아갑니다.</div>
+      <div id="wfEditExcList"></div>
+      <button type="button" onclick="wfExcAdd()" style="width:100%;padding:9px;border-radius:8px;border:1.5px dashed #7FA6DD;background:white;color:#2563EB;font-weight:700;font-size:13.5px;cursor:pointer">＋ 기간 추가</button>
+    </div>
     <label style="display:flex;align-items:center;gap:6px;font-size:14px;color:var(--g6);font-weight:700;cursor:pointer;margin-bottom:8px"><input type="checkbox" id="wfEditLeaveChk" style="accent-color:#C2751A" onchange="var w=document.getElementById('wfEditLeaveWrap');if(w)w.style.display=this.checked?'block':'none'"> 🏠 휴직 설정</label>
     <div id="wfEditLeaveWrap" style="display:none;background:#FFF8EE;border:1px solid #F5D9AE;border-radius:8px;padding:10px;margin-bottom:14px">
+      <div id="wfEditLockNote" style="display:none;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12.5px;font-weight:700;color:#475569">🔒 관리자만 수정할 수 있는 항목입니다</div>
       <label style="font-size:12.5px;font-weight:700;color:var(--g6)">휴직 종류</label>
-      <select id="wfEditLeaveType" style="width:100%;padding:9px 10px;border:1.5px solid var(--g2);border-radius:8px;font-size:14px;margin:6px 0 10px;box-sizing:border-box">
+      <select id="wfEditLeaveType" onchange="wfEditTypeChg()" style="width:100%;padding:9px 10px;border:1.5px solid var(--g2);border-radius:8px;font-size:14px;margin:6px 0 10px;box-sizing:border-box">
         <option value="휴직">휴직</option><option value="육아휴직">육아휴직</option><option value="병가">병가</option><option value="휴가">휴가</option><option value="기타">기타</option>
       </select>
+      <div id="wfEditKindWrap" style="display:none"><label style="font-size:12.5px;font-weight:700;color:var(--g6)">징계 종류 <span style="color:var(--danger);font-weight:700">(관리자에게만 보임)</span></label>
+        <select id="wfEditKind" style="width:100%;padding:9px 10px;border:1.5px solid var(--danger);border-radius:8px;font-size:14px;margin:6px 0 10px;box-sizing:border-box;background:var(--danger-bg)"></select>
+        <label style="font-size:12.5px;font-weight:700;color:var(--g6)">징계 기간 <span style="font-weight:500;color:var(--g4)">(시작일을 고르면 종료일이 자동으로 채워집니다)</span></label>
+        <select id="wfEditKindMonths" onchange="wfEditAutoEnd()" style="width:100%;padding:9px 10px;border:1.5px solid var(--g2);border-radius:8px;font-size:14px;margin:6px 0 10px;box-sizing:border-box"><option value="">직접 입력</option><option value="1">1개월</option><option value="2">2개월</option><option value="3">3개월</option><option value="4">4개월</option><option value="5">5개월</option><option value="6">6개월</option></select></div>
       <div style="display:flex;gap:8px">
         <div style="flex:1">
           <label style="font-size:12.5px;font-weight:700;color:var(--g6)">시작일</label>
-          <input type="date" id="wfEditLeaveStart" style="width:100%;padding:9px 10px;border:1.5px solid var(--g2);border-radius:8px;font-size:14px;margin:6px 0 0;box-sizing:border-box">
+          <input type="date" id="wfEditLeaveStart" onchange="wfEditAutoEnd()" style="width:100%;padding:9px 10px;border:1.5px solid var(--g2);border-radius:8px;font-size:14px;margin:6px 0 0;box-sizing:border-box">
         </div>
         <div style="flex:1">
           <label style="font-size:12.5px;font-weight:700;color:var(--g6)">종료일</label>
@@ -10100,11 +10111,48 @@ function wfEffQuarter(dateStr){
   return (af&&d<af)?wfPrevQuarter(q):q;
 }
 // {분기:행} 중 해당 날짜에 쓸 행 선택 — 적용 분기 행이 없으면(예: 신규 입사자) 달력 분기 행으로 대체
-function wfPickOffRow(byQ, dateStr){
+function wfPickOffRow(byQ, dateStr, empNo){
   if(!byQ) return null;
   var eq=wfEffQuarter(dateStr), cq=wfCalQuarter(dateStr);
-  return byQ[eq]||(eq!==cq?byQ[cq]:null)||null;
+  var o=byQ[eq]||(eq!==cq?byQ[cq]:null)||null;
+  var en=empNo||(o&&o.emp_no);
+  if(en){ var pr=wfOffPerAt(en,dateStr); if(pr) return {emp_no:en, quarter:o?o.quarter:null, off_day1:pr.d1, off_day2:pr.d2, d1:pr.d1, d2:pr.d2, _period:true}; }
+  return o;
 }
+// ── 특정 기간만 다른 휴무요일 (wf_off_period): 고정휴무는 그대로 두고 기간 안에서만 덮어씀 ──
+var WF_OFFPER={}, _wfOffPerAt=0, _wfOffPerP=null;
+async function wfOffPerLoad(force){
+  if(!force&&_wfOffPerAt&&Date.now()-_wfOffPerAt<60000) return;
+  if(_wfOffPerP) return _wfOffPerP;
+  _wfOffPerP=(async function(){
+    try{
+      var r=await msFetchAll(function(){ return sb.from('wf_off_period').select('emp_no,start_date,end_date,off_day1,off_day2').order('start_date'); });
+      try{ await wfDayChgLoad(true); }catch(e2){}
+      if(!r.error){ var m={}; (r.data||[]).forEach(function(x){ (m[x.emp_no]=m[x.emp_no]||[]).push({s:String(x.start_date).slice(0,10), e:String(x.end_date).slice(0,10), d1:x.off_day1, d2:x.off_day2}); }); WF_OFFPER=m; _wfOffPerAt=Date.now(); }
+    }catch(e){}
+    _wfOffPerP=null;
+  })();
+  return _wfOffPerP;
+}
+function wfOffPerAt(empNo, dateStr){
+  var a=WF_OFFPER[empNo]; if(!a) return null;
+  for(var i=0;i<a.length;i++){ if(a[i].s<=dateStr && dateStr<=a[i].e) return a[i]; }
+  return null;
+}
+// ── 날짜별 근태 변경(작업일지·조별 인력입력에서 고친 값): 휴무·근무·휴직(산재) — 기준은 worklog_absence(auto=false) 하나 ──
+var WF_DAYCHG={}, _wfDayChgAt=0;
+function wfDayKind(reason){ var b=mpAttBucket(reason); return b==='work'?'근무':(b==='휴무'?'휴무':(b==='휴직'?'휴직':null)); }
+async function wfDayChgFetch(from,to){
+  var r=await msFetchAll(function(){ return sb.from('worklog_absence').select('emp_no,log_date,reason,updated_at').eq('auto',false).gte('log_date',from).lte('log_date',to).order('updated_at',{ascending:true}); });
+  if(r.error) throw r.error;
+  var m={}; (r.data||[]).forEach(function(x){ var d=String(x.log_date).slice(0,10), k=wfDayKind(x.reason); if(!k){ if(m[x.emp_no]) delete m[x.emp_no][d]; return; } (m[x.emp_no]=m[x.emp_no]||{})[d]=k; });
+  return m;
+}
+async function wfDayChgLoad(force){
+  if(!force&&_wfDayChgAt&&Date.now()-_wfDayChgAt<60000) return;
+  try{ var td=new Date(Date.now()+9*3600000), a=td.toISOString().slice(0,10), b=new Date(td.getTime()+150*86400000).toISOString().slice(0,10); WF_DAYCHG=await wfDayChgFetch(a,b); _wfDayChgAt=Date.now(); }catch(e){}
+}
+// 근태 변경 → 수정이력(wf_employee_edit_log). items:[{emp_no,name,old,nw}] — 휴무·근무·휴직·산재가 걸린 변경만 기록
 function wlGrpKey(g){ return g==='A조'?1:g==='B조'?2:g==='C조'?3:0; }
 function wlPosRank(e){ return e.position==='팀장'?0:e.position==='조장'?1:2; }
 function wlKo(a,b){ return (wlPosRank(a)-wlPosRank(b))||String(a.name).localeCompare(String(b.name),'ko'); } // 팀장·조장이 맨 앞, 그 뒤는 가나다 순
@@ -10237,7 +10285,7 @@ async function wlLoad(){
       if(ids.length){
         await wfLoadQStart();
         var wlQe=wfEffQuarter(D), wlQc=wlQuarter(D);
-        var off=await sb.from('wf_fixed_off').select('emp_no,off_day1,off_day2,quarter').in('quarter',(wlQe===wlQc?[wlQc]:[wlQe,wlQc])).in('emp_no',ids);
+        await wfOffPerLoad(); var off=await sb.from('wf_fixed_off').select('emp_no,off_day1,off_day2,quarter').in('quarter',(wlQe===wlQc?[wlQc]:[wlQe,wlQc])).in('emp_no',ids);
         var dow=wlDow(D);
         var wlOffBy={}; (off.data||[]).forEach(function(o){ (wlOffBy[o.emp_no]=wlOffBy[o.emp_no]||{})[o.quarter]=o; });
         Object.keys(wlOffBy).forEach(function(id){ var o=wfPickOffRow(wlOffBy[id],D); if(o&&(o.off_day1===dow||o.off_day2===dow)) WL.auto[id]='휴무'; });
@@ -11189,7 +11237,7 @@ async function xlTplDownload(){
     var dates=[]; for(var di=0;di<7;di++) dates.push(wlShift(start,di));
     await wfLoadQStart();
     var qs={}; dates.forEach(function(dd){ qs[wlQuarter(dd)]=1; qs[wfEffQuarter(dd)]=1; });
-    var fo=[]; for(var q in qs){ var rq=await sb.from('wf_fixed_off').select('emp_no,off_day1,off_day2,quarter').eq('quarter',q).in('emp_no',ids); fo=fo.concat(rq.data||[]); }
+    await wfOffPerLoad(); var fo=[]; for(var q in qs){ var rq=await sb.from('wf_fixed_off').select('emp_no,off_day1,off_day2,quarter').eq('quarter',q).in('emp_no',ids); fo=fo.concat(rq.data||[]); }
     var foBy={}; fo.forEach(function(x){ (foBy[x.emp_no]=foBy[x.emp_no]||{})[x.quarter]=x; });
     var lv=[], el=[];
     var lr=await sb.from('wf_leave').select('emp_no,leave_type,start_date,end_date').lte('start_date',dates[6]).gte('end_date',dates[0]).in('emp_no',ids); lv=lr.data||[];
@@ -14454,7 +14502,7 @@ async function mpAttCompute(team,D){
   if(!ids.length){ res.ok=false; return res; }
   var auto={};
   var qe=wfEffQuarter(D), qc=wlQuarter(D), dow=wlDow(D);
-  var off=await sb.from('wf_fixed_off').select('emp_no,off_day1,off_day2,quarter').in('quarter',(qe===qc?[qc]:[qe,qc])).in('emp_no',ids);
+  await wfOffPerLoad(); var off=await sb.from('wf_fixed_off').select('emp_no,off_day1,off_day2,quarter').in('quarter',(qe===qc?[qc]:[qe,qc])).in('emp_no',ids);
   var offBy={}; (off.data||[]).forEach(function(o){ (offBy[o.emp_no]=offBy[o.emp_no]||{})[o.quarter]=o; });
   Object.keys(offBy).forEach(function(id){ var o=wfPickOffRow(offBy[id],D); if(o&&(o.off_day1===dow||o.off_day2===dow)) auto[id]='휴무'; });
   var lv=await sb.from('wf_leave').select('emp_no,leave_type,start_date,end_date').lte('start_date',D).gte('end_date',D).in('emp_no',ids);
@@ -17949,7 +17997,7 @@ function isSlotOffToday(team, slotLabel, rosterData, dateStr){
   }
   var dq=dateStr?String(dateStr).slice(0,10):new Date(Date.now()+9*3600000).toISOString().slice(0,10);
   var oo=o;
-  if(o.byQ){ var pr=wfPickOffRow(o.byQ,dq); if(pr) oo=pr; }
+  if(o.byQ){ var pr=wfPickOffRow(o.byQ,dq,person.empNo); if(pr) oo=pr; }else{ var pr2=wfOffPerAt(person.empNo,dq); if(pr2) oo={d1:pr2.d1,d2:pr2.d2}; }
   return oo.d1===target||oo.d2===target;
 }
 function mgrIsHaeng(r){ return !!r && r.team==='운영' && (r.name==='행정1'||r.name==='행정2'); } // 인력 집계에서 제외할 행정 2명
@@ -42785,7 +42833,7 @@ async function mgrAttHistFetchPlan(y,m,from,to){
       await wfLoadQStart();
       var qNeed={}, ld0=new Date(y,m+1,0).getDate();
       for(var dd0=1; dd0<=ld0; dd0++){ var ds0=y+'-'+String(m+1).padStart(2,'0')+'-'+String(dd0).padStart(2,'0'); qNeed[wfCalQuarter(ds0)]=1; qNeed[wfEffQuarter(ds0)]=1; }
-      var r3=await sb.from('wf_fixed_off').select('quarter,off_day1,off_day2').eq('emp_no',t.empNo).in('quarter',Object.keys(qNeed));
+      await wfOffPerLoad(); var r3=await sb.from('wf_fixed_off').select('quarter,off_day1,off_day2').eq('emp_no',t.empNo).in('quarter',Object.keys(qNeed));
       (r3.data||[]).forEach(function(x){ offByQ[x.quarter]=x; });
     }catch(e){}
   }
@@ -42799,7 +42847,7 @@ async function mgrAttHistFetchPlan(y,m,from,to){
     if(wlMap[dStr]!==undefined){ var _b=mpAttBucket(wlMap[dStr]); if(_b==='work'||_b==='half') continue; plan[dStr]={status:wlMap[dStr]||'기타', src:'작업일지'}; continue; }
     var lv=leaves.find(function(x){ return x.start_date<=dStr && x.end_date>=dStr; });
     if(lv){ plan[dStr]={status:lv.leave_type||'휴직', src:'휴직'}; continue; }
-    off=wfPickOffRow(offByQ,dStr);
+    off=wfPickOffRow(offByQ,dStr,t.empNo);
     if(off){
       var dn=dayNamesK[new Date(y,m,d).getDay()];
       if(off.off_day1===dn||off.off_day2===dn){ plan[dStr]={status:'휴무', src:'고정휴무'}; }
@@ -43359,7 +43407,7 @@ async function renderTimeCatStats(containerId, table, dateCol, catConf){
 var wfResigned=[]; var WF_SHOW_RESIGNED=false;
 function wfTodayKst(){ return new Date(Date.now()+9*3600000).toISOString().slice(0,10); }
 function wfIsResigned(e){ return !!(e&&e.resign_date&&e.resign_date<wfTodayKst()); }  // 퇴사일 다음 날부터 퇴사자
-function wfActiveOn(e,D){ return !(e&&e.resign_date&&e.resign_date<String(D).slice(0,10)); } // D일 기준 재직(퇴사일 당일까지 근무)
+function wfActiveOn(e,D){ var d=String(D).slice(0,10); return !(e&&((e.resign_date&&e.resign_date<d)||(e.start_date&&e.start_date>d))); } // D일 기준 재직(퇴사일 당일까지 근무)
 
     var wdOrder=[1,2,3,4,5,6,0]; // 월~일 순서로 표시
     var wdMax=Math.max.apply(null, wdCount)||1;
@@ -43409,7 +43457,7 @@ var WF_DAYS=['월','화','수','목','금','토','일'];
 var wfResigned=[]; var WF_SHOW_RESIGNED=false;
 function wfTodayKst(){ return new Date(Date.now()+9*3600000).toISOString().slice(0,10); }
 function wfIsResigned(e){ return !!(e&&e.resign_date&&e.resign_date<wfTodayKst()); }  // 퇴사일 다음 날부터 퇴사자
-function wfActiveOn(e,D){ return !(e&&e.resign_date&&e.resign_date<String(D).slice(0,10)); } // D일 기준 재직(퇴사일 당일까지 근무)
+function wfActiveOn(e,D){ var d=String(D).slice(0,10); return !(e&&((e.resign_date&&e.resign_date<d)||(e.start_date&&e.start_date>d))); } // D일 기준 재직(퇴사일 당일까지 근무)
 var wfEmployees=[]; // [{emp_no,name,position,hq_team,team,group_name,shift_type,work_area,tkg_code,tm_code_base, off1, off2}]
 var wfCurQuarter=null;
 
@@ -43466,12 +43514,16 @@ async function loadWfEmployees(){
   wrap.innerHTML='<div style="text-align:center;padding:30px;color:var(--g3);font-size:14px">불러오는 중...</div>';
   try{
     var empRes=await msFetchAll(function(){ return sb.from('wf_employees').select('*').order('emp_no'); });
+    await wfOffPerLoad(true);
     var offRes=await sb.from('wf_fixed_off').select('*').eq('quarter', wfCurQuarter);
     var offMap={};
     (offRes.data||[]).forEach(function(r){ offMap[r.emp_no]={off1:r.off_day1, off2:r.off_day2}; });
     var leaveRes=await msFetchAll(function(){ return sb.from('wf_leave').select('*'); });
     var leaveMap={};
-    (leaveRes.data||[]).forEach(function(r){ (leaveMap[r.emp_no]=leaveMap[r.emp_no]||[]).push(r); });
+    var _kindBy={}, _lockSet={};
+    if(!wfIsMA()){ try{ var lk=await sb.rpc('wf_locked_leave_ids'); (lk.data||[]).forEach(function(x){ var v=(x&&typeof x==='object')?Object.values(x)[0]:x; _lockSet[v]=1; }); }catch(_e){} }
+    if(wfIsMA()){ try{ var ks=await msFetchAll(function(){ return sb.from('wf_leave_secret').select('leave_id,kind'); }); (ks.data||[]).forEach(function(k){ _kindBy[k.leave_id]=k.kind; }); }catch(_e){} }
+    (leaveRes.data||[]).forEach(function(r){ if(_kindBy[r.id]) r.kind=_kindBy[r.id]; if(_lockSet[r.id]) r.locked=true; (leaveMap[r.emp_no]=leaveMap[r.emp_no]||[]).push(r); });
     var editLogRes=await msFetchAll(function(){ return sb.from('wf_employee_edit_log').select('emp_no,changed_by,changed_at').order('changed_at',{ascending:false}); });
     var lastEditorMap={};
     (editLogRes.data||[]).forEach(function(r){ if(!lastEditorMap[r.emp_no]) lastEditorMap[r.emp_no]=r.changed_by; }); // 최신순 정렬이라 처음 만나는 값이 최근 수정자
@@ -43487,7 +43539,8 @@ async function loadWfEmployees(){
       var onLeaveNow = !!(curLeave && curLeave.start_date<=todayStrForLeave && curLeave.end_date>=todayStrForLeave);
       return Object.assign({}, e, {off1:off.off1||'', off2:off.off2||'', leave:curLeave, onLeaveNow:onLeaveNow, lastEditor:lastEditorMap[e.emp_no]||null});
     });
-    document.getElementById('wfEmpCountLbl').textContent='전체 '+wfEmployees.length+'명'+(wfResigned.length?(' · 퇴사 '+wfResigned.length+'명'):'');
+    var _wfMv=wfResigned.filter(function(e){return e.exit_type==='사업부이동';}).length, _wfRs=wfResigned.length-_wfMv;
+    document.getElementById('wfEmpCountLbl').textContent='전체 '+wfEmployees.length+'명'+(_wfRs?(' · 퇴사 '+_wfRs+'명'):'')+(_wfMv?(' · 사업부 이동 '+_wfMv+'명'):'');
     wfFillFilterOptions();
     wfResignBtnRefresh();
     wfRenderTable();
@@ -46241,13 +46294,38 @@ function wfRenderStatsTab(){
       +'</div>';
   }).join('');
 
-  body.innerHTML =
-    '<div style="font-size:12.5px;color:var(--g4);margin-bottom:8px">전체 <b style="color:var(--g7)">'+rows.length+'명</b> 기준</div>'
-    + section('👥','팀별 인원 (팀 안 조별 구성 포함)', teamHtml)
-    + section('📅','요일별 휴무 인원', dayHtml)
-    + section('🏷','직책별 인원', posHtml)
-    + section('⏰','오전/오후/야간별 인원', shiftHtml)
-    + section('✅','팀별 실가용 인원 (정원 − 휴직중)', teamAvailHtml);
+  var onLeaveAll=rows.filter(function(e){ return e.onLeaveNow; }).length;
+  var CS={lead:'#8FA3BF',A:'#1E3A6B',B:'#1AA89A',C:'#E0A12B'};
+  // 팀별 세로 막대: 조 구성(팀장·A·B·C)을 색으로 쌓아서 표시
+  var teamItems=teamNames.map(function(t){
+    var tr=rows.filter(function(e){ return (e.team||'-')===t; });
+    var g=function(n){ return tr.filter(function(e){ return e.group_name===n; }).length; };
+    var lead=tr.filter(function(e){ return !e.group_name; }).length;
+    return {label:t,val:tr.length,color:'var(--navy)',segs:[{val:lead,color:CS.lead,txt:'팀장·직책(조 없음)'},{val:g('A조'),color:CS.A,txt:'A조'},{val:g('B조'),color:CS.B,txt:'B조'},{val:g('C조'),color:CS.C,txt:'C조'}]};
+  });
+  var teamLeg='<div class="wfx-lg"><span><i style="background:'+CS.lead+'"></i>팀장·직책</span><span><i style="background:'+CS.A+'"></i>A조</span><span><i style="background:'+CS.B+'"></i>B조</span><span><i style="background:'+CS.C+'"></i>C조</span></div>';
+  var dayItems=DAY_PAIR_ORDER.filter(function(k){ return byDayRaw[k]; }).map(function(k){ var c=wfDayPairColor(k.charAt(0),k.charAt(1)); return {label:k.charAt(0)+'·'+k.charAt(1),val:byDayRaw[k],color:c.fg}; });
+  if(byDayRaw['미지정']) dayItems.push({label:'미지정',val:byDayRaw['미지정'],color:'#94A3B8'});
+  var PAL=['#1E3A6B','#1AA89A','#E0A12B','#7C5CC4','#D9603B','#4F8FD1','#94A3B8','#C2427C'];
+  var posKeys=Object.keys(byPosition).sort(function(a,b){ return byPosition[b]-byPosition[a]; });
+  var posItems=posKeys.map(function(k,i){ return {label:k,val:byPosition[k],color:PAL[i%PAL.length]}; });
+  var SHC={'오전':'#E0A12B','오후':'#4F8FD1','야간':'#1E3A6B','일근':'#1AA89A'};
+  var shiftItems=shiftOrder.filter(function(k){ return byShift[k]; }).map(function(k){ return {label:k,val:byShift[k],color:SHC[k]}; });
+  Object.keys(byShift).forEach(function(k){ if(shiftOrder.indexOf(k)===-1) shiftItems.push({label:k,val:byShift[k],color:'#94A3B8'}); });
+  var availTbl='<div class="wfx-tbl"><div class="wfx-tr wfx-th"><span>팀</span><span>정원</span><span>휴직중</span><span>실가용</span></div>'
+    +teamNames.map(function(t){
+      var tr=rows.filter(function(e){ return (e.team||'-')===t; }), lv=tr.filter(function(e){ return e.onLeaveNow; }).length;
+      return '<div class="wfx-tr"><span>'+t+'</span><span>'+tr.length+'명</span><span style="color:'+(lv?'#C2751A':'var(--g4)')+'">'+(lv?lv+'명':'-')+'</span><b style="color:'+(lv?'#C2751A':'var(--teal2)')+'">'+(tr.length-lv)+'명</b></div>';
+    }).join('')+'</div>';
+  body.innerHTML=
+    '<div class="wfx-cards">'+wfStatCard(rows.length,'전체 인원','var(--navy)')+wfStatCard(teamNames.length,'팀 수','var(--teal2)')+wfStatCard(onLeaveAll,'현재 휴직중',onLeaveAll?'#C2751A':'var(--g5)')+wfStatCard(rows.length-onLeaveAll,'실가용 인원','var(--teal2)','정원 − 휴직중')+'</div>'
+    +'<div class="wfx-grid">'
+    + wfXSec('👥','팀별 인원 <small>(막대 색 = 조 구성)</small>', wfVBars(teamItems,'명',{minW:58,h:180})+teamLeg, true)
+    + wfXSec('📅','요일별 휴무 인원', wfVBars(dayItems,'명',{minW:56,h:150}))
+    + wfXSec('✅','팀별 실가용 인원 <small>(정원 − 휴직중)</small>', availTbl, false, true)
+    + wfXSec('⏰','오전/오후/야간별 인원', wfDonut(shiftItems,'명','전체'))
+    + wfXSec('🏷','직책별 인원', wfDonut(posItems,'명','전체'))
+    +'</div>';
 }
 function wfRenderTable(){
   var wrap=document.getElementById('wfTableWrap');
@@ -46263,7 +46341,16 @@ function wfRenderTable(){
     if(fShift && e.shift_type!==fShift) return false;
     if(fDay && e.off1!==fDay && e.off2!==fDay) return false;
     if(fPosition && e.position!==fPosition) return false;
-    if(fSearch && e.emp_no.indexOf(fSearch)===-1 && (e.name||'').indexOf(fSearch)===-1) return false;
+    if(fSearch){
+      var _hay=[e.emp_no,e.name,e.position,e.team,e.group_name,(e.group_name||'')+(e.group_name&&e.group_name.slice(-1)!=='조'?'조':''),e.shift_type,
+        e.tm_code_base?wfTmLabel(e.tm_code_base):'', e.off1, e.off2, (e.off1||'')+(e.off2||''), (e.off1||'')+'·'+(e.off2||''),
+        e.leave?(wfLeaveLabel(e.leave)+(e.onLeaveNow?'':' 예정')):'', e.lastEditor||'',
+        e.resign_date?((e.exit_type==='사업부이동'?'인사발령 사업부 이동 이동 전출 ':'퇴사 ')+e.resign_date+' '+e.resign_date.slice(5).replace('-','/')):'',
+        e.start_date?('인사발령 사업부 전입 전입 '+e.start_date+' '+e.start_date.slice(5).replace('-','/')):''
+      ].join(' ').toLowerCase();
+      var _toks=fSearch.toLowerCase().split(/\s+/).filter(Boolean);
+      for(var _i=0;_i<_toks.length;_i++){ if(_hay.indexOf(_toks[_i])===-1) return false; }
+    }
     return true;
   });
   // 정렬: 팀 → 조 → 고정휴무요일(첫번째 요일)
@@ -46279,7 +46366,7 @@ function wfRenderTable(){
     return (a.name||'').localeCompare(b.name||'');
   });
   if(!rows.length){
-    wrap.innerHTML='<div style="text-align:center;padding:30px;color:var(--g3);font-size:14px">'+(WF_SHOW_RESIGNED?'퇴사자가 없습니다.':'해당 조건의 직원이 없습니다. (엑셀 업로드로 인원현황을 등록해주세요)')+'</div>';
+    wrap.innerHTML='<div style="text-align:center;padding:30px;color:var(--g3);font-size:14px">'+(WF_SHOW_RESIGNED?'퇴사·이동자가 없습니다.':'해당 조건의 직원이 없습니다. (엑셀 업로드로 인원현황을 등록해주세요)')+'</div>';
     return;
   }
   var h='<table style="width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap">';
@@ -46287,31 +46374,42 @@ function wfRenderTable(){
      ['연번','사번','성명','직책','팀','조','오전/오후/야간','고정휴무요일','최근 수정자','관리'].map(function(c){return '<th style="padding:9px 8px;text-align:center">'+c+'</th>';}).join('')+
      '</tr></thead><tbody>';
   rows.forEach(function(e,i){
-    var offTxt=[e.off1,e.off2].filter(Boolean).join('·')||'-';
-    var pc=wfDayPairColor(e.off1, e.off2);
+    var _tdy=new Date(Date.now()+9*3600000).toISOString().slice(0,10), _pr0=null; try{ _pr0=wfOffPerAt(e.emp_no,_tdy); }catch(_e){}
+    var _o1=_pr0?_pr0.d1:e.off1, _o2=_pr0?_pr0.d2:e.off2;
+    var offTxt=[_o1,_o2].filter(Boolean).join('·')||'-';
+    var pc=wfDayPairColor(_o1, _o2);
     var nameEsc=(e.name||'').replace(/'/g,"\\'");
-    var leaveBadge='';
+    var leaveBadge='', dayBadge='';
+    (function(){ var _t0=new Date(Date.now()+9*3600000).toISOString().slice(0,10), dc=WF_DAYCHG[e.emp_no]; if(!dc) return; var DN=['일','월','화','수','목','금','토'], n=0;
+      Object.keys(dc).sort().forEach(function(ds){ if(ds<_t0) return; var k=dc[ds], pr=wfOffPerAt(e.emp_no,ds), o1=pr?pr.d1:e.off1, o2=pr?pr.d2:e.off2, dn=DN[new Date(ds+'T00:00:00').getDay()], isOff=(dn===o1||dn===o2);
+        if((k==='휴무'&&isOff)||(k==='근무'&&!isOff)) return; if(++n>3) return;
+        var c=k==='근무'?['#E7F6EC','#15803D']:(k==='휴직'?['#F3EEF8','#6B21A8']:['#FFF1D6','#9A3F0B']);
+        dayBadge+=' <span title="작업일지·조별 인력입력에서 이 날짜만 변경" style="padding:3px 9px;border-radius:10px;background:'+c[0]+';color:'+c[1]+';font-weight:700;font-size:11px">'+ds.slice(5).replace('-','/')+'('+dn+') '+(k==='근무'?'→근무':(k==='휴무'?'+휴무':k))+'</span>'; });
+      if(n>3) dayBadge+=' <span style="font-size:11px;color:var(--g4)">+'+(n-3)+'건</span>'; })();
+    var detBadge='';
+    (function(){ var _td=new Date(Date.now()+9*3600000).toISOString().slice(0,10); (WF_OFFPER[e.emp_no]||[]).filter(function(x){ return x.e>=_td; }).forEach(function(x){ detBadge+='<span style="padding:3px 9px;border-radius:10px;background:#EAF2FF;color:#2563EB;font-weight:700;font-size:11px">기간 '+x.s.slice(5).replace('-','/')+'~'+(x.s.slice(0,7)===x.e.slice(0,7)?x.e.slice(8):x.e.slice(5).replace('-','/'))+' '+x.d1+'·'+x.d2+'</span>'; }); })();
+    detBadge+=dayBadge;
     if(e.leave){
       if(e.onLeaveNow){
-        leaveBadge=' <span style="padding:3px 9px;border-radius:10px;background:#FEF3E2;color:#C2751A;font-weight:700;font-size:11px">'+(e.leave.leave_type||'휴직')+'</span>';
+        leaveBadge+=' <span style="padding:3px 9px;border-radius:10px;background:#FEF3E2;color:#C2751A;font-weight:700;font-size:11px">'+wfLeaveLabel(e.leave)+'</span>';
       }else{
-        leaveBadge=' <span style="padding:3px 9px;border-radius:10px;background:#f1f5f9;color:#94a3b8;font-weight:700;font-size:11px">'+(e.leave.leave_type||'휴직')+' 예정</span>';
+        leaveBadge+=' <span style="padding:3px 9px;border-radius:10px;background:#f1f5f9;color:#94a3b8;font-weight:700;font-size:11px">'+wfLeaveLabel(e.leave)+' 예정</span>';
       }
     }
     var rowBg = e.onLeaveNow ? '#FFF8EE' : (i%2===0?'#fff':'var(--g1)');
     h+='<tr style="background:'+rowBg+';border-bottom:1px solid var(--g2)">'+
        '<td style="padding:8px;text-align:center;color:var(--g4)">'+(i+1)+'</td>'+
        '<td style="padding:8px;text-align:center">'+e.emp_no+'</td>'+
-       '<td style="padding:8px;text-align:center;font-weight:700">'+(e.name||'')+(WF_SHOW_RESIGNED&&e.resign_date?' <span style="padding:2px 8px;border-radius:10px;background:#fef3c7;color:#b45309;font-weight:800;font-size:10.5px">퇴사 '+e.resign_date.slice(5).replace('-','/')+'</span>':'')+'</td>'+
+       '<td style="padding:8px;text-align:center;font-weight:700">'+(e.name||'')+(WF_SHOW_RESIGNED&&e.resign_date?' <span style="padding:2px 8px;border-radius:10px;background:'+(e.exit_type==='사업부이동'?'#e0e7ff;color:#4338ca':'#fee2e2;color:#b91c1c')+';font-weight:800;font-size:10.5px">'+(e.exit_type==='사업부이동'?'사업부 이동 ':'퇴사 ')+e.resign_date.slice(5).replace('-','/')+'</span>':'')+'</td>'+
        '<td style="padding:8px;text-align:center">'+(e.position||'-')+'</td>'+
        '<td style="padding:8px;text-align:center">'+(e.team||'-')+'</td>'+
        '<td style="padding:8px;text-align:center">'+(e.group_name||'-')+'</td>'+
        '<td style="padding:8px;text-align:center">'+(e.shift_type||'-')+(e.tm_code_base?' <span style="padding:2px 7px;border-radius:8px;background:#E8F1FF;color:#1D4ED8;font-weight:800;font-size:10.5px">'+wfTmLabel(e.tm_code_base)+'</span>':'')+'</td>'+
-       '<td style="padding:8px;text-align:center"><span style="padding:3px 10px;border-radius:10px;background:'+pc.bg+';color:'+pc.fg+';font-weight:700">'+offTxt+'</span>'+leaveBadge+'</td>'+
+       '<td style="padding:6px 8px;text-align:center;width:150px;min-width:150px;max-width:150px"><div style="display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap"><div style="display:flex;align-items:center;justify-content:center;gap:4px"><span style="padding:3px 10px;border-radius:10px;background:'+pc.bg+';color:'+pc.fg+';font-weight:700;'+(detBadge?'cursor:pointer':'')+'"'+(detBadge?' onclick="wfTogDet(\''+e.emp_no+'\')" title="눌러서 기간·날짜 변경 보기"':'')+'>'+offTxt+(detBadge?' ▾':'')+'</span>'+leaveBadge+'</div>'+(detBadge?'<div id="wfDet'+e.emp_no+'" style="display:none;flex-direction:column;align-items:center;gap:3px">'+detBadge+'</div>':'')+'</div></td>'+
        '<td style="padding:8px;text-align:center;color:var(--g5)">'+(e.lastEditor||'-')+'</td>'+
        '<td style="padding:8px;text-align:center"><div style="display:flex;gap:4px;justify-content:center">'+
        (WF_SHOW_RESIGNED
-         ? '<button onclick="wfResignCancel(\''+e.emp_no+'\',\''+nameEsc+'\')" style="padding:4px 8px;background:#fef3c7;color:#b45309;border:none;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer">퇴사취소</button>'
+         ? '<button onclick="wfResignCancel(\''+e.emp_no+'\',\''+nameEsc+'\')" style="padding:4px 8px;background:'+(e.exit_type==='사업부이동'?'#e0e7ff;color:#4338ca':'#fee2e2;color:#b91c1c')+';border:none;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer">'+(e.exit_type==='사업부이동'?'이동취소':'퇴사취소')+'</button>'
          : '<button onclick="wfOpenEditEmp(\''+e.emp_no+'\')" style="padding:4px 8px;background:#dbeafe;color:#1e40af;border:none;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer">수정</button>')+
        '<button onclick="wfOpenEditLog(\''+e.emp_no+'\',\''+nameEsc+'\')" style="padding:4px 8px;background:#f1f5f9;color:#475569;border:none;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer">이력</button>'+
        (WF_SHOW_RESIGNED?'':((me&&(me.role==='admin'||me.role==='master'))?'<button onclick="wfResignOpen(\''+e.emp_no+'\',\''+nameEsc+'\')" style="padding:4px 8px;background:#fef3c7;color:#b45309;border:none;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer">퇴사</button>':''))+
@@ -46372,6 +46470,72 @@ function wfFillTmSelect(cur, autoCode){
   sel.innerHTML=h; sel.value=cur||'';
 }
 var wfEditEmpNo=null, wfEditPicked=[];
+var WF_DISC_LONG_DAYS=30;
+var WF_DISC_KINDS=['정직','대기발령','직위해제','출근정지'];
+var WF_DOW_ORDER=['월','화','수','목','금','토','일'];
+var wfEditExc=[]; // [{s:'YYYY-MM-DD', e:'YYYY-MM-DD', days:['금','토']}]
+function wfXSec(icon,title,inner,wide,tall){
+  return '<div class="wfx-sec'+(wide?' wide':'')+(tall?' tall':'')+'"><div class="wfx-st">'+icon+' '+title+'</div>'+inner+'</div>';
+}
+function wfParseSrc(by){
+  by=by||'';
+  var m=by.match(/^(.*?)\s*\((엑셀업로드|앱수정)(?:·([^)]*))?\)$/);
+  if(m) return {name:m[1],src:m[2],extra:m[3]||''};
+  m=by.match(/^(.*?)\s*\((인사발령[^)]*)\)$/);
+  if(m) return {name:m[1],src:'인사발령',extra:''};
+  return {name:by,src:null,extra:''};
+}
+function wfTogDet(id){ var el=document.getElementById('wfDet'+id); if(el) el.style.display=(el.style.display==='none'?'flex':'none'); }
+function wfIsMA(){ return !!(me&&(me.role==='master'||me.role==='admin')); }
+function wfLeaveTerm(l){ if(!l||!l.end_date||!l.start_date) return '장기'; var d=Math.round((Date.parse(l.end_date)-Date.parse(l.start_date))/86400000)+1; return d>=WF_DISC_LONG_DAYS?'장기':'단기'; }
+function wfLeaveLabel(l){ var t=(l&&l.leave_type)||'휴직'; if(t!=='기타') return t; var term=wfLeaveTerm(l); return (l.kind&&wfIsMA())?l.kind:'기타'; }
+function wfEditAutoEnd(){
+  var m=parseInt((document.getElementById('wfEditKindMonths')||{}).value,10), t=document.getElementById('wfEditLeaveType');
+  var st=document.getElementById('wfEditLeaveStart'), en=document.getElementById('wfEditLeaveEnd');
+  if(!m||!t||t.value!=='징계'||!st||!st.value||!en) return;
+  var p=st.value.split('-').map(Number), y=p[0], mo=p[1]-1+m, d=p[2];
+  var last=new Date(Date.UTC(y,mo+1,0)).getUTCDate(); // 목표 달의 말일
+  var dt=new Date(Date.UTC(y,mo,Math.min(d,last)));
+  if(d<=last) dt.setUTCDate(dt.getUTCDate()-1); // 시작일 포함 N개월 → 하루 전까지 (말일 시작은 해당 달 말일)
+  en.value=dt.toISOString().slice(0,10);
+}
+function wfEditTypeChg(){ var t=document.getElementById('wfEditLeaveType'), w=document.getElementById('wfEditKindWrap'); if(w) w.style.display=(t&&t.value==='징계')?'block':'none'; }
+function wfEditPrepKind(cur){
+  var t=document.getElementById('wfEditLeaveType'), k=document.getElementById('wfEditKind'); if(!t||!k) return;
+  var has=Array.prototype.some.call(t.options,function(o){return o.value==='징계';});
+  if(wfIsMA()&&!has){ var o=document.createElement('option'); o.value='징계'; o.textContent='징계 (관리자 전용)'; t.appendChild(o); }
+  if(!wfIsMA()&&has){ Array.prototype.forEach.call(t.options,function(o){ if(o.value==='징계') t.removeChild(o); }); }
+  k.innerHTML=WF_DISC_KINDS.map(function(x){return '<option value="'+x+'"'+(x===cur?' selected':'')+'>'+x+'</option>';}).join('');
+}
+function wfNormOffArr(arr){
+  var a=(arr||[]).filter(Boolean); if(a.length!==2) return a.slice();
+  var i1=WF_DOW_ORDER.indexOf(a[0]), i2=WF_DOW_ORDER.indexOf(a[1]);
+  if(i1<0||i2<0) return a;
+  if((i1+1)%7===i2) return [a[0],a[1]];
+  if((i2+1)%7===i1) return [a[1],a[0]];
+  return i1<i2?[a[0],a[1]]:[a[1],a[0]];
+}
+function wfNormOffTxt(t){ t=String(t==null?'':t); var a=t.split('·'); return (a.length===2&&WF_DOW_ORDER.indexOf(a[0])>=0&&WF_DOW_ORDER.indexOf(a[1])>=0)?wfNormOffArr(a).join('·'):t; }
+function wfEditChgToggle(){
+  var on=document.getElementById('wfEditChgChk').checked;
+  document.getElementById('wfEditChgWrap').style.display=on?'block':'none';
+  if(on&&!wfEditExc.length) wfEditExc.push({s:'',e:'',days:[]});
+  wfExcRender();
+}
+function wfExcAdd(){ wfEditExc.push({s:'',e:'',days:[]}); wfExcRender(); }
+function wfExcDel(i){ wfEditExc.splice(i,1); if(!wfEditExc.length&&document.getElementById('wfEditChgChk').checked) wfEditExc.push({s:'',e:'',days:[]}); wfExcRender(); }
+function wfExcSet(i,k,v){ wfEditExc[i][k]=v; if(k==='s'&&v&&(!wfEditExc[i].e||wfEditExc[i].e<v)) wfEditExc[i].e=v; wfExcRender(); }
+function wfExcDay(i,d){ var a=wfEditExc[i].days, j=a.indexOf(d); if(j>=0) a.splice(j,1); else{ if(a.length>=2){ toast('⚠️ 최대 2일까지 선택할 수 있습니다'); return; } a.push(d); } wfExcRender(); }
+function wfExcRender(){
+  var b=document.getElementById('wfEditExcList'); if(!b) return;
+  var inp='min-width:0;width:100%;padding:8px 8px;border:1.5px solid var(--g2);border-radius:8px;font-size:14px;box-sizing:border-box';
+  b.innerHTML=wfEditExc.map(function(x,i){
+    var dbtn=WF_DAYS.map(function(d){ var on=x.days.indexOf(d)!==-1; return '<button type="button" onclick="wfExcDay('+i+',\''+d+'\')" style="padding:8px 11px;border-radius:8px;border:1.5px solid '+(on?'var(--teal)':'var(--g2)')+';background:'+(on?'var(--teal-bg)':'white')+';color:'+(on?'var(--teal)':'var(--g6)')+';font-weight:700;cursor:pointer;font-size:14px">'+d+'</button>'; }).join('');
+    return '<div style="background:white;border:1px solid #D6E4F7;border-radius:8px;padding:9px;margin-bottom:9px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:12.5px;font-weight:800;color:var(--g6)">기간 '+(i+1)+'</span><button type="button" onclick="wfExcDel('+i+')" style="border:none;background:none;color:var(--g4);font-size:17px;cursor:pointer;padding:0 2px">✕</button></div>'
+      +'<div style="display:flex;gap:6px;align-items:center"><input type="date" value="'+x.s+'" onchange="wfExcSet('+i+',\'s\',this.value)" style="'+inp+'"><span style="color:var(--g4)">~</span><input type="date" value="'+x.e+'" onchange="wfExcSet('+i+',\'e\',this.value)" style="'+inp+'"></div>'
+      +'<div style="font-size:12.5px;font-weight:700;color:var(--g6);margin:9px 0 5px">이 기간 휴무요일 <span style="font-weight:500;color:var(--g4)">(2일 선택)</span></div><div style="display:flex;gap:5px;flex-wrap:wrap">'+dbtn+'</div></div>';
+  }).join('');
+}
 function wfOpenEditEmp(empNo){
   var e=wfEmployees.find(function(x){return x.emp_no===empNo;}); if(!e) return;
   wfEditEmpNo=empNo;
@@ -46390,16 +46554,26 @@ function wfOpenEditEmp(empNo){
   if(e.leave){
     if(leaveChk) leaveChk.checked=true;
     if(leaveWrap) leaveWrap.style.display='block';
-    document.getElementById('wfEditLeaveType').value=e.leave.leave_type||'휴직';
+    wfEditPrepKind(e.leave.kind||''); try{ document.getElementById('wfEditKindMonths').value=''; }catch(_e){}
+    document.getElementById('wfEditLeaveType').value=(wfIsMA()&&e.leave.kind)?'징계':(e.leave.leave_type||'휴직');
+    wfEditTypeChg();
     document.getElementById('wfEditLeaveStart').value=e.leave.start_date||'';
     document.getElementById('wfEditLeaveEnd').value=e.leave.end_date||'';
   }else{
     if(leaveChk) leaveChk.checked=false;
     if(leaveWrap) leaveWrap.style.display='none';
+    wfEditPrepKind(''); try{ document.getElementById('wfEditKindMonths').value=''; }catch(_e){}
     document.getElementById('wfEditLeaveType').value='휴직';
+    wfEditTypeChg();
     document.getElementById('wfEditLeaveStart').value='';
     document.getElementById('wfEditLeaveEnd').value='';
   }
+  (function(){ var _lk=!!(e.leave&&e.leave.locked&&!wfIsMA()); ['wfEditLeaveChk','wfEditLeaveType','wfEditLeaveStart','wfEditLeaveEnd','wfEditKindMonths'].forEach(function(id){ var x=document.getElementById(id); if(x) x.disabled=_lk; }); var nt=document.getElementById('wfEditLockNote'); if(nt) nt.style.display=_lk?'block':'none'; })();
+  wfOffPerLoad(true).then(function(){
+    wfEditExc=(WF_OFFPER[empNo]||[]).map(function(x){ return {s:x.s,e:x.e,days:[x.d1,x.d2].filter(Boolean)}; });
+    var ck=document.getElementById('wfEditChgChk'); if(ck) ck.checked=wfEditExc.length>0; wfEditChgToggle();
+  });
+  wfEditExc=[]; var _ck0=document.getElementById('wfEditChgChk'); if(_ck0) _ck0.checked=false; wfEditChgToggle();
   wfRenderDayPicker();
   showM('wfEditModal');
 }
@@ -46429,84 +46603,100 @@ async function wfSaveEditEmp(){
   var newShift=document.getElementById('wfEditShift').value||'';
   var newTm=(document.getElementById('wfEditTmCode').value||'').trim();
   if(!newName){ toast('⚠️ 성명을 입력해주세요'); return; }
+  var who=(me?me.name:'')+' (앱수정)';
+  function L(field,o,n){ return { emp_no: wfEditEmpNo, emp_name: newName, quarter: wfCurQuarter, field_name: field, old_value: o||'(없음)', new_value: n||'(없음)', changed_by: who }; }
+  // ── 바뀐 항목을 모두 모아 수정이력을 "먼저" 기록 — 이력 기록이 실패하면 저장하지 않음 ──
+  var logs=[];
+  [['성명', e?e.name:'', newName], ['직책', e?e.position:'', newPos], ['팀', e?e.team:'', newTeam],
+   ['조', e?e.group_name:'', newGrp], ['오전/오후/야간', e?e.shift_type:'', newShift],
+   ['시간코드', e?e.tm_code_base:'', newTm]].forEach(function(f){ if((f[1]||'')!==(f[2]||'')) logs.push(L(f[0],f[1],f[2])); });
+  var oldTxt=e?wfNormOffArr([e.off1,e.off2]).join('·'):'';
+  var newTxt=wfNormOffArr(wfEditPicked).join('·');
+  if(oldTxt!==newTxt) logs.push(L('고정휴무요일',oldTxt,newTxt));
+  var leaveChk=document.getElementById('wfEditLeaveChk');
+  var wantsLeave=leaveChk&&leaveChk.checked;
+  var _lockedKeep=!!(e&&e.leave&&e.leave.locked&&!wfIsMA()); // 징계 항목: 관리자 아니면 휴직 항목은 건드리지 않음
+  if(_lockedKeep) wantsLeave=false;
+  var oldLeaveTxt=(e&&e.leave)?(e.leave.leave_type+' '+e.leave.start_date+'~'+e.leave.end_date):'';
+  var lType='',lStart='',lEnd='',newLeaveTxt='',lKind='';
+  if(wantsLeave){
+    lType=document.getElementById('wfEditLeaveType').value||'휴직';
+    if(lType==='징계'){ if(!wfIsMA()){ toast('⚠️ 징계는 관리자만 입력할 수 있습니다'); return; } lKind=(document.getElementById('wfEditKind')||{}).value||WF_DISC_KINDS[0]; lType='기타'; }
+    lStart=document.getElementById('wfEditLeaveStart').value;
+    lEnd=document.getElementById('wfEditLeaveEnd').value;
+    if(!lStart||!lEnd){ toast('⚠️ 휴직 시작일/종료일을 입력해주세요'); return; }
+    if(lStart>lEnd){ toast('⚠️ 종료일이 시작일보다 빠릅니다'); return; }
+    newLeaveTxt=lType+' '+lStart+'~'+lEnd;
+    if(oldLeaveTxt!==newLeaveTxt) logs.push(L('휴직',oldLeaveTxt,newLeaveTxt));
+  }else if(e&&e.leave&&e.leave.id&&!_lockedKeep){
+    logs.push(L('휴직',oldLeaveTxt,'(없음)'));
+  }
+  // ── 특정 기간만 다른 휴무 (wf_off_period) 검증·이력 ──
+  var excOn=document.getElementById('wfEditChgChk')&&document.getElementById('wfEditChgChk').checked;
+  var excRows=[];
+  if(excOn){
+    for(var xi=0;xi<wfEditExc.length;xi++){
+      var xx=wfEditExc[xi];
+      if(!xx.s&&!xx.e&&!xx.days.length) continue;
+      if(!xx.s||!xx.e){ toast('⚠️ 기간 '+(xi+1)+'의 시작일·종료일을 입력해주세요'); return; }
+      if(xx.s>xx.e){ toast('⚠️ 기간 '+(xi+1)+'의 종료일이 시작일보다 빠릅니다'); return; }
+      if(xx.days.length!==2){ toast('⚠️ 기간 '+(xi+1)+'의 휴무요일을 2일 선택해주세요'); return; }
+      excRows.push({s:xx.s,e:xx.e,days:WF_DAYS.filter(function(d){ return xx.days.indexOf(d)!==-1; })});
+    }
+    excRows.sort(function(a,b){ return a.s<b.s?-1:1; });
+    for(var yi=1;yi<excRows.length;yi++){ if(excRows[yi].s<=excRows[yi-1].e){ toast('⚠️ 기간이 서로 겹칩니다 ('+excRows[yi-1].s+'~'+excRows[yi-1].e+' / '+excRows[yi].s+'~'+excRows[yi].e+')'); return; } }
+  }
+  var _fmtPer=function(a){ return a.map(function(x){ return x.s+'~'+x.e+' '+x.days.join('·'); }).join(' / '); };
+  var oldPerTxt=_fmtPer((WF_OFFPER[wfEditEmpNo]||[]).map(function(x){ return {s:x.s,e:x.e,days:[x.d1,x.d2].filter(Boolean)}; }));
+  var newPerTxt=_fmtPer(excRows);
+  if(oldPerTxt!==newPerTxt) logs.push(L('휴무변경기간',oldPerTxt,newPerTxt));
+  var logIds=[];
+  if(logs.length){
+    var lr=await sb.from('wf_employee_edit_log').insert(logs).select('id');
+    if(lr.error){ toast('⚠️ 수정이력을 남기지 못해 저장하지 않았습니다. 다시 시도해주세요 ('+_safeErrMsg(lr.error)+')'); return; }
+    logIds=(lr.data||[]).map(function(r){return r.id;}).filter(Boolean);
+  }
+  async function rollbackLogs(){ if(logIds.length){ try{ await sb.from('wf_employee_edit_log').delete().in('id',logIds); }catch(x){} } }
 
   var empRes=await sb.from('wf_employees').update({
     name:newName, position:newPos||null, team:newTeam||null, group_name:newGrp||null, shift_type:newShift||null, tm_code_base:newTm||null,
     updated_at:new Date().toISOString()
   }).eq('emp_no', wfEditEmpNo);
-  if(empRes.error){ toast('저장 오류: '+_safeErrMsg(empRes.error)); return; }
-  // 필드별 변경 이력 기록 (실제로 바뀐 항목만)
-  try{
-    var fieldChanges=[
-      ['성명', e?e.name:'', newName], ['직책', e?e.position:'', newPos], ['팀', e?e.team:'', newTeam],
-      ['조', e?e.group_name:'', newGrp], ['오전/오후/야간', e?e.shift_type:'', newShift],
-      ['시간코드', e?e.tm_code_base:'', newTm]
-    ].filter(function(f){ return (f[1]||'')!==(f[2]||''); });
-    if(fieldChanges.length){
-      await sb.from('wf_employee_edit_log').insert(fieldChanges.map(function(f){
-        return { emp_no: wfEditEmpNo, emp_name: newName, quarter: wfCurQuarter, field_name: f[0], old_value: f[1]||'(없음)', new_value: f[2]||'(없음)', changed_by: (me?me.name:'')+' (앱수정)' };
-      }));
-    }
-  }catch(logErr){ /* 이력 기록 실패해도 저장 자체는 유지 */ }
+  if(empRes.error){ await rollbackLogs(); toast('저장 오류: '+_safeErrMsg(empRes.error)); return; }
 
-  var oldTxt=e?[e.off1,e.off2].filter(Boolean).join('·'):'';
-  var newTxt=wfEditPicked.join('·');
   var body={
     emp_no: wfEditEmpNo, quarter: wfCurQuarter,
-    off_day1: wfEditPicked[0]||null, off_day2: wfEditPicked[1]||null,
+    off_day1: wfNormOffArr(wfEditPicked)[0]||null, off_day2: wfNormOffArr(wfEditPicked)[1]||null,
     updated_by: me?me.name:''
   };
   t1CClear('fixedoff'); var res=await sb.from('wf_fixed_off').upsert(body,{onConflict:'emp_no,quarter'});
-  if(res.error){ toast('저장 오류: '+_safeErrMsg(res.error)); return; }
-  // 수정 이력 기록 (값이 실제로 바뀐 경우만)
-  if(oldTxt!==newTxt){
-    try{
-      await sb.from('wf_employee_edit_log').insert({
-        emp_no: wfEditEmpNo, emp_name: newName, quarter: wfCurQuarter,
-        field_name: '고정휴무요일', old_value: oldTxt||'(없음)', new_value: newTxt||'(없음)',
-        changed_by: (me?me.name:'')+' (앱수정)'
-      });
-    }catch(logErr){ /* 이력 기록 실패해도 저장 자체는 유지 */ }
-  }
+  if(res.error){ toast('⚠️ 일부만 저장됨 — 고정휴무 저장 오류: '+_safeErrMsg(res.error)+' (이력은 실제 저장된 항목 기준으로 확인해주세요)'); loadWfEmployees(); return; }
 
-  // 휴직 정보 저장
-  var leaveChk=document.getElementById('wfEditLeaveChk');
-  var wantsLeave=leaveChk&&leaveChk.checked;
-  var oldLeaveTxt=(e&&e.leave)?(e.leave.leave_type+' '+e.leave.start_date+'~'+e.leave.end_date):'';
-  if(wantsLeave){
-    var lType=document.getElementById('wfEditLeaveType').value||'휴직';
-    var lStart=document.getElementById('wfEditLeaveStart').value;
-    var lEnd=document.getElementById('wfEditLeaveEnd').value;
-    if(!lStart||!lEnd){ toast('⚠️ 휴직 시작일/종료일을 입력해주세요'); return; }
-    if(lStart>lEnd){ toast('⚠️ 종료일이 시작일보다 빠릅니다'); return; }
-    var leaveBody={ emp_no: wfEditEmpNo, leave_type:lType, start_date:lStart, end_date:lEnd, updated_by: me?me.name:'' };
-    var leaveRes;
-    if(e&&e.leave&&e.leave.id){ leaveRes=await sb.from('wf_leave').update(leaveBody).eq('id', e.leave.id); }
-    else{ leaveRes=await sb.from('wf_leave').insert(leaveBody); }
-    if(leaveRes.error){ toast('휴직정보 저장 오류: '+_safeErrMsg(leaveRes.error)); return; }
-    var newLeaveTxt=lType+' '+lStart+'~'+lEnd;
-    if(oldLeaveTxt!==newLeaveTxt){
-      try{
-        await sb.from('wf_employee_edit_log').insert({
-          emp_no: wfEditEmpNo, emp_name: newName, quarter: wfCurQuarter,
-          field_name: '휴직', old_value: oldLeaveTxt||'(없음)', new_value: newLeaveTxt,
-          changed_by: (me?me.name:'')+' (앱수정)'
-        });
-      }catch(logErr){ /* 이력 기록 실패해도 저장 자체는 유지 */ }
+  if(oldPerTxt!==newPerTxt){
+    var pdel=await sb.from('wf_off_period').delete().eq('emp_no',wfEditEmpNo);
+    if(pdel.error){ toast('⚠️ 일부만 저장됨 — 휴무 변경기간 저장 오류: '+_safeErrMsg(pdel.error)); loadWfEmployees(); return; }
+    if(excRows.length){
+      var pins=await sb.from('wf_off_period').insert(excRows.map(function(x){ return {emp_no:wfEditEmpNo,start_date:x.s,end_date:x.e,off_day1:x.days[0],off_day2:x.days[1],updated_by:me?me.name:''}; }));
+      if(pins.error){ toast('⚠️ 일부만 저장됨 — 휴무 변경기간 저장 오류: '+_safeErrMsg(pins.error)); loadWfEmployees(); return; }
     }
-  }else if(e&&e.leave&&e.leave.id){
+    wfOffPerLoad(true);
+  }
+  if(wantsLeave){
+    var leaveBody={ emp_no: wfEditEmpNo, leave_type:lType, start_date:lStart, end_date:lEnd, updated_by: me?me.name:'' };
+    var leaveRes, leaveId=(e&&e.leave&&e.leave.id)||null;
+    if(leaveId){ leaveRes=await sb.from('wf_leave').update(leaveBody).eq('id', leaveId); }
+    else{ leaveRes=await sb.from('wf_leave').insert(leaveBody).select('id'); if(!leaveRes.error) leaveId=((leaveRes.data||[])[0]||{}).id||null; }
+    if(leaveRes.error){ toast('⚠️ 일부만 저장됨 — 휴직정보 저장 오류: '+_safeErrMsg(leaveRes.error)); loadWfEmployees(); return; }
+    if(wfIsMA()&&leaveId){
+      var kr=lKind?await sb.from('wf_leave_secret').upsert({leave_id:leaveId,kind:lKind,updated_by:me?me.name:''},{onConflict:'leave_id'}):await sb.from('wf_leave_secret').delete().eq('leave_id',leaveId);
+      if(kr.error){ toast('⚠️ 휴직은 저장됐으나 징계 종류 저장 오류: '+_safeErrMsg(kr.error)); loadWfEmployees(); return; }
+    }
+  }else if(e&&e.leave&&e.leave.id&&!_lockedKeep){
     var delRes=await sb.from('wf_leave').delete().eq('id', e.leave.id);
-    if(delRes.error){ toast('휴직정보 삭제 오류: '+_safeErrMsg(delRes.error)); return; }
-    try{
-      await sb.from('wf_employee_edit_log').insert({
-        emp_no: wfEditEmpNo, emp_name: newName, quarter: wfCurQuarter,
-        field_name: '휴직', old_value: oldLeaveTxt||'(없음)', new_value: '(없음)',
-        changed_by: (me?me.name:'')+' (앱수정)'
-      });
-    }catch(logErr){ /* 이력 기록 실패해도 저장 자체는 유지 */ }
+    if(delRes.error){ toast('⚠️ 일부만 저장됨 — 휴직정보 삭제 오류: '+_safeErrMsg(delRes.error)); loadWfEmployees(); return; }
   }
 
-  toast('✓ 저장되었습니다');
+  toast('✓ 저장되었습니다'+(logs.length?' (수정이력 '+logs.length+'건 기록)':''));
   hideM('wfEditModal');
   loadWfEmployees();
 }
@@ -46548,18 +46738,18 @@ async function wfSaveNewEmp(){
   var shift=document.getElementById('wfAddShift').value||'';
   if(!empNo){ toast('⚠️ 사번을 입력해주세요'); return; }
   if(!name){ toast('⚠️ 성명을 입력해주세요'); return; }
+  if(!team){ toast('⚠️ 팀을 선택해주세요'); return; }
   if(wfEmployees.some(function(x){return x.emp_no===empNo;})){ toast('⚠️ 이미 등록된 사번입니다. 수정 버튼을 이용해주세요'); return; }
   var res=await sb.from('wf_employees').insert({
     emp_no:empNo, name:name, position:pos||'사원', team:team||null, group_name:grp||null,
     shift_type:shift||null, tm_code_base:((document.getElementById('wfAddTmCode')||{}).value||'').trim()||null, updated_at:new Date().toISOString()
   });
   if(res.error){ toast('추가 오류: '+_safeErrMsg(res.error)); return; }
-  try{
-    await sb.from('wf_employee_edit_log').insert({
-      emp_no: empNo, emp_name: name, quarter: wfCurQuarter, field_name: '신규등록',
-      old_value: '(없음)', new_value: name+' 신규 등록', changed_by: (me?me.name:'')+' (앱수정)'
-    });
-  }catch(logErr){ /* 이력 기록 실패해도 등록 자체는 유지 */ }
+  var _nl=await sb.from('wf_employee_edit_log').insert({
+    emp_no: empNo, emp_name: name, quarter: wfCurQuarter, field_name: '신규등록',
+    old_value: '(없음)', new_value: name+' 신규 등록 ('+team+(grp?' '+grp:'')+')', changed_by: (me?me.name:'')+' (앱수정)'
+  });
+  if(_nl.error){ toast('⚠️ 등록됐으나 수정이력 기록 오류: '+_safeErrMsg(_nl.error)); }
   var _tmv=((document.getElementById('wfAddTmCode')||{}).value||'').trim();
   if(_tmv){ try{ await sb.from('wf_employee_edit_log').insert({emp_no:empNo,emp_name:name,quarter:wfCurQuarter,field_name:'시간코드',old_value:'(신규 등록)',new_value:_tmv,changed_by:(me?me.name:'')+' (앱수정)'}); }catch(e){} }
   if(wfAddPicked.length){
@@ -46584,7 +46774,7 @@ async function wfSaveNewEmp(){
 
 function wfResignBtnRefresh(){
   var b=document.getElementById('wfResignTgl'); if(!b) return;
-  b.textContent=WF_SHOW_RESIGNED?'👥 재직자 보기':'🚪 퇴사자 보기 ('+wfResigned.length+')';
+  b.textContent=WF_SHOW_RESIGNED?'👥 재직자 보기':'🚪 퇴사·이동자 보기 (퇴사 '+wfResigned.filter(function(x){return x.exit_type!=='사업부이동';}).length+' · 이동 '+wfResigned.filter(function(x){return x.exit_type==='사업부이동';}).length+')';
   b.style.background=WF_SHOW_RESIGNED?'#f59e0b':'#fffbeb'; b.style.color=WF_SHOW_RESIGNED?'#fff':'#b45309';
 }
 function wfToggleResigned(){
@@ -46663,8 +46853,7 @@ async function wfResignDo(){
     var r;
     step='작업일지 결근'; r=await sb.from('worklog_absence').delete().eq('emp_no',E).gte('log_date',N); if(r.error) throw r.error;
     step='작업일지 인력'; r=await sb.from('worklog_staff').delete().eq('emp_no',E).gte('log_date',N); if(r.error) throw r.error;
-    step='파견 삭제'; r=await sb.from('worklog_assign').delete().eq('emp_no',E).gte('from_date',N); if(r.error) throw r.error;
-    for(var i=0;i<p.asgTrim.length;i++){ step='파견 조정'; r=await sb.from('worklog_assign').update({to_date:p.R}).eq('id',p.asgTrim[i].id); if(r.error) throw r.error; }
+    step='파견 정리'; r=await sb.rpc('wf_resign_assign_cleanup',{p_emp_no:E,p_next:N,p_resign:p.R}); if(r.error) throw r.error;
     step='휴직 삭제'; r=await sb.from('wf_leave').delete().eq('emp_no',E).gte('start_date',N); if(r.error) throw r.error;
     for(var j=0;j<p.wlTrim.length;j++){ step='휴직 조정'; r=await sb.from('wf_leave').update({end_date:p.R}).eq('id',p.wlTrim[j].id); if(r.error) throw r.error; }
     step='ERP 휴가 삭제'; r=await sb.from('erp_leave').delete().eq('emp_no',E).gte('start_date',N); if(r.error) throw r.error;
@@ -46678,11 +46867,12 @@ async function wfResignDo(){
 }
 async function wfResignCancel(empNo,name){
   if(!(me&&(me.role==='admin'||me.role==='master'))){ toast('⚠️ admin·master만 가능합니다'); return; }
-  if(!confirm(name+'('+empNo+') 님의 퇴사를 취소하고 재직자로 되돌립니다.\n(이미 삭제된 퇴사일 이후 자료는 복구되지 않습니다)')) return;
-  var r=await sb.from('wf_employees').update({resign_date:null,resign_by:null,resign_at:null}).eq('emp_no',empNo);
+  var _mv=(wfResigned||[]).some(function(x){return x.emp_no===empNo && x.exit_type==='사업부이동';});
+  if(!confirm(name+'('+empNo+') 님의 '+(_mv?'사업부 이동을 취소하고 재직자로 되돌립니다.':'퇴사를 취소하고 재직자로 되돌립니다.\n(이미 삭제된 퇴사일 이후 자료는 복구되지 않습니다)'))) return;
+  var r=await sb.from('wf_employees').update({resign_date:null,resign_by:null,resign_at:null,exit_type:null}).eq('emp_no',empNo);
   if(r.error){ toast('⚠️ 실패: '+_safeErrMsg(r.error)); return; }
-  await logDeletion('퇴사 취소', name+'('+empNo+')');
-  toast('✅ 퇴사 취소됨'); loadWfEmployees();
+  await logDeletion(_mv?'사업부 이동 취소':'퇴사 취소', name+'('+empNo+')');
+  toast(_mv?'✅ 사업부 이동 취소됨':'✅ 퇴사 취소됨'); loadWfEmployees();
 }
 async function wfDeleteEmployee(empNo, name){
   if(!confirm(name+'('+empNo+') 님을 근무계획에서 삭제하시겠습니까?\n고정휴무요일·휴직정보도 함께 삭제됩니다.')) return;
@@ -47186,7 +47376,7 @@ async function wfDownloadErpForChanged(){
       return ranges.some(function(r){ return dateStr>=r.s && dateStr<=r.e; });
     }
     var weekMap=['일','월','화','수','목','금','토'];
-    var OFFL2=await wfLoadOffForMonth(monthVal);
+    await wfOffPerLoad(true); var OFFL2=await wfLoadOffForMonth(monthVal);
     function wfEffectiveOff2(empNo, dateStr, curOff1, curOff2){ return wfEffOffFromLoaded(OFFL2, empNo, dateStr, curOff1, curOff2); }
     function buildRow(e, d){
       var wdKr=weekMap[d.getDay()];
@@ -47245,7 +47435,7 @@ async function wfDownloadErp(mode){
     // 이 달이 속한 분기의 "고정휴무요일" 수정이력을 가져와서, 수정일 이전 날짜는 옛 값, 수정일 이후 날짜는 새 값이 적용되게 한다.
     // (예: 9/1~9/17은 월화, 9/18에 목금으로 바꿨으면 → 다운로드 시 9/1~9/17은 월화, 9/18~말일은 목금으로 나와야 함)
     // 월 안에서 분기 적용 시작일(wf_quarter_start)을 반영: 시작일 전 날짜는 직전 분기 휴무, 이후는 새 분기 휴무
-    var OFFL=await wfLoadOffForMonth(monthVal);
+    await wfOffPerLoad(true); var OFFL=await wfLoadOffForMonth(monthVal);
     function wfEffectiveOff(empNo, dateStr, curOff1, curOff2){ return wfEffOffFromLoaded(OFFL, empNo, dateStr, curOff1, curOff2); }
 
     function wfBuildErpRow(e, d){
@@ -47596,7 +47786,7 @@ async function wfSpComputeAuto(){
     var er=await msFetchAll(function(){ return sb.from('wf_employees').select('emp_no,name,position,team,resign_date'); });
     var emps=(er.data||[]).filter(function(e){ return !(e.resign_date&&e.resign_date<dFrom); }); if(!emps.length) return;
     var qs={}; dates.forEach(function(d){ qs[wfEffQuarter(d)]=1; qs[wfCalQuarter(d)]=1; });
-    var fo=await msFetchAll(function(){ return sb.from('wf_fixed_off').select('emp_no,off_day1,off_day2,quarter').in('quarter',Object.keys(qs)); });
+    await wfOffPerLoad(); var fo=await msFetchAll(function(){ return sb.from('wf_fixed_off').select('emp_no,off_day1,off_day2,quarter').in('quarter',Object.keys(qs)); });
     var offBy={}; (fo.data||[]).forEach(function(o){ (offBy[o.emp_no]=offBy[o.emp_no]||{})[o.quarter]=o; });
     var lv=await msFetchAll(function(){ return sb.from('wf_leave').select('emp_no,leave_type,start_date,end_date').lte('start_date',dTo).gte('end_date',dFrom); });
     var el=await msFetchAll(function(){ return sb.from('erp_leave').select('emp_no,reason,start_date,end_date').lte('start_date',dTo).gte('end_date',dFrom); });

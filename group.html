@@ -5119,8 +5119,18 @@ function loadDc(){
     var col=function(t){return '<div class="dc-col"><div class="dc-ttl">'+t+' <small>'+fmtT(at)+'</small></div>'+cgBoard(t)+'<div class="dc-sub">오늘 시간대별 <small>3시간 단위</small></div><div class="dc-trend">'+cgTrendTable(t)+'</div></div>';};
     el.innerHTML='<div class="card"><h3>🛃 출국장 혼잡도 비교 <small>'+fmtT(at)+'</small></h3><div class="dcs-2">'+sumc+'</div></div><div class="dc-2">'+col('T1')+col('T2')+'</div><div class="note">원활 ~10분 · 보통 ~20분 · 혼잡 ~30분 · 매우 혼잡 31분~ · 출처: 공공데이터포털 · 인천국제공항공사 출국장 혼잡도 (10분마다 자동 수집)</div>';
     el.insertAdjacentHTML('beforeend',dcArrAirHtml(arrGroup(rs[2]),rs[3]||[],rs[4]||[],rs[5]));
+    if(state.role==='master') el.insertAdjacentHTML('beforeend','<div class="card"><button type="button" id="dcArrNowBtn" onclick="dcArrNow()" style="width:100%;padding:12px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:800;font-size:14px">최신 입국장 데이터 가져오기</button><div style="font-size:12px;color:var(--mut);margin-top:6px">자동 수집이 지연될 때 누르세요. 2분 안에 수집한 경우 건너뜁니다.</div></div>');
   });
 }
+function dcArrNow(){
+  var b=$('dcArrNowBtn'); if(b){b.disabled=true;b.textContent='가져오는 중…';}
+  sb.rpc('fc_collect_arr_now').then(function(r){
+    if(r.error){toast('가져오기 실패: '+r.error.message);}
+    else{var m=String(r.data||''); if(/실패/.test(m)) toast('가져오지 못했습니다 · 공공데이터 일일 한도가 찬 상태일 수 있습니다'); else toast(m.indexOf('건너뜁니다')>=0?m:'최신 입국장 데이터를 가져왔습니다');}
+    return loadDc();
+  }).catch(function(){toast('가져오기 오류');});
+}
+window.dcArrNow=dcArrNow;
 
 /* ---------- 시설 현황 (사업부별 + 통합) ---------- */
 var FA_T=[

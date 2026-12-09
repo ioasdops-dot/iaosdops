@@ -738,7 +738,7 @@ function etcCalc(eduRows, mgrRows, withPm){
   (eduRows||[]).forEach(function(r){
     var t=r.team;
     if(o.ns[t]){ add(o.ns[t],r.reason); o.nsN++; }
-    else if(MP_MGR_AM_TEAMS.indexOf(t)>=0 || (withPm && MP_MGR_PM_TEAMS.indexOf(t)>=0)) add(o.day,r.reason);
+    else if(iaosShiftTeamList('오전').indexOf(t)>=0 || (withPm && iaosShiftTeamList('오후').indexOf(t)>=0)) add(o.day,r.reason);
   });
   (mgrRows||[]).forEach(function(r){
     if(!r||r.checked===false||mgrIsHaeng(r)) return;
@@ -9672,7 +9672,7 @@ var edQuotaStages={morning:171, afternoon:324, full:396}; // team_quota 기반 �
 async function refreshEdQuotaStages(){
   try{
     var qc=await fetchQuotaCounts();
-    var MORNING_TEAMS=['1팀','2팀','3팀','4팀'], AFTERNOON_TEAMS=['6팀','7팀','8팀','9팀'], NIGHT_TEAMS=['5팀','10팀'];
+    var MORNING_TEAMS=iaosShiftTeamList('오전'), AFTERNOON_TEAMS=iaosShiftTeamList('오후'), NIGHT_TEAMS=iaosShiftTeamList('야간');
     var qM=0,qA=0,qN=0;
     MORNING_TEAMS.forEach(function(t){ qM+=quotaForTeam(t,qc); });
     AFTERNOON_TEAMS.forEach(function(t){ qA+=quotaForTeam(t,qc); });
@@ -16844,7 +16844,7 @@ function mpFullSplitTableHtml(mpDataArr, splitObj, avgToilet, avgCommon, avgBoth
 }
 // ── 관리자(팀장·조장·총괄팀장·사업부장, 행정 1·2 제외) 층 배정 ──
 // 팀장·총괄·사업부장은 아래 층의 "층 합계"에만, 조장은 소속 팀 층의 동편(A조)·서편(B조) 칸에도 넣는다. 층 열: 2=1F, 3=2F, 4=3F (3·8팀=A/S 2층 입국장)
-var MP_MGR_AM_TEAMS=['1팀','2팀','3팀','4팀'], MP_MGR_PM_TEAMS=['6팀','7팀','8팀','9팀'], MP_MGR_NT_TEAMS=['5팀','10팀'];
+
 var MP_MGR_TEAM_FLOOR={'1팀':['LS',2],'6팀':['LS',2],'2팀':['LS',4],'7팀':['LS',4],'3팀':['AS',3],'8팀':['AS',3],'4팀':['AS',4],'9팀':['AS',4],'5팀':['LS',4],'10팀':['AS',4]};
 var MP_MGR_OPS_FLOOR={'사업부장':['LS',2],'총괄1팀장':['LS',4],'총괄2팀장':['LS',4]};
 var mpMgrAvgAM=null, mpMgrAvgAMPM=null;       // 지난달 관리자 일평균 인원(숫자)
@@ -16854,14 +16854,14 @@ function mpMgrInScope(team,name,withPm){
   // 문자열 모드(현황판용): 'am'=오전, 'ampm'=오전+오후, 'all'=오전+오후+야간 전체 (운영팀 포함, 행정 제외)
   if(withPm==='am'||withPm==='ampm'||withPm==='all'){
     if(team==='운영') return !!MP_MGR_OPS_FLOOR[name];
-    if(MP_MGR_AM_TEAMS.indexOf(team)>=0) return true;
-    if(MP_MGR_PM_TEAMS.indexOf(team)>=0) return withPm!=='am';
-    if(MP_MGR_NT_TEAMS.indexOf(team)>=0) return withPm==='all';
+    if(iaosShiftTeamList('오전').indexOf(team)>=0) return true;
+    if(iaosShiftTeamList('오후').indexOf(team)>=0) return withPm!=='am';
+    if(iaosShiftTeamList('야간').indexOf(team)>=0) return withPm==='all';
     return false;
   }
   if(team==='운영') return !!MP_MGR_OPS_FLOOR[name];
   // 주간 층별 표·리포트: 야간팀(5·10팀) 관리자는 제외 — 야간특별작업 카드의 공용구역에 따로 배치
-  return MP_MGR_AM_TEAMS.indexOf(team)>=0 || (!!withPm && MP_MGR_PM_TEAMS.indexOf(team)>=0);
+  return iaosShiftTeamList('오전').indexOf(team)>=0 || (!!withPm && iaosShiftTeamList('오후').indexOf(team)>=0);
 }
 function mpMgrEmpty(){ return {n:0, fb:{LS:[0,0,0,0,0,0,0],AS:[0,0,0,0,0,0,0]}, floor:[0,0,0,0,0,0,0], cell:[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]]}; }
 // rows: [{team,name,status,checked}] → 근무 중인 관리자 수와 층·칸 분포
@@ -19275,7 +19275,7 @@ async function fetchQuotaCounts(){
   return {mgrCntByTeam:mgrCntByTeam, leaderCntByGroup:leaderCntByGroup, staffQuotaByGroup:staffQuotaByGroup, opsQuota:opsQuota};
 }
 function quotaForTeam(team, counts){
-  var subs=TEAM_SUBGROUPS_G[team]||[];
+  var subs=tsg()[team]||[];
   var q=counts.mgrCntByTeam[team]||0;
   subs.forEach(function(s){ var gk=team+s; q+=(counts.leaderCntByGroup[gk]||0)+(counts.staffQuotaByGroup[gk]||0); });
   return q;
@@ -19387,7 +19387,7 @@ async function loadTeamAvgAttendance(prefix){
       }
     });
     var TEAM_ROW_ORDER=TEAM_ROW_ORDER_G;
-    var TEAM_SUBGROUPS=TEAM_SUBGROUPS_G;
+    var TEAM_SUBGROUPS=tsg();
     var qCounts=await fetchQuotaCounts();
     function taQuotaVal(team){ return quotaForTeam(team, qCounts); }
     function taTeamVal(tc){
@@ -20318,7 +20318,7 @@ async function qoXlsx(){
   if(typeof XLSX==='undefined'){ toast('엑셀 라이브러리를 불러오지 못했습니다'); return; }
   var emps=window.QO_EMPS||[], by=qoTeams(emps), wb=XLSX.utils.book_new();
   var R=[['팀','근무조','팀장','조장','사원 수','총 인원','A조 사원','B조 사원','C조 사원']];
-  ['1팀','2팀','3팀','4팀','5팀','6팀','7팀','8팀','9팀','10팀'].forEach(function(t){
+  iaosTeamList().forEach(function(t){
     var L=by[t]||[], tl=L.filter(function(e){return e.position==='팀장';}).map(function(e){return e.name;}).join(', '), jj=L.filter(function(e){return e.position==='조장';}).sort(function(a,b){return String(a.group_name).localeCompare(String(b.group_name));}).map(function(e){return e.name+'('+(e.group_name||'')+')';}).join(', '), sw=L.filter(function(e){return e.position==='사원';});
     var c=function(g){ return sw.filter(function(e){return String(e.group_name||'').charAt(0)===g;}).length; };
     R.push([t,QO_SH[t],tl,jj,sw.length,L.length,c('A'),c('B'),c('C')]);
@@ -20340,7 +20340,7 @@ function qoPrint(){
       +jj.map(function(e){ return '<div class="tr"><i>조장</i><b>'+esc(e.name)+'<small>'+esc(e.group_name||'')+'</small></b></div>'; }).join('')+'<div class="tr ts"><i>사원</i><b>'+sw.length+'명</b></div><div class="tg">'+Object.keys(gc).sort().map(function(g){ return '<span>'+esc(g)+' '+gc[g]+'</span>'; }).join('')+'</div></div>';
   }
   var bu=(by['행정']||[]).filter(function(e){return e.position==='사업부장';})[0], adm=(by['행정']||[]).filter(function(e){return e.position!=='사업부장';});
-  var g1=['1팀','2팀','3팀','4팀','5팀'], g2=['6팀','7팀','8팀','9팀','10팀'];
+  var _g2=iaosTeamGroups2(), g1=_g2[0], g2=_g2[1];
   var gh=function(n,gs){ return '<div class="gb"><div class="gh"><small>총괄'+n+'팀</small><b>'+one('총괄'+n+'팀','총괄팀장')+'</b><em>총괄팀장</em></div><div class="gt">'+gs.map(team).join('')+'</div></div>'; };
   var total=emps.length;
   var css='.top{display:grid;grid-template-columns:1fr 62mm;gap:4mm;align-items:stretch}.bu{background:#0F766E;color:#fff;border-radius:3mm;text-align:center;padding:3mm}.bu small{display:block;font-size:10pt;font-weight:700;opacity:.9}.bu b{display:block;font-size:22pt;font-weight:900}.bu em{font-style:normal;font-size:10.5pt;font-weight:700}.ad{border:.3mm solid #CBD5E1;border-radius:3mm;padding:2.5mm 3mm;font-size:10pt}.ad h3{font-size:11pt;margin-bottom:1mm}.ad div{display:flex;gap:2mm;padding:.7mm 0}.ad i{font-style:normal;background:#64748B;color:#fff;border-radius:1.2mm;padding:0 1.5mm;font-size:8.5pt;font-weight:800}.gs{display:grid;grid-template-columns:1fr 1fr;gap:4mm;flex:1;min-height:0}.gb{display:flex;flex-direction:column;gap:3mm;min-height:0}.gh{background:#EAF6F4;border:.3mm solid #12A59A;border-radius:3mm;text-align:center;padding:2mm}.gh small{display:block;font-size:9.5pt;font-weight:800;color:#0F766E}.gh b{font-size:15pt;font-weight:900}.gh em{margin-left:2mm;font-style:normal;font-size:9.5pt;font-weight:700;color:#475569}.gt{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;flex:1;min-height:0}.tc{border:.3mm solid #D5DBE5;border-radius:2.5mm;overflow:hidden;display:flex;flex-direction:column}.th{color:#fff;padding:1.8mm 2mm;display:flex;flex-wrap:wrap;align-items:baseline;gap:1mm}.th b{font-size:15pt;font-weight:900}.th em{font-style:normal;font-size:8.5pt;font-weight:700}.th span{font-size:8.5pt;margin-left:auto;font-weight:700}.tr{display:flex;align-items:baseline;gap:1.5mm;padding:2.6mm 2mm;border-bottom:.2mm solid #EEF1F6;font-size:11pt}.tr i{font-style:normal;font-size:8.5pt;font-weight:800;color:#475569;background:#EEF2F7;border-radius:1mm;padding:0 1.2mm;flex:none}.tr b{font-weight:900}.tr small{font-size:8pt;color:#64748B;margin-left:1.2mm;font-weight:700}.ts b{color:#0F766E}.tg{display:flex;flex-wrap:wrap;gap:1.5mm;padding:3mm 2mm}.tg span{font-size:10pt;font-weight:800;background:#F1F5F9;border-radius:1mm;padding:.6mm 1.5mm}.ft{font-size:8.5pt;color:#64748B}';
@@ -20357,6 +20357,27 @@ function quotaSub(n){
   if(n===0) loadQuotaInputTab(); else if(n===1) loadQuotaStatusTab(); else loadQuotaOrgTab();
 }
 var QS_GROUPS=[{k:'오전',ic:'',teams:['1팀','2팀','3팀','4팀','운영']},{k:'오후',ic:'',teams:['6팀','7팀','8팀','9팀']},{k:'야간',ic:'',teams:['5팀','10팀']}];
+function iaosTeamList(){
+  try{ var info=(typeof IAOS_TEAM_INFO!=='undefined')?IAOS_TEAM_INFO[iaosDID()]:null;
+    if(info&&Object.keys(info).length) return Object.keys(info).map(Number).sort(function(a,b){return a-b;}).map(function(n){return n+'팀';}); }catch(e){}
+  return ['1팀','2팀','3팀','4팀','5팀','6팀','7팀','8팀','9팀','10팀'];
+}
+function iaosShiftTeamList(sh){
+  try{ var info=(typeof IAOS_TEAM_INFO!=='undefined')?IAOS_TEAM_INFO[iaosDID()]:null;
+    if(info&&Object.keys(info).length) return Object.keys(info).map(Number).sort(function(a,b){return a-b;}).filter(function(n){ var s2=info[n].s==='일근'?'오전':info[n].s; return s2===sh; }).map(function(n){return n+'팀';}); }catch(e){}
+  return ({'오전':['1팀','2팀','3팀','4팀'],'오후':['6팀','7팀','8팀','9팀'],'야간':['5팀','10팀']})[sh]||[];
+}
+function iaosTeamGroups2(){
+  var all=iaosTeamList(); if(all.length===10&&all[0]==='1팀') return [all.slice(0,5),all.slice(5)];
+  var h=Math.ceil(all.length/2); return [all.slice(0,h),all.slice(h)];
+}
+function tsg(){
+  try{ var info=(typeof IAOS_TEAM_INFO!=='undefined')?IAOS_TEAM_INFO[iaosDID()]:null;
+    if(info&&Object.keys(info).length){ var o={};
+      Object.keys(LEADERS||{}).forEach(function(sh){ (LEADERS[sh]||[]).forEach(function(l){ var m=String((l&&l.team)||'').match(/^(\d+팀)(.+)$/); if(m){ (o[m[1]]=o[m[1]]||[]); if(o[m[1]].indexOf(m[2])<0) o[m[1]].push(m[2]); } }); });
+      iaosTeamList().forEach(function(t){ if(!o[t]) o[t]=['A','B']; }); Object.keys(o).forEach(function(t){ o[t].sort(); }); return o; } }catch(e){}
+  return TEAM_SUBGROUPS_G;
+}
 function qsGroups(){
   try{
     var div=iaosDID(), info=(typeof IAOS_TEAM_INFO!=='undefined')?IAOS_TEAM_INFO[div]:null;
@@ -20455,7 +20476,7 @@ function renderQuotaOrg(emps){
   function head(cls,title,pos,name,extra){ return '<div class="oh '+cls+'"><small>'+title+'</small><b>'+name+'</b><em>'+pos+(extra||'')+'</em></div>'; }
   var bu=(by['행정']||[]).filter(function(e){return e.position==='사업부장';})[0];
   var adm=(by['행정']||[]).filter(function(e){return e.position!=='사업부장';});
-  var g1=['1팀','2팀','3팀','4팀','5팀'], g2=['6팀','7팀','8팀','9팀','10팀'];
+  var _g2=iaosTeamGroups2(), g1=_g2[0], g2=_g2[1];
   function gh(n){ return head('ohM','총괄'+n+'팀','총괄팀장',one('총괄'+n+'팀','총괄팀장')); }
   window.QO_EMPS=emps;
   var h=qdBar('qoXlsx()','qoPrint()')+'<div class="orgScroll"><div class="orgTree">'
@@ -20493,7 +20514,7 @@ async function loadQuotaInputTab(){
     var h='<button onclick="wfSyncQuotaFromSchedule()" style="width:100%;padding:11px;background:var(--teal);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:6px">🔄 근무계획에서 동기화</button>';
     h+='<div style="font-size:11px;color:var(--g4);margin-bottom:10px">근무계획에 등록된 팀·조별 "사원" 인원수로 채웁니다 (조장·팀장은 제외, 액팅리더는 사원으로 포함). 저장 전까지는 자유롭게 수정할 수 있어요.</div>';
     TEAM_ROW_ORDER_G.forEach(function(team){
-      var subs=TEAM_SUBGROUPS_G[team]||[];
+      var subs=tsg()[team]||[];
       var mgrCnt=qCounts.mgrCntByTeam[team]||0;
       h+='<div style="margin:14px 0 8px;padding:10px 12px;background:var(--g1);border-radius:10px">';
       h+='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">'+
@@ -20532,7 +20553,7 @@ async function wfSyncQuotaFromSchedule(){
     });
     var changed=0, total=0;
     TEAM_ROW_ORDER_G.forEach(function(team){
-      (TEAM_SUBGROUPS_G[team]||[]).forEach(function(s){
+      (tsg()[team]||[]).forEach(function(s){
         var gk=team+s;
         var el=document.getElementById('quota_'+gk);
         if(!el) return;
@@ -20551,7 +20572,7 @@ async function saveQuotaInput(){
   if(!qsCanEdit()){ toast('⚠️ 저장 권한이 없습니다'); return; }
   var rows=[];
   TEAM_ROW_ORDER_G.forEach(function(team){
-    (TEAM_SUBGROUPS_G[team]||[]).forEach(function(s){
+    (tsg()[team]||[]).forEach(function(s){
       var gk=team+s;
       var el=document.getElementById('quota_'+gk);
       var v=el?parseInt(el.value,10):0;
@@ -41939,7 +41960,7 @@ function fcBlockStaff(rk,w,bi,isTdy){
 function fcMgrCellOf(r){
   var t=r.team, m=(r.name||'').match(/^([AB])조장$/);
   if(!m||!mgrIsFloorSt(r.status||'출근')) return null; // 교육·출장 조장은 층에 없음
-  var sh=MP_MGR_AM_TEAMS.indexOf(t)>=0?'오전':(MP_MGR_PM_TEAMS.indexOf(t)>=0?'오후':null);
+  var sh=iaosShiftTeamList('오전').indexOf(t)>=0?'오전':(iaosShiftTeamList('오후').indexOf(t)>=0?'오후':null);
   var fl=MP_MGR_TEAM_FLOOR[t]; if(!sh||!fl) return null;
   return {k:(fl[0]==='LS'?'L/S':'A/S')+'|'+(m[1]==='A'?'동편':'서편')+'|'+({2:'1F',3:'2F',4:'3F'}[fl[1]]||'3F'), sh:sh};
 }
@@ -43235,7 +43256,7 @@ async function loadMgrAttQuotaSummaryFor(dateStr, attSrc, mpRowsPre){
     }catch(e){}
     try{ (await eduStaffRows(dateStr,dateStr)).forEach(function(r){ staffMap[r.tc]=(staffMap[r.tc]||0)+1; }); }catch(e){} // 교육·출장 직원 출근 포함
     TEAM_ROW_ORDER_G.forEach(function(team){
-      var subs=TEAM_SUBGROUPS_G[team]||[];
+      var subs=tsg()[team]||[];
       var quota=quotaForTeam(team, qCounts); // 정원은 고정값 그대로 사용 (휴무라고 빼지 않음)
       var staffAttend=0;
       subs.forEach(function(s){ staffAttend+=(staffMap[team+s]||0); });
@@ -43791,7 +43812,7 @@ async function syncMgrLeaveWithCheckin(team, name, todayStr, status){
 
 // ═══ 인사발령 관리 (최고관리자·관리자) ═══
 var TR={sub:0,users:[],orders:[],hist:[],moves:[],loaded:false};
-var TR_TEAMS=['1팀','2팀','3팀','4팀','5팀','6팀','7팀','8팀','9팀','10팀','T1운영','IAOS'];
+function trTeams(){ return iaosTeamList().concat(['T1운영','IAOS']); }
 var TR_ROLES=['팀장','조장','액팅리더','차량운행','기타','게스트','그룹장','본부장'];
 var TR_ROLE_LBL={manager:'팀장',leader:'조장',acting_leader:'액팅리더',work_vehicle:'차량운행',staff:'기타',guest:'게스트',group_leader:'그룹장',division_head:'본부장',admin:'운영',master:'운영'};
 function trToday(){ return new Date(Date.now()+9*3600000).toISOString().slice(0,10); }
@@ -43826,7 +43847,7 @@ function trRender(){
 
 // ═══ 파견 관리 (인사발령 없이 다른 팀·조에서 근무하는 인원) — worklog_assign ═══
 var TR_ASG={emps:[],list:[],src:'',picked:{},dst:'',dstGrp:'',from:'',to:'',note:''};
-var TR_ASG_TEAMS=['1팀','2팀','3팀','4팀','5팀','6팀','7팀','8팀','9팀','10팀'];
+function trAsgTeams(){ return iaosTeamList(); }
 async function trAsgLoad(){
   try{
     var e=await msFetchAll(function(){ return sb.from('wf_employees').select('emp_no,name,position,team,group_name,resign_date,start_date').order('name'); });
@@ -43853,10 +43874,10 @@ function trAsgHtml(){
   var h='<div class="card" style="margin:0 0 12px"><div class="cb">'
    +'<div style="font-size:15px;font-weight:900;color:var(--g7);margin-bottom:4px">파견 등록</div>'
    +'<div style="font-size:12.5px;color:var(--g4);line-height:1.5;margin-bottom:10px">인사발령 없이 다른 팀에서 근무하는 인원을 등록합니다. 등록하면 작업일지·입력값 수정·비정상상황 앱에서 근무 팀 소속으로 집계됩니다. 인사 기록(소속)은 바뀌지 않습니다.</div>'
-   +'<div style="font-size:14px;font-weight:900;color:var(--g7);margin:6px 0">1. 현재 소속 팀</div><div style="display:flex;gap:6px">'+sel("trAsgSet('src',this.value)",TR_ASG_TEAMS,T.src,'소속 팀 선택')+'</div>'
+   +'<div style="font-size:14px;font-weight:900;color:var(--g7);margin:6px 0">1. 현재 소속 팀</div><div style="display:flex;gap:6px">'+sel("trAsgSet('src',this.value)",trAsgTeams(),T.src,'소속 팀 선택')+'</div>'
    +'<div style="font-size:14px;font-weight:900;color:var(--g7);margin:14px 0 6px">2. 파견 보낼 직원 <span style="font-weight:700;color:var(--g4)">(여러 명 선택 가능'+(nPick?' · '+nPick+'명 선택':'')+')</span></div>'
    +(T.src?'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px">'+(chips||'<div style="color:var(--g4);font-size:13px">직원이 없습니다</div>')+'</div>':'<div style="color:var(--g4);font-size:13px">소속 팀을 먼저 선택하세요</div>')
-   +'<div style="font-size:14px;font-weight:900;color:var(--g7);margin:14px 0 6px">3. 근무할 팀·조</div><div style="display:flex;gap:6px">'+sel("trAsgSet('dst',this.value)",TR_ASG_TEAMS.filter(function(t){ return t!==T.src; }),T.dst,'근무 팀')+sel("trAsgInput('dstGrp',this.value)",grpOpts,T.dstGrp,'조 (원래 조 그대로)')+'</div>'
+   +'<div style="font-size:14px;font-weight:900;color:var(--g7);margin:14px 0 6px">3. 근무할 팀·조</div><div style="display:flex;gap:6px">'+sel("trAsgSet('dst',this.value)",trAsgTeams().filter(function(t){ return t!==T.src; }),T.dst,'근무 팀')+sel("trAsgInput('dstGrp',this.value)",grpOpts,T.dstGrp,'조 (원래 조 그대로)')+'</div>'
    +'<div style="font-size:14px;font-weight:900;color:var(--g7);margin:14px 0 6px">4. 기간</div><div style="display:flex;gap:6px;align-items:center"><input type="date" value="'+fromV+'" onchange="trAsgInput(\'from\',this.value)" style="flex:1;min-width:0;padding:10px;border:1.5px solid var(--g2);border-radius:10px;font-size:14px;font-weight:700"><span style="color:var(--g4);font-weight:800">~</span><input type="date" value="'+(T.to||'')+'" onchange="trAsgInput(\'to\',this.value)" style="flex:1;min-width:0;padding:10px;border:1.5px solid var(--g2);border-radius:10px;font-size:14px;font-weight:700"></div>'
    +'<div style="font-size:12px;color:var(--g4);margin-top:4px">종료일을 비워 두면 종료 처리할 때까지 계속 적용됩니다.</div>'
    +'<div style="font-size:14px;font-weight:900;color:var(--g7);margin:14px 0 6px">5. 메모 <span style="font-weight:700;color:var(--g4)">(선택)</span></div><input type="text" value="'+eeEsc(T.note||'')+'" oninput="trAsgInput(\'note\',this.value)" placeholder="예: 집하 수거 지원, 인사발령 전" style="width:100%;box-sizing:border-box;padding:10px;border:1.5px solid var(--g2);border-radius:10px;font-size:14px">'
@@ -43932,7 +43953,7 @@ function trFormHtml(){
      +'<div style="display:flex;gap:6px">'+trSel('trU'+i,TR.users.map(function(x){ return {v:x.id,l:trUserLbl(x)}; }),m.uid,"trSet("+i+",'uid',this.value)",'직원 선택')+'</div>'
      +(u?'<div style="font-size:13px;color:var(--g4);margin:6px 2px">현재 <b style="color:var(--g7)">'+eeEsc(u.team||'-')+' '+(TR_ROLE_LBL[u.role]||u.role)+'</b></div>':'')
      +'<div style="font-size:18px;color:var(--teal2);font-weight:900;margin:4px 2px">↓ 발령 후</div>'
-     +'<div style="display:flex;gap:6px;flex-wrap:wrap">'+trSel('trT'+i,TR_TEAMS,m.team,"trSet("+i+",'team',this.value)",'팀')+trSel('trR'+i,TR_ROLES,m.role,"trSet("+i+",'role',this.value)",'직급')+(needJo?trSel('trJ'+i,TR_JO[m.team],m.jo,"trSet("+i+",'jo',this.value)",'조'):'')+'</div></div>';
+     +'<div style="display:flex;gap:6px;flex-wrap:wrap">'+trSel('trT'+i,trTeams(),m.team,"trSet("+i+",'team',this.value)",'팀')+trSel('trR'+i,TR_ROLES,m.role,"trSet("+i+",'role',this.value)",'직급')+(needJo?trSel('trJ'+i,TR_JO[m.team],m.jo,"trSet("+i+",'jo',this.value)",'조'):'')+'</div></div>';
   });
   h+='<div style="display:flex;gap:8px"><div onclick="trAdd()" style="flex:1;text-align:center;color:var(--teal2);font-weight:900;font-size:14px;border:1.5px dashed var(--teal2);border-radius:12px;padding:10px;cursor:pointer">＋ 인원 추가</div><div onclick="trSwap()" style="flex:1;text-align:center;color:#2A5B84;font-weight:900;font-size:14px;border:1.5px dashed #2A5B84;border-radius:12px;padding:10px;cursor:pointer">↔ 두 사람 맞교환</div></div>'
    +'<div style="font-size:12px;color:var(--g4);margin-top:6px">맞교환: 대상 1·2에 직원만 고른 뒤 누르면 서로의 소속·직급이 자동 입력됩니다.</div>'
@@ -46654,7 +46675,7 @@ function dbCourses(){ var cs=ER.courses.slice().sort(function(a,b){ var o={task:
 function dbStMonth(st,Y){
   var cs=dbCourses(); if(!cs.length) return '<div class="dbem">이 달에 등록된 교육 과목이 없습니다.</div>';
   var done=cs.filter(function(c){ return !c.fin.blank; }).length, pop=0; cs.forEach(function(c){ if(c.fin.t>pop) pop=c.fin.t; });
-  var teams=TR_TEAMS.filter(function(t){ return /팀$/.test(t); }), inT={}; (st.teams||[]).forEach(function(x){ inT[x.team]=Math.max(inT[x.team]||0,x.total); });
+  var teams=trTeams().filter(function(t){ return /팀$/.test(t); }), inT={}; (st.teams||[]).forEach(function(x){ inT[x.team]=Math.max(inT[x.team]||0,x.total); });
   var tn=function(t){ return parseInt(String(t).replace(/\D/g,''))||0; }; teams.sort(function(a,b){ return tn(a)-tn(b); });
   var td=teams.filter(function(t){ return inT[t]; }).length, p=erPct(done,cs.length);
   var h=dbKpis([['book',cs.length+'과목',(+ER.ym.slice(5,7))+'월 교육 과목'],['check',done+' / '+cs.length,'입력 완료 과목'],['user',pop?pop+'명':'-','교육 대상 인원'],['team',td+' / '+teams.length,'입력 완료 팀']]);
@@ -46823,7 +46844,7 @@ async function erRenderEntry(){
   box.innerHTML='<div class="er-card" style="color:var(--g4)">불러오는 중...</div>';
   try{ await erLoadCourses(); }catch(e){ box.innerHTML='<div class="er-card">⚠️ '+erEsc(erErr(e))+'</div>'; return; }
   if(!ER.curCourse||!ER.courses.some(function(c){ return c.id===ER.curCourse; })) ER.curCourse=ER.courses.length?ER.courses[0].id:null;
-  var teamSel=ER.myTeam?'<b style="padding:9px 4px">'+erEsc(ER.myTeam)+'</b>':'<select onchange="ER.team=this.value;erRenderEntry()">'+TR_TEAMS.filter(function(t){ return /팀$/.test(t); }).map(function(t){ return '<option'+(ER.team===t?' selected':'')+'>'+t+'</option>'; }).join('')+'</select>';
+  var teamSel=ER.myTeam?'<b style="padding:9px 4px">'+erEsc(ER.myTeam)+'</b>':'<select onchange="ER.team=this.value;erRenderEntry()">'+trTeams().filter(function(t){ return /팀$/.test(t); }).map(function(t){ return '<option'+(ER.team===t?' selected':'')+'>'+t+'</option>'; }).join('')+'</select>';
   var h='<div class="er-row">'+erMonthBar('erSetYm1')+teamSel+'</div>';
   h+='<div class="er-card"><div class="er-ct"><b>교육일지 · 교육결과 업로드</b></div><div class="er-sm">교육일지를 받아 인쇄해 서명받고, 스캔한 PDF를 “교육결과 업로드”로 올리면 출석이 자동 반영됩니다.'+(ER.copied?'<br><b style="color:#1a7f37">지난달 과목 '+ER.copied+'개를 자동으로 가져왔습니다.</b>':'')+'</div><div class="er-row" style="margin-top:8px"><button class="er-b" onclick="efOpen()">📄 '+ER.ym.slice(0,4)+'년 '+(+ER.ym.slice(5,7))+'월 교육일지 받기</button><button class="er-b er-b1" onclick="efPickPdf()">📤 교육결과 업로드</button></div><div id="efResult">'+(ER.upRes||'')+'</div></div>';
   if(!ER.courses.length){ box.innerHTML=h+'<div class="er-card" style="color:var(--g4)">이 달에 등록된 교육 과목이 없습니다. 관리자가 과목을 먼저 등록해야 합니다.</div>'; return; }
@@ -47106,7 +47127,7 @@ async function erRenderReport(){
     h+='<div class="er-card"><div class="er-ct"><b>전체 보고서</b></div><div class="er-row" style="margin-top:8px"><button class="er-b er-b1" onclick="erRun(\'summary\')">📊 월 실적표</button></div></div>';
   }
   h+='<div class="er-card"><div class="er-ct"><b>과목별 보고서</b></div><div class="er-row" style="margin-top:8px"><select id="erRcourse" style="flex:1" onchange="ER.rcourse=parseInt(this.value)">'+ER.courses.map(function(c){ return '<option value="'+c.id+'"'+(c.id===ER.rcourse?' selected':'')+'>['+ER_KIND[c.kind]+'] '+erEsc(c.name)+'</option>'; }).join('')+'</select>'
-    +(ER.myTeam?'<b>'+erEsc(ER.myTeam)+'</b>':'<select id="erRteam">'+TR_TEAMS.filter(function(t){ return /팀$/.test(t); }).map(function(t){ return '<option'+(ER.team===t?' selected':'')+'>'+t+'</option>'; }).join('')+'</select>')+'</div><div class="er-row">'
+    +(ER.myTeam?'<b>'+erEsc(ER.myTeam)+'</b>':'<select id="erRteam">'+trTeams().filter(function(t){ return /팀$/.test(t); }).map(function(t){ return '<option'+(ER.team===t?' selected':'')+'>'+t+'</option>'; }).join('')+'</select>')+'</div><div class="er-row">'
     +(erAdmin()?'<button class="er-b" onclick="erRun(\'record\')">📝 교육기록서</button><button class="er-b" onclick="erRun(\'log\')">📒 안전보건 교육일지</button>':'')
     +'<button class="er-b" onclick="erRun(\'sign\')">✍️ 서명지</button><button class="er-b" onclick="erRun(\'roster\')">👥 참석자 명단</button></div>'
     +'<div class="er-sm">서명란은 비워서 출력되며 인쇄 후 수기로 서명합니다. 휴직·병가자는 서명란에 사유가 표시됩니다.</div></div>';
@@ -47144,7 +47165,7 @@ function erStatMonth(st,ms){
   var D=0,T=0,pop=0; cs.forEach(function(c){ c.fin=erFin(c,ER.rep); c.pct=c.fin.blank?null:erPct(c.fin.d,c.fin.t); if(!c.fin.blank){ D+=c.fin.d; T+=c.fin.t; } if(c.fin.t>pop) pop=c.fin.t; });
   var all=T?erPct(D,T):0, nT=cs.filter(function(c){return c.kind==='task';}).length, nS=cs.filter(function(c){return c.kind==='special';}).length, nF=cs.filter(function(c){return c.kind==='safety';}).length;
   var tn=function(t){ return parseInt(String(t).replace(/\D/g,''))||0; };
-  var teams=TR_TEAMS.filter(function(t){ return /팀$/.test(t); }), inTeams={}; st.teams.forEach(function(x){ inTeams[x.team]=Math.max(inTeams[x.team]||0,x.total); });
+  var teams=trTeams().filter(function(t){ return /팀$/.test(t); }), inTeams={}; st.teams.forEach(function(x){ inTeams[x.team]=Math.max(inTeams[x.team]||0,x.total); });
   var done=teams.filter(function(t){ return inTeams[t]; }).length;
   var h='<div class="er-card"><div class="er-ct"><b>'+(+ER.ym.slice(5,7))+'월 교육 이행</b></div><div class="st-hero"><div class="st-ring">'+(T?erRing(all,erRateCol(all),220,22,all+'%','전 과목 이행률'):erRing(0,'#9aa0a8',220,22,'-','실시 인원 미기재'))+'</div><div class="st-facts">'
    +erFact(pop+'명','교육 대상 인원','#00A99D')+erFact(cs.length+'과목','과업 '+nT+' · 특별 '+nS+' · 안전보건 '+nF,'')
@@ -47727,7 +47748,7 @@ function efCourseFill(){
 function efOpen(){
   if(!ER.courses.length){ toast('이 달에 등록된 교육 과목이 없습니다'); return; }
   var old=document.getElementById('efModal'); if(old) old.remove();
-  var teams=ER.myTeam?[ER.myTeam]:TR_TEAMS.filter(function(t){ return /팀$/.test(t); });
+  var teams=ER.myTeam?[ER.myTeam]:trTeams().filter(function(t){ return /팀$/.test(t); });
   var c0=ER.courses.find(function(c){ return c.id===ER.curCourse; })||ER.courses[0];
   var d=document.createElement('div'); d.id='efModal'; d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px';
   d.innerHTML='<div style="background:#fff;border-radius:16px;padding:18px;width:100%;max-width:440px;max-height:90vh;overflow:auto"><div style="font-size:17px;font-weight:800;margin-bottom:10px">📄 교육일지 받기</div>'

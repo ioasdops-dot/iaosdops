@@ -1154,7 +1154,7 @@ function t1CClear(name){ try{ for(var i=localStorage.length-1;i>=0;i--){ var key
         return obj;
       }
 
-      var RPC_DIV={hr_people:1,hr_history:1,hr_export:1,hr_save:1,hr_import:1,hr_delete:1,hr_pending_apply:1,hr_mark_applied:1,hr_audit_list:1,hr_access_list:1,security_audit_list:1,edu_rpt_access_list:1,edu_rpt_courses:1,edu_rpt_course_save:1,edu_rpt_course_delete:1,edu_rpt_material:1,edu_rpt_autocopy:1,edu_rpt_myteam:1,edu_rpt_sessions:1,edu_rpt_session_save:1,edu_rpt_session_delete:1,edu_rpt_attend_get:1,edu_rpt_attend_save:1,edu_rpt_roster:1,edu_rpt_report:1,edu_rpt_stats:1,edu_rpt_missed:1,edu_rpt_missed_set:1,edu_law_status:1,edu_emp_grade_list:1,edu_emp_grade_save:1,edu_newhire_list:1,edu_newhire_save:1,edu_newhire_clear:1,edu_newhire_counts:1,edu_person_add:1,edu_person_list:1,edu_person_update:1,edu_person_delete:1,edu_person_counts:1,menu_badges:1,master_set_role_disabled:1,master_set_roles_disabled:1,wl_erp_punch_upload:1,admin_add_signup_empno:1,admin_add_signup_empnos_bulk:1,admin_move_team:1,set_temp_pass_balance:1,increment_temp_pass_balance:1,admin_set_temp_pass_responsible:1};
+      var RPC_DIV={aw_access_list:1,hr_people:1,hr_history:1,hr_export:1,hr_save:1,hr_import:1,hr_delete:1,hr_pending_apply:1,hr_mark_applied:1,hr_audit_list:1,hr_access_list:1,security_audit_list:1,edu_rpt_access_list:1,edu_rpt_courses:1,edu_rpt_course_save:1,edu_rpt_course_delete:1,edu_rpt_material:1,edu_rpt_autocopy:1,edu_rpt_myteam:1,edu_rpt_sessions:1,edu_rpt_session_save:1,edu_rpt_session_delete:1,edu_rpt_attend_get:1,edu_rpt_attend_save:1,edu_rpt_roster:1,edu_rpt_report:1,edu_rpt_stats:1,edu_rpt_missed:1,edu_rpt_missed_set:1,edu_law_status:1,edu_emp_grade_list:1,edu_emp_grade_save:1,edu_newhire_list:1,edu_newhire_save:1,edu_newhire_clear:1,edu_newhire_counts:1,edu_person_add:1,edu_person_list:1,edu_person_update:1,edu_person_delete:1,edu_person_counts:1,menu_badges:1,master_set_role_disabled:1,master_set_roles_disabled:1,wl_erp_punch_upload:1,admin_add_signup_empno:1,admin_add_signup_empnos_bulk:1,admin_move_team:1,set_temp_pass_balance:1,increment_temp_pass_balance:1,admin_set_temp_pass_responsible:1};
       async function runRpc(fnName, params){
         try{
           if(RPC_DIV[fnName] && params && params.p_division_id===undefined){
@@ -1741,6 +1741,13 @@ function t1CClear(name){ try{ for(var i=localStorage.length-1;i>=0;i--){ var key
         <div class="menu-title">교육 실적 보고서</div>
         <div class="menu-desc">교육 입력 · 월 실적표·보고서 · 교육 통계 · 미실시자 관리</div>
         <span class="menu-arrow">입력하기 →</span>
+      </button>
+
+      <button class="menu-btn" id="menuBtnAwards" onclick="go('awards')" style="display:none">
+        <span class="menu-icon" style="font-size:18px;line-height:18px">🏅</span>
+        <div class="menu-title">포상관리</div>
+        <div class="menu-desc">사내·외부 포상 내역 관리 · 엑셀 업로드/다운로드</div>
+        <span class="menu-arrow">관리하기 →</span>
       </button>
 
       <button class="menu-btn" id="groupChatMenuBtn" onclick="go('groupchat')" style="position:relative;display:none">
@@ -5413,6 +5420,56 @@ body.wl-printing #sWorkLog #wlBody{padding:0 !important}body.wl-printing #sWorkL
 .aw-cd3{font-size:13px;color:var(--g5);margin-top:2px}
 .aw-cd .aw-ac{text-align:right;margin-top:6px}
 @media(min-width:800px){ .aw-tbl{display:block} .aw-cards{display:none} }
+/* 휴무계획 통계·수정이력 (PC 여백 정리 + 가독성) */
+.wfx-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.wfx-card{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:14px 10px;text-align:center}
+.wfx-num{font-size:30px;font-weight:900;line-height:1.1}
+.wfx-lbl{font-size:13.5px;font-weight:800;color:var(--g6);margin-top:4px}
+.wfx-sub{font-size:11.5px;color:var(--g4);margin-top:1px}
+.wfx-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.wfx-sec{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:14px 16px;min-width:0}
+.wfx-st{font-size:15px;font-weight:900;color:var(--g7);padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--g1)}
+.wfx-st small{font-size:12px;font-weight:600;color:var(--g4)}
+.wfx-vscroll{overflow-x:auto}
+.wfx-vbars{display:flex;gap:8px;align-items:flex-end}
+.wfx-vcol{flex:1;min-width:0;text-align:center}
+.wfx-vval{font-size:17px;font-weight:900;line-height:1.2;margin-bottom:3px}
+.wfx-vval small{font-size:11px;font-weight:700;color:var(--g4);margin-left:1px}
+.wfx-vbar{display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--g2)}
+.wfx-vbar>div{width:62%;max-width:46px;min-width:18px}
+.wfx-vlbl{font-size:13px;font-weight:800;color:var(--g7);margin-top:6px;line-height:1.25;word-break:keep-all}
+.wfx-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--g6)}
+.wfx-lg i,.wfx-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.wfx-donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wfx-ring{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.wfx-hole{width:92px;height:92px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wfx-hole b{font-size:24px;font-weight:900;color:var(--g7);line-height:1.1}
+.wfx-hole span{font-size:11.5px;color:var(--g4);font-weight:700}
+.wfx-leg{flex:1;min-width:150px;max-width:340px}
+.wfx-leg>div{display:flex;align-items:center;gap:4px;padding:5px 0;font-size:14px;border-bottom:1px solid var(--g1)}
+.wfx-leg>div span{flex:1;font-weight:700;color:var(--g7)}
+.wfx-leg>div b{font-weight:900;color:var(--g7)}
+.wfx-leg>div em{font-style:normal;width:40px;text-align:right;color:var(--g4);font-size:12.5px;font-weight:700}
+.wfx-tbl .wfx-tr{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;padding:7px 4px;border-bottom:1px solid var(--g1);font-size:14px;align-items:center}
+.wfx-tbl .wfx-tr span:first-child{font-weight:800;color:var(--g7)}
+.wfx-tbl .wfx-tr>*:not(:first-child){text-align:right}
+.wfx-tbl .wfx-th{font-size:12.5px;font-weight:800;color:var(--g4);border-bottom:2px solid var(--g2)}
+.wfx-tbl .wfx-tr b{font-size:15px;font-weight:900}
+.wfx-rk{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}
+.wfx-rkn{width:22px;height:22px;border-radius:50%;background:var(--g1);color:var(--g6);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.wfx-rkl{width:76px;font-weight:800;color:var(--g7);flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wfx-rkb{flex:1;height:10px;background:var(--g1);border-radius:6px;overflow:hidden}
+.wfx-rkb i{display:block;height:100%;background:var(--teal2);border-radius:6px}
+.wfx-rk b{width:46px;text-align:right;font-weight:900;color:var(--g7)}
+.wf-ehl{max-height:520px;overflow-y:auto;border:1px solid var(--g2);border-radius:10px;background:#fff}
+@media(max-width:560px){ .wfx-cards{grid-template-columns:repeat(2,1fr)} .wfx-num{font-size:26px} }
+@media(min-width:900px){
+  .wfx-grid{grid-template-columns:1fr 1fr}
+  .wfx-sec.wide{grid-column:1/-1}
+  .wfx-sec.tall{grid-row:span 3}
+  .wf-ehl{max-height:none;overflow:visible;border:none;background:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px;align-items:start}
+  .wf-ehl>div{border:1px solid var(--g2)!important;border-radius:12px;background:#fff;padding:12px 14px!important}
+}
 </style>
 <!-- ══ 항공 여객 (업로드·수정 + 통계) ══ -->
 <div id="sPax" class="scr">
@@ -7722,6 +7779,60 @@ body.wl-printing #sWorkLog #wlBody{padding:0 !important}body.wl-printing #sWorkL
   </div></div>
 </div>
 
+<div id="sAwards" class="scr">
+  <div class="pg-hd">
+    <div><h1>🏅 포상관리</h1><small id="awSub">사내포상 · 외부포상</small></div>
+    <button onclick="go('main')" style="padding:6px 12px;background:var(--g2);color:var(--g5);border:none;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer">← 메뉴</button>
+  </div>
+  <div style="padding:12px">
+    <div class="aw-bar">
+      <button class="aw-b aw-b1" id="awBtnAdd" onclick="awOpen()">➕ 포상 추가</button>
+      <button class="aw-b" id="awBtnUp" onclick="document.getElementById('awXlsIn').click()">📤 엑셀 업로드</button>
+      <button class="aw-b" id="awBtnDl" onclick="awDownload()">📥 엑셀 다운로드</button>
+      <button class="aw-b" id="awBtnAc" onclick="awAcOpen()">🔑 권한 지정</button>
+      <input type="file" id="awXlsIn" accept=".xlsx,.xls" style="display:none" onchange="awUpload(this)">
+    </div>
+    <div id="awSummary"></div>
+    <div class="aw-tabs"><div id="awT_all" onclick="awTab('all')">전체</div><div id="awT_internal" onclick="awTab('internal')">사내포상</div><div id="awT_external" onclick="awTab('external')">외부포상</div></div>
+    <div class="aw-flt"><input id="awQ" placeholder="🔍 이름 · 사번 · 포상명 검색" oninput="awRender()"></div>
+    <div class="aw-flt aw-flt2"><select id="awYear" onchange="awRender()" style="display:none"></select><select id="awPN" onchange="awRender()"></select><select id="awTeam" onchange="awRender()"></select><select id="awGrp" onchange="awRender()"></select><button class="aw-rs" onclick="awReset()">↺ 초기화</button></div>
+    <div id="awList"><div style="text-align:center;padding:24px;color:var(--g3);font-size:14px">불러오는 중...</div></div>
+  </div>
+</div>
+
+<div id="awAc" class="modal-bg">
+  <div class="modal" style="max-width:560px"><div style="padding:17px;max-height:90vh;overflow-y:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🔑 포상관리 권한 지정</h3><button class="hr-sm" onclick="hideM('awAc')">닫기</button></div>
+    <div style="font-size:13px;color:var(--g5);margin:6px 0 10px;line-height:1.5">지정한 admin·manager만 포상관리를 열람할 수 있고, 추가·수정·삭제는 따로 지정합니다.</div>
+    <div id="awAcBody"></div>
+  </div></div>
+</div>
+
+<!-- 포상 추가/수정 모달 -->
+<div id="awModal" class="modal-bg">
+  <div class="modal" style="max-width:460px"><div style="padding:17px;max-height:88vh;overflow-y:auto">
+    <h3 id="awMTitle" style="margin:0 0 12px">포상 추가</h3>
+    <label class="aw-l">구분</label>
+    <select id="awKind" style="width:100%" class="aw-i"><option value="internal">사내포상</option><option value="external">외부포상</option></select>
+    <label class="aw-l">성명 <small style="font-weight:600;color:var(--g4)">(목록에서 선택하면 사번이 자동 입력됩니다)</small></label>
+    <input id="awName" class="aw-i" list="awEmpList" oninput="awNamePick()" autocomplete="off">
+    <datalist id="awEmpList"></datalist>
+    <label class="aw-l">사원번호</label>
+    <input id="awEmp" class="aw-i" inputmode="numeric" oninput="awEmpPick()" autocomplete="off">
+    <div id="awEmpInfo" style="font-size:12.5px;color:var(--teal2);font-weight:700;margin:-4px 0 8px;min-height:16px"></div>
+    <label class="aw-l">포상명</label>
+    <input id="awAName" class="aw-i" list="awNameList" autocomplete="off" placeholder="예: 인천공항운영서비스 사장표창(격려상)">
+    <datalist id="awNameList"></datalist>
+    <div style="display:flex;gap:8px"><div style="flex:1"><label class="aw-l">포상일</label><input id="awDate" type="date" class="aw-i"></div><div style="flex:1"><label class="aw-l">포상구분</label><input id="awType" class="aw-i" list="awTypeList" placeholder="표창" autocomplete="off"><datalist id="awTypeList"><option value="표창"><option value="상장"><option value="감사패"><option value="포상금"></datalist></div></div>
+    <label class="aw-l">포상내역</label>
+    <textarea id="awDesc" class="aw-i" rows="3" placeholder="예: `26년 창립기념 포상(격려상)"></textarea>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button onclick="hideM('awModal')" style="flex:1;padding:11px;background:var(--g2);color:var(--g6);border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer">취소</button>
+      <button id="awSaveBtn" onclick="awSave()" style="flex:2;padding:11px;background:var(--teal);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer">저장</button>
+    </div>
+  </div></div>
+</div>
+
 <div id="sAdmin" class="scr">
   <div class="app-hd">
     <div class="logo-w"><div class="logo-img"><img src="logo.png" alt="logo"></div><div class="logo-t"><h2>관리자</h2><p class="div-nm">T1 환경미화사업부</p></div></div>
@@ -8866,7 +8977,7 @@ window.addEventListener('popstate', function(e){
 });
 
 // ─ 화면 전환 (단순! display:block/none만 사용) ─
-const SCREENS=['sHr','sEduRpt','sRefreshCfg','sHazard','sLogin','sReg','sMain','sMp','sHo','sChat','sIso9001','sNews','sSafety','sManual','sRisk','sTraining','sAccident','sGroupChat','sAdmin','sVeh','sKpi','sFacility','sVoc','sLost','sEquipment','sWaste','sNotice','sStatsDash','sMReport','sExecDash','sDownloadCenter','sWorkVeh','sJointWork','sToiletMgmt','sShowerMgmt','sSmokingMgmt','sRestMgmt','sStorageMgmt','sBabyMgmt','sOfficeMgmt','sActiveUsers','sPerf','sDeleteLogs','sAdc','sEduEvent','sEduAttend','sWorkforce','sWorkSchedule','sSpecialWork','sForecast','sPax','sPark','sCong','sTraffic','sWorkLog','sCampaign','sCampaignDetail','sEmpRoster','sNcf','sMtg','sMtgWeekDetail','sMtgMonthDetail','sMtgWeekWrite','sMtgMonthWrite','sMtgWeekReport','sMtgMonthReport','sMtgMonthItemEdit','sMtgWeekItemEdit'];
+const SCREENS=['sAwards','sHr','sEduRpt','sRefreshCfg','sHazard','sLogin','sReg','sMain','sMp','sHo','sChat','sIso9001','sNews','sSafety','sManual','sRisk','sTraining','sAccident','sGroupChat','sAdmin','sVeh','sKpi','sFacility','sVoc','sLost','sEquipment','sWaste','sNotice','sStatsDash','sMReport','sExecDash','sDownloadCenter','sWorkVeh','sJointWork','sToiletMgmt','sShowerMgmt','sSmokingMgmt','sRestMgmt','sStorageMgmt','sBabyMgmt','sOfficeMgmt','sActiveUsers','sPerf','sDeleteLogs','sAdc','sEduEvent','sEduAttend','sWorkforce','sWorkSchedule','sSpecialWork','sForecast','sPax','sPark','sCong','sTraffic','sWorkLog','sCampaign','sCampaignDetail','sEmpRoster','sNcf','sMtg','sMtgWeekDetail','sMtgMonthDetail','sMtgWeekWrite','sMtgMonthWrite','sMtgWeekReport','sMtgMonthReport','sMtgMonthItemEdit','sMtgWeekItemEdit'];
 function goStatsDash(){
   go('statsdash');
   loadMonthlyStats();
@@ -11869,6 +11980,7 @@ async function wlAnExcel(){
 }
 
 function go(name){
+  if(name==='awards'&&!awCan()){ toast('⚠️ 포상관리 열람 권한이 없습니다. master에게 요청하세요'); return; }
   if(name==='hr'&&me&&me.role!=='master'&&HR.allowed===false){ toast('⚠️ 열람 권한이 없습니다. master에게 요청하세요'); return; }
   if(name==='refreshcfg'&&(!me||me.role!=='master')){ toast('⚠️ 최고관리자만 접근할 수 있습니다'); return; }
   if(name!=='login'&&name!=='main'&&mpGoBlocked(name)){ toast('⚠️ 사용 권한이 없습니다'); return; }
@@ -11920,7 +12032,7 @@ function go(name){
   resumeSave();
   if(typeof FACILITY_MENU_KEYS!=='undefined'&&FACILITY_MENU_KEYS.indexOf(name)!==-1) bumpFacilityMenuView(name);
   updateIosBackBtn();
-  const map={hr:'sHr',eduRpt:'sEduRpt',login:'sLogin',reg:'sReg',main:'sMain',mp:'sMp',ho:'sHo',chat:'sChat',iso9001:'sIso9001',news:'sNews',safety:'sSafety',manual:'sManual',risk:'sRisk',training:'sTraining',accident:'sAccident',groupchat:'sGroupChat',admin:'sAdmin',veh:'sVeh',kpi:'sKpi',facility:'sFacility',voc:'sVoc',lost:'sLost',equipment:'sEquipment',waste:'sWaste',notice:'sNotice',statsdash:'sStatsDash',mreport:'sMReport',execdash:'sExecDash',downloadcenter:'sDownloadCenter',workveh:'sWorkVeh',jointwork:'sJointWork',toilet:'sToiletMgmt',shower:'sShowerMgmt',smoking:'sSmokingMgmt',rest:'sRestMgmt',storage:'sStorageMgmt',baby:'sBabyMgmt',office:'sOfficeMgmt',activeUsers:'sActiveUsers',refreshcfg:'sRefreshCfg',hazard:'sHazard',perf:'sPerf',deleteLogs:'sDeleteLogs',admconfirm:'sAdc',eduevent:'sEduEvent',eduattend:'sEduAttend',workforce:'sWorkforce',workschedule:'sWorkSchedule',specialwork:'sSpecialWork',forecast:'sForecast',pax:'sPax',park:'sPark',cong:'sCong',traffic:'sTraffic',worklog:'sWorkLog',campaign:'sCampaign',campaigndetail:'sCampaignDetail',emproster:'sEmpRoster',noticeconfirm:'sNcf',mtgmaterial:'sMtg',mtgweekdetail:'sMtgWeekDetail',mtgmonthdetail:'sMtgMonthDetail',mtgweekwrite:'sMtgWeekWrite',mtgmonthwrite:'sMtgMonthWrite',mtgweekreport:'sMtgWeekReport',mtgmonthreport:'sMtgMonthReport',mtgmonthitemedit:'sMtgMonthItemEdit',mtgweekitemedit:'sMtgWeekItemEdit'};
+  const map={awards:'sAwards',hr:'sHr',eduRpt:'sEduRpt',login:'sLogin',reg:'sReg',main:'sMain',mp:'sMp',ho:'sHo',chat:'sChat',iso9001:'sIso9001',news:'sNews',safety:'sSafety',manual:'sManual',risk:'sRisk',training:'sTraining',accident:'sAccident',groupchat:'sGroupChat',admin:'sAdmin',veh:'sVeh',kpi:'sKpi',facility:'sFacility',voc:'sVoc',lost:'sLost',equipment:'sEquipment',waste:'sWaste',notice:'sNotice',statsdash:'sStatsDash',mreport:'sMReport',execdash:'sExecDash',downloadcenter:'sDownloadCenter',workveh:'sWorkVeh',jointwork:'sJointWork',toilet:'sToiletMgmt',shower:'sShowerMgmt',smoking:'sSmokingMgmt',rest:'sRestMgmt',storage:'sStorageMgmt',baby:'sBabyMgmt',office:'sOfficeMgmt',activeUsers:'sActiveUsers',refreshcfg:'sRefreshCfg',hazard:'sHazard',perf:'sPerf',deleteLogs:'sDeleteLogs',admconfirm:'sAdc',eduevent:'sEduEvent',eduattend:'sEduAttend',workforce:'sWorkforce',workschedule:'sWorkSchedule',specialwork:'sSpecialWork',forecast:'sForecast',pax:'sPax',park:'sPark',cong:'sCong',traffic:'sTraffic',worklog:'sWorkLog',campaign:'sCampaign',campaigndetail:'sCampaignDetail',emproster:'sEmpRoster',noticeconfirm:'sNcf',mtgmaterial:'sMtg',mtgweekdetail:'sMtgWeekDetail',mtgmonthdetail:'sMtgMonthDetail',mtgweekwrite:'sMtgWeekWrite',mtgmonthwrite:'sMtgMonthWrite',mtgweekreport:'sMtgWeekReport',mtgmonthreport:'sMtgMonthReport',mtgmonthitemedit:'sMtgMonthItemEdit',mtgweekitemedit:'sMtgWeekItemEdit'};
   const id=map[name]||name;
   SCREENS.forEach(s=>{
     const el=document.getElementById(s);
@@ -11966,6 +12078,7 @@ function go(name){
   if(name==='eduevent'){ eeTab(0); }
   if(name==='mtgmaterial'){ mtgTab(_mtgLastTab); }
   if(name==='workschedule'){ loadWfEmployees(); try{ wfPlanInit(); }catch(e){} }
+  if(name==='awards'){ awEnter(); }
   if(name==='hr'){ hrEnter(); }
   if(name==='eduRpt'){ erEnter(); }
   if(name==='specialwork'){ wfSpLoadEvents(); }
@@ -12398,6 +12511,7 @@ var ALL_MENU_ITEMS=[
   {key:'workschedule', icon:'📅', title:'휴무계획', action:"go('workschedule')"},
   {key:'specialwork', icon:'📌', title:'특별근무', action:"go('specialwork')"},
   {key:'hr', icon:'🗂️', title:'인사발령 이력', action:"go('hr')", hidden:function(){ return !hrCan(); }},
+  {key:'awards', icon:'🏅', title:'포상관리', action:"go('awards')", hidden:function(){ return !awCan(); }},
   {key:'eduRpt', icon:'📋', title:'교육 실적 보고서', action:"go('eduRpt')", hidden:function(){ return !erCan(); }},
   {key:'worklog', icon:'📝', title:'현장작업일지', action:"go('worklog')"},
   {key:'ho', icon:'🔄', title:'인수인계', action:"go('ho')"},
@@ -12693,6 +12807,8 @@ async function tabCfgReset(){
 }
 // 카테고리 안의 메뉴 버튼이 전부 숨겨져 있으면(권한 없음) 카테고리 제목도 같이 숨김
 function updateMenuCatVisibility(){
+  try{ if(me&&me.role!=='master'&&AW.allowed===undefined&&!AW._chk) awCheckAccess(); }catch(e){}
+  try{ var _awb=document.getElementById('menuBtnAwards'); if(_awb) _awb.style.display=awCan()?'':'none'; }catch(e){}
   try{ if(me&&me.role!=='master'&&HR.allowed===undefined&&!HR._chk) hrCheckAccess(); }catch(e){}
   try{ var _hrb=document.getElementById('menuBtnHr'); if(_hrb) _hrb.style.display=hrCan()?'':'none'; }catch(e){}
   try{ if(me&&(me.role==='admin'||me.role==='manager')&&me.eduAccess===undefined&&!me._eduChk){ me._eduChk=true; erLoadAccess(); } }catch(e){}
@@ -45572,6 +45688,255 @@ async function hrWfApply(){
   try{ loadWfEmployees(); }catch(e){}
   await hrWfLoad();
 }
+
+function wfStatCard(num,label,color,sub){
+  return '<div class="wfx-card"><div class="wfx-num" style="color:'+color+'">'+num+'</div><div class="wfx-lbl">'+label+'</div>'+(sub?'<div class="wfx-sub">'+sub+'</div>':'')+'</div>';
+}
+// items:[{label,val,color,segs:[{val,color,txt}]}] — 값은 막대 위에 크게, 이름은 아래. unit: '명'|'건'
+function wfVBars(items,unit,opt){
+  opt=opt||{}; var H=opt.h||170, max=0; items.forEach(function(it){ if(it.val>max) max=it.val; }); if(!max) max=1;
+  var w=opt.minW||52;
+  return '<div class="wfx-vscroll"><div class="wfx-vbars" style="min-width:'+(items.length*w)+'px">'
+    +items.map(function(it){
+      var hh=Math.max(4,Math.round(it.val/max*H)), inner='';
+      if(it.segs){
+        inner=it.segs.filter(function(g){ return g.val>0; }).map(function(g){ var gh=Math.max(2,Math.round(g.val/it.val*hh)); return '<div title="'+g.txt+' '+g.val+unit+'" style="height:'+gh+'px;background:'+g.color+';display:flex;align-items:center;justify-content:center;color:#fff;font-size:11.5px;font-weight:800">'+(gh>=16?g.val:'')+'</div>'; }).join('');
+      } else inner='<div style="height:'+hh+'px;background:'+it.color+'"></div>';
+      return '<div class="wfx-vcol"><div class="wfx-vval" style="color:'+(it.color||'var(--g7)')+'">'+it.val+'<small>'+unit+'</small></div><div class="wfx-vbar" style="height:'+H+'px"><div style="border-radius:8px 8px 0 0;overflow:hidden;display:flex;flex-direction:column-reverse">'+inner+'</div></div><div class="wfx-vlbl">'+it.label+'</div></div>';
+    }).join('')+'</div></div>';
+}
+// items:[{label,val,color}] — 가운데 구멍 도넛 + 오른쪽 범례(값·비율)
+function wfDonut(items,unit,centerTxt){
+  var tot=0; items.forEach(function(it){ tot+=it.val; }); if(!tot) return '<div style="color:var(--g4);padding:14px;font-size:13px">데이터 없음</div>';
+  var acc=0, stops=items.map(function(it){ var a=acc/tot*100; acc+=it.val; var b=acc/tot*100; return it.color+' '+a.toFixed(2)+'% '+b.toFixed(2)+'%'; }).join(',');
+  return '<div class="wfx-donut"><div class="wfx-ring" style="background:conic-gradient('+stops+')"><div class="wfx-hole"><b>'+tot+'</b><span>'+(centerTxt||'합계')+'</span></div></div><div class="wfx-leg">'
+    +items.map(function(it){ return '<div><i style="background:'+it.color+'"></i><span>'+it.label+'</span><b>'+it.val+unit+'</b><em>'+Math.round(it.val/tot*100)+'%</em></div>'; }).join('')+'</div></div>';
+}
+// ══ 포상관리 (사내/외부 포상) — master·admin·manager 전용, DB: awards ══
+var AW={rows:[],emps:{},tab:'all',editId:null,loaded:false,allowed:undefined,perm:{},_chk:false};
+function awMaster(){ return !!(me&&me.role==='master'); }
+function awCan(){ return !!(me&&(me.role==='master'||((me.role==='admin'||me.role==='manager')&&AW.allowed===true))); }
+function awPerm(k){ return awMaster()||!!(me&&(me.role==='admin'||me.role==='manager')&&AW.allowed===true&&AW.perm&&AW.perm[k]===true); }
+// admin·manager 는 master 가 허용한 경우에만 (서버 aw_my_perm / RLS 가 최종 검사)
+async function awCheckAccess(force){
+  if(!me||me.role==='master') return;
+  if(me.role!=='admin'&&me.role!=='manager'){ AW.allowed=false; return; }
+  if(AW._chk&&!force) return; AW._chk=true;
+  try{ var r=await sb.rpc('aw_my_perm'); AW.perm=(!r.error&&r.data)||{}; AW.allowed=!r.error&&!!(r.data&&r.data.view===true); }catch(e){ AW.allowed=false; AW.perm={}; }
+  try{ updateMenuCatVisibility(); }catch(e){}
+}
+function awEsc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function awApplyBtns(){
+  var m={awBtnAdd:awPerm('add'),awBtnUp:awPerm('add'),awBtnDl:true,awBtnAc:awMaster()};
+  Object.keys(m).forEach(function(i){ var e=document.getElementById(i); if(e) e.style.display=m[i]?'':'none'; });
+}
+function awKindLbl(k){ return k==='external'?'외부':'사내'; }
+async function awEnter(){
+  await awCheckAccess(true);
+  if(!awCan()){ toast('⚠️ 포상관리 열람 권한이 없습니다. master에게 요청하세요'); go('main'); return; }
+  awApplyBtns();
+  AW.tab='all'; var q=document.getElementById('awQ'); if(q) q.value='';
+  await awLoad(); awRender();
+}
+async function awLoad(){
+  try{
+    var r=await msFetchAll(function(){ return sb.from('awards').select('*').order('award_date',{ascending:false}).order('id',{ascending:true}); });
+    if(r.error) throw r.error;
+    AW.rows=r.data||[];
+    var er=await msFetchAll(function(){ return sb.from('wf_employees').select('emp_no,name,team,group_name,position,resign_date').order('emp_no'); });
+    AW.emps={}; (er.data||[]).forEach(function(e){ AW.emps[String(e.emp_no)]=e; });
+    AW.loaded=true;
+  }catch(e){ AW.rows=[]; toast('⚠️ 포상 내역을 불러오지 못했습니다: '+String(_safeErrMsg(e)||e)); }
+}
+async function awAcOpen(){
+  if(!awMaster()) return;
+  showM('awAc'); var b=document.getElementById('awAcBody'); b.innerHTML='불러오는 중...';
+  try{
+    var r=await sb.rpc('aw_access_list'); if(r.error) throw r.error;
+    var L=r.data||[]; AW.acList=L;
+    if(!L.length){ b.innerHTML='<div style="padding:18px;color:var(--g4);text-align:center">지정 대상(admin·manager)이 없습니다</div>'; return; }
+    var rn={admin:'관리자',manager:'팀장'};
+    var btn=function(i,k,on,lbl,dis){ return '<button class="hr-sm" '+(dis?'disabled ':'')+'style="flex:1;min-width:64px;'+(on?'background:#16a34a;color:#fff;border-color:#16a34a':(dis?'opacity:.45':''))+'" onclick="awAcToggle('+i+',\''+k+'\')">'+(on?'✔ ':'')+lbl+'</button>'; };
+    b.innerHTML=L.map(function(u,i){
+      return '<div style="padding:10px 4px;border-bottom:1px solid var(--g2)"><div style="margin-bottom:7px"><b style="font-size:15px">'+awEsc(u.name)+'</b> <small style="color:var(--g4)">'+awEsc(rn[u.role]||u.role)+(u.team?' · '+awEsc(u.team):'')+'</small></div>'
+        +'<div style="display:flex;gap:6px;flex-wrap:wrap">'+btn(i,'view',u.allowed,'열람',false)+btn(i,'add',u.can_add,'추가',!u.allowed)+btn(i,'edit',u.can_edit,'수정',!u.allowed)+btn(i,'delete',u.can_delete,'삭제',!u.allowed)+'</div></div>';
+    }).join('')+'<div style="font-size:12.5px;color:var(--g4);padding:8px 4px">열람을 먼저 허용해야 추가·수정·삭제를 줄 수 있습니다(추가에는 엑셀 업로드 포함). 지정하지 않은 사람은 포상관리에 들어올 수 없습니다.</div>';
+  }catch(e){ b.innerHTML='<div style="color:#b42318">불러오지 못했습니다: '+awEsc(String(_safeErrMsg(e)||e))+'</div>'; }
+}
+async function awAcToggle(i,k){
+  var u=(AW.acList||[])[i]; if(!u||!awMaster()) return;
+  var st={view:!!u.allowed,add:!!u.can_add,edit:!!u.can_edit,delete:!!u.can_delete};
+  st[k]=!st[k]; if(k==='view'&&!st.view){ st.add=st.edit=st.delete=false; } if(k!=='view'&&!st.view) return;
+  try{ var r=await sb.rpc('aw_access_set',{p_uid:u.auth_uid,p_on:st.view,p_add:st.add,p_edit:st.edit,p_delete:st.delete}); if(r.error) throw r.error;
+    toast(!st.view?'권한을 모두 회수했습니다':'권한을 저장했습니다'); await awAcOpen();
+  }catch(e){ toast('⚠️ 변경 실패: '+String(_safeErrMsg(e)||e)); }
+}
+function awTab(t){ AW.tab=t; awRender(); }
+function awReset(){ ['awYear','awPN','awTeam','awGrp'].forEach(function(i){ document.getElementById(i).value='all'; }); document.getElementById('awQ').value=''; AW.tab='all'; awRender(); }
+function awTeamTxt(empNo){
+  var e=AW.emps[String(empNo)]; if(!e) return '<span style="color:var(--g4)">명단 없음(퇴사·이동)</span>';
+  var t=(e.team||'')+(e.group_name?' '+e.group_name:''); return awEsc(t.trim()||'-');
+}
+function awRender(){
+  var rows=AW.rows, all=rows;
+  var yrs={}; all.forEach(function(r){ yrs[String(r.award_date).slice(0,4)]=1; });
+  var sel=document.getElementById('awYear'), cur=sel.value||'all';
+  sel.innerHTML='<option value="all">전체 연도</option>'+Object.keys(yrs).sort().reverse().map(function(y){ return '<option value="'+y+'">'+y+'년</option>'; }).join('');
+  sel.value=(cur==='all'||yrs[cur])?cur:'all';
+  if(!AW.yInit&&sel.value==='all'){ var _ys=Object.keys(yrs).sort().reverse(); if(_ys.length){ sel.value=_ys[0]; } AW.yInit=true; }
+  // 포상명·팀·조 선택 목록 (현재 값 유지)
+  var pnSel=document.getElementById('awPN'), tmSel=document.getElementById('awTeam'), gpSel=document.getElementById('awGrp');
+  var pnCur=pnSel.value||'all', tmCur=tmSel.value||'all', gpCur=gpSel.value||'all';
+  var pns={}, tms={}, gps={}; all.forEach(function(r){ pns[r.award_name]=(pns[r.award_name]||0)+1; var e=AW.emps[String(r.emp_no)]; tms[e?(e.team||'-'):'명단 없음']=1; gps[e?(e.group_name||'조 없음'):'명단 없음']=1; });
+  pnSel.innerHTML='<option value="all">전체 포상명</option>'+Object.keys(pns).sort().map(function(n){ return '<option value="'+awEsc(n)+'">'+awEsc(n)+' ('+pns[n]+')</option>'; }).join('');
+  pnSel.value=(pnCur==='all'||pns[pnCur])?pnCur:'all';
+  tmSel.innerHTML='<option value="all">전체 팀</option>'+Object.keys(tms).sort(function(a,b){ var ka=(a==='명단 없음')?9999:wfTeamSortKey(a), kb=(b==='명단 없음')?9999:wfTeamSortKey(b); return ka!==kb?ka-kb:a.localeCompare(b); }).map(function(t){ return '<option value="'+awEsc(t)+'">'+awEsc(t)+'</option>'; }).join('');
+  tmSel.value=(tmCur==='all'||tms[tmCur])?tmCur:'all';
+  gpSel.innerHTML='<option value="all">전체 조</option>'+Object.keys(gps).sort().map(function(g){ return '<option value="'+awEsc(g)+'">'+awEsc(g)+'</option>'; }).join('');
+  gpSel.value=(gpCur==='all'||gps[gpCur])?gpCur:'all';
+  // 요약
+  var ppl={}; all.forEach(function(r){ ppl[r.emp_no]=1; });
+  var thisY=String(new Date(Date.now()+9*3600000).getUTCFullYear());
+  var nIn=all.filter(function(r){ return r.kind==='internal'; }).length, nEx=all.length-nIn;
+  var cards='<div class="wfx-cards">'+wfStatCard(all.length,'총 포상 건수','var(--navy)')+wfStatCard(Object.keys(ppl).length,'포상 받은 인원','var(--teal2)')+wfStatCard(all.filter(function(r){ return String(r.award_date).slice(0,4)===thisY; }).length,thisY+'년 포상','#C2751A')+wfStatCard(nIn+' / '+nEx,'사내 / 외부','var(--g6)')+'</div>';
+  var yy={}; all.forEach(function(r){ var y=String(r.award_date).slice(0,4); (yy[y]=yy[y]||{i:0,e:0}); if(r.kind==='external') yy[y].e++; else yy[y].i++; });
+  var items=Object.keys(yy).sort().map(function(y){ return {label:y+'년',val:yy[y].i+yy[y].e,color:'var(--navy)',segs:[{val:yy[y].i,color:'#1E3A6B',txt:'사내'},{val:yy[y].e,color:'#E0A12B',txt:'외부'}]}; });
+  var chart=items.length?'<div class="wfx-sec" style="margin-bottom:12px"><div class="wfx-st">📊 연도별 포상 건수 <small>(막대 색 = 사내 / 외부)</small></div>'+wfVBars(items,'건',{minW:70,h:120})+'<div class="wfx-lg"><span><i style="background:#1E3A6B"></i>사내포상</span><span><i style="background:#E0A12B"></i>외부포상</span></div></div>':'';
+  document.getElementById('awSummary').innerHTML=cards+chart;
+  ['all','internal','external'].forEach(function(k){ var el=document.getElementById('awT_'+k); var on=AW.tab===k; el.className=on?'on':''; });
+  // 필터
+  var q=(document.getElementById('awQ').value||'').trim().toLowerCase(), y=sel.value;
+  var list=all.filter(function(r){
+    if(AW.tab!=='all'&&r.kind!==AW.tab) return false;
+    if(y!=='all'&&String(r.award_date).slice(0,4)!==y) return false;
+    if(pnSel.value!=='all'&&r.award_name!==pnSel.value) return false;
+    var _e=AW.emps[String(r.emp_no)];
+    if(tmSel.value!=='all'&&(_e?(_e.team||'-'):'명단 없음')!==tmSel.value) return false;
+    if(gpSel.value!=='all'&&(_e?(_e.group_name||'조 없음'):'명단 없음')!==gpSel.value) return false;
+    if(q&&(String(r.emp_name||'')+' '+r.emp_no+' '+(r.award_name||'')+' '+(r.award_desc||'')).toLowerCase().indexOf(q)===-1) return false;
+    return true;
+  });
+  document.getElementById('awSub').textContent='사내 '+nIn+'건 · 외부 '+nEx+'건';
+  if(!list.length){ document.getElementById('awList').innerHTML='<div style="text-align:center;padding:30px;color:var(--g3);font-size:14px">'+(all.length?'조건에 맞는 포상 내역이 없습니다':'등록된 포상 내역이 없습니다. 「➕ 포상 추가」 또는 엑셀 업로드로 등록하세요')+'</div>'; return; }
+  list.sort(function(a,b){ var d=String(b.award_date).localeCompare(String(a.award_date)); return d||String(a.award_name).localeCompare(String(b.award_name))||String(a.emp_name).localeCompare(String(b.emp_name),'ko'); });
+  var yc={}; all.forEach(function(r){ if(AW.tab!=='all'&&r.kind!==AW.tab) return; var yy2=String(r.award_date).slice(0,4); yc[yy2]=(yc[yy2]||0)+1; });
+  var tot=0; Object.keys(yc).forEach(function(k){ tot+=yc[k]; });
+  var tabs='<div class="aw-ytabs"><span class="aw-yt'+(y==='all'?' on':'')+'" onclick="awYear(\'all\')">전체<small>'+tot+'</small></span>'+Object.keys(yc).sort().reverse().map(function(k){ return '<span class="aw-yt'+(y===k?' on':'')+'" onclick="awYear(\''+k+'\')">'+k+'년<small>'+yc[k]+'</small></span>'; }).join('')+'</div>';
+  function pCls(n){ return /격려/.test(n)?'aw-p1':(/공로/.test(n)?'aw-p2':(/모범/.test(n)?'aw-p3':'aw-p4')); }
+  var byY={}, yOrd=[]; list.forEach(function(r){ var k=String(r.award_date).slice(0,4); if(!byY[k]){ byY[k]=[]; yOrd.push(k); } byY[k].push(r); });
+  var body=yOrd.map(function(k){
+    var rs=byY[k], pp={}; rs.forEach(function(r){ pp[r.emp_no]=1; });
+    var gOrd=[], gm={}; rs.forEach(function(r){ if(!gm[r.award_name]){ gm[r.award_name]=[]; gOrd.push(r.award_name); } gm[r.award_name].push(r); });
+    return '<div class="aw-yh"><b>'+k+'년</b><span>'+rs.length+'건 · '+Object.keys(pp).length+'명</span></div>'+gOrd.map(function(n){
+      var g=gm[n], short=String(n).replace(/^인천공항운영서비스\s*/,'');
+      return '<div class="aw-gc"><div class="aw-gh"><span class="aw-pl '+pCls(n)+'">'+awEsc(short)+'</span><i class="aw-k aw-k-'+g[0].kind+'">'+awKindLbl(g[0].kind)+'</i><small>'+g.length+'명</small></div>'
+        +g.map(function(r){ return '<div class="aw-gr"><span class="aw-gd">'+awEsc(String(r.award_date).replace(/-/g,'.'))+'</span><span class="aw-gn"><b>'+awEsc(r.emp_name)+'</b> <em>'+awEsc(r.emp_no)+'</em></span><span class="aw-gt">'+awTeamTxt(r.emp_no)+'</span><span class="aw-gp">'+awEsc(r.award_name)+'</span><span class="aw-gs">'+awEsc(r.award_desc||'')+'</span><span class="aw-ac">'+(awPerm('edit')?'<button onclick="awOpen('+r.id+')">수정</button>':'')+(awPerm('delete')?'<button class="del" onclick="awDel('+r.id+')">삭제</button>':'')+'</span></div>'; }).join('')+'</div>';
+    }).join('');
+  }).join('');
+  document.getElementById('awList').innerHTML=tabs+'<div style="font-size:13px;color:var(--g5);font-weight:700;margin:2px 2px 4px">조회 결과 '+list.length+'건 · '+(function(){ var p={}; list.forEach(function(r){ p[r.emp_no]=1; }); return Object.keys(p).length; })()+'명 <span style="font-weight:600;color:var(--g4)">· 최신순</span></div>'+body;
+}
+function awYear(v){ var el=document.getElementById('awYear'); if(el){ el.value=v; AW.yInit=true; awRender(); } }
+function awOpen(id){
+  if(!awPerm(id?'edit':'add')){ toast('⚠️ 권한이 없습니다'); return; }
+  var r=id?AW.rows.find(function(x){ return x.id===id; }):null; AW.editId=r?r.id:null;
+  document.getElementById('awMTitle').textContent=r?'포상 수정':'포상 추가';
+  document.getElementById('awKind').value=r?r.kind:(AW.tab==='external'?'external':'internal');
+  document.getElementById('awName').value=r?r.emp_name:''; document.getElementById('awEmp').value=r?r.emp_no:'';
+  document.getElementById('awAName').value=r?r.award_name:''; document.getElementById('awDate').value=r?String(r.award_date).slice(0,10):'';
+  document.getElementById('awType').value=r?(r.award_type||''):'표창'; document.getElementById('awDesc').value=r?(r.award_desc||''):'';
+  document.getElementById('awEmpList').innerHTML=Object.keys(AW.emps).map(function(k){ var e=AW.emps[k]; return '<option value="'+awEsc(e.name)+' ('+k+')">'+awEsc((e.team||'')+' '+(e.group_name||''))+'</option>'; }).join('');
+  var nm={}; AW.rows.forEach(function(x){ nm[x.award_name]=1; });
+  document.getElementById('awNameList').innerHTML=Object.keys(nm).map(function(n){ return '<option value="'+awEsc(n)+'">'; }).join('');
+  awEmpInfo(); showM('awModal');
+}
+function awEmpInfo(){
+  var no=(document.getElementById('awEmp').value||'').trim(), e=AW.emps[no];
+  document.getElementById('awEmpInfo').textContent=e?('✓ '+(e.team||'')+(e.group_name?' '+e.group_name:'')+(e.position?' · '+e.position:'')):(no?'⚠️ 직원 명단에 없는 사번입니다 (퇴사·이동자는 그대로 저장 가능)':'');
+}
+function awNamePick(){
+  var v=(document.getElementById('awName').value||'');
+  var m=v.match(/^(.*?)\s*\((\d+)\)\s*$/);
+  if(m){ document.getElementById('awName').value=m[1].trim(); document.getElementById('awEmp').value=m[2]; awEmpInfo(); }
+}
+function awEmpPick(){
+  var no=(document.getElementById('awEmp').value||'').trim(), e=AW.emps[no];
+  if(e&&!document.getElementById('awName').value) document.getElementById('awName').value=e.name;
+  awEmpInfo();
+}
+async function awSave(){
+  if(!awPerm(AW.editId?'edit':'add')){ toast('⚠️ 권한이 없습니다'); return; }
+  var rec={kind:document.getElementById('awKind').value, emp_name:document.getElementById('awName').value.trim(), emp_no:document.getElementById('awEmp').value.trim(), award_name:document.getElementById('awAName').value.trim(), award_date:document.getElementById('awDate').value, award_type:document.getElementById('awType').value.trim()||null, award_desc:document.getElementById('awDesc').value.trim()||null};
+  if(!rec.emp_name||!rec.emp_no){ toast('⚠️ 성명과 사원번호를 입력해주세요'); return; }
+  if(!rec.award_name){ toast('⚠️ 포상명을 입력해주세요'); return; }
+  if(!rec.award_date){ toast('⚠️ 포상일을 선택해주세요'); return; }
+  var emp=AW.emps[rec.emp_no]; rec.division=emp?'T1환경미화사업부':null;
+  var btn=document.getElementById('awSaveBtn'); btn.disabled=true;
+  try{
+    var res;
+    if(AW.editId){ rec.updated_by=me.name; rec.updated_at=new Date().toISOString(); res=await sb.from('awards').update(rec).eq('id',AW.editId); }
+    else { rec.created_by=me.name; res=await sb.from('awards').insert(rec); }
+    if(res.error) throw res.error;
+    hideM('awModal'); toast(AW.editId?'✓ 수정했습니다':'✓ 포상을 추가했습니다');
+    await awLoad(); awRender();
+  }catch(e){ toast('⚠️ 저장 실패: '+String(_safeErrMsg(e)||e)); }
+  btn.disabled=false;
+}
+async function awDel(id){
+  if(!awPerm('delete')){ toast('⚠️ 삭제 권한이 없습니다'); return; }
+  var r=AW.rows.find(function(x){ return x.id===id; }); if(!r) return;
+  if(!confirm('다음 포상 기록을 삭제하시겠습니까?\n\n'+r.emp_name+' · '+r.award_name+' ('+r.award_date+')\n\n삭제하면 복구할 수 없습니다.')) return;
+  try{ var res=await sb.from('awards').delete().eq('id',id); if(res.error) throw res.error; toast('🗑 삭제했습니다'); await awLoad(); awRender(); }
+  catch(e){ toast('⚠️ 삭제 실패: '+String(_safeErrMsg(e)||e)); }
+}
+// 엑셀 다운로드: 사내포상/외부포상 2시트 (업로드 양식과 동일)
+function awDownload(){
+  if(!AW.rows.length){ toast('⚠️ 다운로드할 포상 내역이 없습니다'); return; }
+  try{
+    var wb=XLSX.utils.book_new(), td=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+    [['internal','사내포상'],['external','외부포상']].forEach(function(k){
+      var list=AW.rows.filter(function(r){ return r.kind===k[0]; }).sort(function(a,b){ return String(a.award_date)<String(b.award_date)?-1:(String(a.award_date)>String(b.award_date)?1:(a.id-b.id)); });
+      var aoa=[['No','포상명','사원번호','사업부','성명','포상일','포상구분','포상내역']];
+      list.forEach(function(r,i){ aoa.push([i+1,r.award_name,Number(r.emp_no)||r.emp_no,r.division||'T1환경미화사업부',r.emp_name,String(r.award_date).slice(0,10),r.award_type||'',r.award_desc||'']); });
+      var ws=XLSX.utils.aoa_to_sheet(aoa); ws['!cols']=[{wch:5},{wch:36},{wch:10},{wch:18},{wch:9},{wch:12},{wch:9},{wch:42}];
+      XLSX.utils.book_append_sheet(wb,ws,k[1]);
+    });
+    XLSX.writeFile(wb,'포상내역_'+td+'.xlsx'); toast('📥 포상 내역 엑셀 다운로드 완료');
+  }catch(e){ toast('⚠️ 다운로드 실패: '+String(_safeErrMsg(e)||e)); }
+}
+// 엑셀 업로드: 시트명에 '외부'가 있으면 외부포상, 그 외는 사내포상. 같은 사번·포상일·포상명은 건너뜀
+function awXlDate(v){
+  if(v==null||v==='') return '';
+  if(typeof v==='number'){ return new Date(Math.round((v-25569)*86400*1000)).toISOString().slice(0,10); }
+  if(v instanceof Date){ return new Date(v.getTime()+9*3600000).toISOString().slice(0,10); }
+  var m=String(v).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m?(m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2)):'';
+}
+async function awUpload(inp){
+  var f=inp.files&&inp.files[0]; inp.value=''; if(!f||!awPerm('add')) return;
+  try{
+    var buf=await f.arrayBuffer(), wb=XLSX.read(buf,{type:'array'}), recs=[], skipped=0, dup=0;
+    var have={}; AW.rows.forEach(function(r){ have[r.kind+'|'+r.emp_no+'|'+String(r.award_date).slice(0,10)+'|'+r.award_name]=1; });
+    wb.SheetNames.forEach(function(sn){
+      var kind=sn.indexOf('외부')!==-1?'external':'internal';
+      var rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true}); if(!rows.length) return;
+      var hdr=rows[0].map(function(h){ return String(h||'').replace(/\s/g,''); });
+      var ix=function(n){ return hdr.findIndex(function(h){ return h.indexOf(n)===0; }); };
+      var c={nm:ix('포상명'),no:ix('사원번호'),div:ix('사업부'),name:ix('성명'),dt:ix('포상일'),ty:ix('포상구분'),ds:ix('포상내역')};
+      if(c.nm<0||c.no<0||c.name<0||c.dt<0) return;
+      rows.slice(1).forEach(function(r){
+        var no=String(r[c.no]==null?'':r[c.no]).trim(), nm=String(r[c.nm]==null?'':r[c.nm]).trim(), dt=awXlDate(r[c.dt]), name=String(r[c.name]==null?'':r[c.name]).trim();
+        if(!no&&!nm&&!name) return;
+        if(!no||!nm||!name||!dt){ skipped++; return; }
+        var key=kind+'|'+no+'|'+dt+'|'+nm; if(have[key]){ dup++; return; } have[key]=1;
+        recs.push({kind:kind,award_name:nm,emp_no:no,division:c.div>=0?String(r[c.div]||'').trim()||null:null,emp_name:name,award_date:dt,award_type:c.ty>=0?String(r[c.ty]||'').trim()||null:null,award_desc:c.ds>=0?String(r[c.ds]||'').trim()||null:null,created_by:me.name+' (엑셀)'});
+      });
+    });
+    if(!recs.length){ toast('⚠️ 새로 등록할 포상이 없습니다 (중복 '+dup+'건 · 형식 오류 '+skipped+'건)'); return; }
+    if(!confirm('엑셀에서 포상 '+recs.length+'건을 새로 등록합니다.\n(이미 등록된 중복 '+dup+'건, 형식 오류 '+skipped+'건은 제외)\n\n진행할까요?')) return;
+    for(var i=0;i<recs.length;i+=200){ var r=await sb.from('awards').insert(recs.slice(i,i+200)); if(r.error) throw r.error; }
+    toast('📤 포상 '+recs.length+'건 등록 완료'); await awLoad(); awRender();
+  }catch(e){ toast('⚠️ 업로드 실패: '+String(_safeErrMsg(e)||e)); }
+}
+
 
 
 

@@ -529,6 +529,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Gen29p8bEbT5FwoQzgJnxg_tduW0wMZ';
     <button data-t="ins" role="tab">현장점검</button>
     <button data-t="wh" role="tab">창고</button>
     <button data-t="en" role="tab">교육·공지</button>
+    <button data-t="oh" role="tab" style="display:none">인사발령</button>
     <button data-t="pk" role="tab">주차 현황</button>
     <button data-t="dc" role="tab">출국장 혼잡도</button>
     <button data-t="tr" role="tab">교통정보</button>
@@ -569,6 +570,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Gen29p8bEbT5FwoQzgJnxg_tduW0wMZ';
   <section class="pane" id="p-fa"></section>
   <section class="pane" id="p-eq"></section>
   <section class="pane" id="p-sv"></section>
+  <section class="pane" id="p-oh"></section>
   <section class="pane" id="p-mn"></section>
 </div>
 
@@ -768,12 +770,12 @@ var AT_GRP={id:'ALL',short:'그룹',name:'그룹 소속 관리자',color:'#6B728
 function admCanUse(){return state.role==='master'||state.role==='admin';}
 /* 기능 권한: 직급 기본값 + 개인 지정 (최고관리자가 관리 탭에서 지정) */
 var FEATS=[['now','현황판'],['div','사업부'],['at','근태'],['sp','특별근무'],['sc','일정'],['lb','자료실'],['stat','통계'],['vh','차량'],['fc','청결예보'],['px','여객'],['hr','인사·파견'],['ab','비정상상황'],['rep','리포트'],['sum','종합'],['rec','내역'],['ins','현장점검'],['wh','창고'],['en','교육·공지']];
-function featOk(k){ if(k==='mn') return state.role==='master'; if((k==='sum'||k==='rec'||k==='ins'||k==='wh'||k==='en'||k==='ab'||k==='hr'||k==='pk'||k==='dc'||k==='tr'||k==='fa'||k==='eq'||k==='sv')&&(state.role==='master'||state.role==='group_viewer')) return true; return !state.feats||state.feats.indexOf(k)>=0; }
+function featOk(k){ if(k==='mn'||k==='oh') return state.role==='master'; if((k==='sum'||k==='rec'||k==='ins'||k==='wh'||k==='en'||k==='ab'||k==='hr'||k==='pk'||k==='dc'||k==='tr'||k==='fa'||k==='eq'||k==='sv')&&(state.role==='master'||state.role==='group_viewer')) return true; return !state.feats||state.feats.indexOf(k)>=0; }
 function applyFeats(){
   document.querySelectorAll('.tabs button').forEach(function(b){ var k=b.dataset.t; if(k==='adm') return; b.style.display=featOk(k)?'':'none'; });
   if(!featOk(state.tab)){ var f=FEATS.filter(function(x){return featOk(x[0]);})[0]; state.tab=f?f[0]:'now'; }
   document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===state.tab); });
-  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','adm'].forEach(function(k){ var e=$('p-'+k); if(e) e.classList.toggle('on',k===state.tab); });
+  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','adm'].forEach(function(k){ var e=$('p-'+k); if(e) e.classList.toggle('on',k===state.tab); });
 }
 function atCanEdit(){return state.role==='master'||(state.role==='admin'&&state.myDiv==='ALL');}
 function atIsGroupMe(){return state.role!=='group_viewer'&&state.role!=='group_staff'&&(state.myDiv==='ALL'||state.role==='master');}
@@ -1425,6 +1427,83 @@ function enReportX(){ if(EN.view==='edr') return enEduRptReport(); var er=enEdu(
   b+='<h3>2. 교육·출장 명단 ('+er.length+'건)</h3><table><tr><th>일자<th>사업부<th>팀<th>성명<th>구분<th>비고</tr>'+(er.length?er.slice(0,400).map(function(r){return '<tr><td>'+esc(String(r.log_date).slice(5))+'<td>'+esc(divById(r.division_id).short)+'<td>'+esc(r.team_no)+'<td>'+esc(r.name)+'<td>'+esc(r.reason)+'<td style="text-align:left">'+esc(r.note)+'</tr>';}).join(''):'<tr><td colspan="6">기록 없음</tr>')+'</table>';
   b+='<h3>3. 공지 이력 ('+nr.length+'건)</h3><table><tr><th>일시<th>대상<th>제목<th>작성자</tr>'+(nr.length?nr.slice(0,200).map(function(r){return '<tr><td>'+esc(String(r.created_at).slice(5,16))+'<td>'+esc(r.division_id?divById(r.division_id).short:'전체')+'<td style="text-align:left">'+esc(r.title)+'<td>'+esc(r.author)+'</tr>';}).join(''):'<tr><td colspan="4">공지 없음</tr>')+'</table>';
   repWin('환경미화운영그룹 교육·공지 보고서',EN.from+' ~ '+EN.to+' · '+(EN.div==='ALL'?'통합':divById(EN.div).short),b); }
+
+
+/* ---------- 인사발령 이력 (master 전용 · 열람 기록 남음) ---------- */
+var OH={view:'list',per:'year',from:'',to:'',div:'ALL',rows:[],sum:[],aud:[],acc:[],err:'',q:''};
+var OH_ACT={view:'조회',search:'검색',insert:'추가',update:'수정',delete:'삭제',import:'가져오기',download:'엑셀 다운로드',grant:'권한 부여',revoke:'권한 회수',wf_apply:'휴무계획 반영',wf_list:'휴무계획 반영 목록',group_view:'그룹앱 열람',blocked:'차단'};
+function ohRange(){
+  var w=wday(),td=ymd(w.y,w.m,w.d);
+  if(OH.per==='year') return {from:ymd(w.y,1,1),to:td};
+  if(OH.per==='lastyear') return {from:ymd(w.y-1,1,1),to:ymd(w.y-1,12,31)};
+  if(OH.per==='custom') return {from:OH.from||ymd(w.y,1,1),to:OH.to||td};
+  return perRange(OH.per);
+}
+function ohRows(){ var q=String(OH.q||'').trim(); return OH.rows.filter(function(r){ return (OH.div==='ALL'||r.division_id===OH.div)&&(!q||String(r.emp_name||'').indexOf(q)>=0||String(r.emp_no||'').indexOf(q)>=0); }); }
+function loadOh(){
+  var el=$('p-oh'); var rg=ohRange(); OH.from=rg.from; OH.to=rg.to; OH.err='';
+  if(!el.innerHTML) el.innerHTML='<div class="card empty">불러오는 중…</div>';
+  var p = OH.view==='list' ? rpc('group_hr_list',{p_from:rg.from,p_to:rg.to}).then(function(r){OH.rows=r||[];})
+        : OH.view==='sum' ? rpc('group_hr_summary',{p_from:rg.from,p_to:rg.to}).then(function(r){OH.sum=r||[];})
+        : OH.view==='aud' ? rpc('group_hr_audit',{p_limit:300}).then(function(r){OH.aud=r||[];})
+        : rpc('group_hr_access_list',{}).then(function(r){OH.acc=r||[];});
+  return p.then(renderOh,function(e){OH.err=(e&&e.message)||'오류';renderOh();});
+}
+function renderOh(){
+  var el=$('p-oh'), v=OH.view, isP=(v==='list'||v==='sum'), rows=ohRows();
+  var h='<div class="rc-hero"><div><h2>🗂️ 인사발령 이력</h2><small>master 전용 · 모든 열람이 기록됩니다'+(isP?' · '+esc(OH.from)+' ~ '+esc(OH.to)+' · '+(OH.div==='ALL'?'통합':esc(divById(OH.div).short)):'')+'</small></div>'+(isP&&!OH.err?'<div class="rc-hb"><span class="w" data-x3="ohr">보고서 (A4·PDF)</span><span data-x3="ohx">엑셀 다운로드</span></div>':'')+'</div>';
+  h+='<div class="rc-chips">'+[['list','발령 목록'],['sum','사업부 요약'],['aud','열람 기록'],['acc','열람 권한']].map(function(x){return '<i data-ohv="'+x[0]+'" class="'+(v===x[0]?'on':'')+'">'+x[1]+'</i>';}).join('')+'</div>';
+  if(isP){
+    h+='<div class="rc-chips">'+[['year','올해'],['lastyear','작년'],['month','이번 달'],['prev','지난달'],['custom','기간 선택']].map(function(x){return '<i data-ohp="'+x[0]+'" class="'+(OH.per===x[0]?'on':'')+'">'+x[1]+'</i>';}).join('')+'</div>'+perCustom(OH,'oh');
+    if(v==='list') h+='<div class="rc-chips"><i data-ohd="ALL" class="'+(OH.div==='ALL'?'on':'')+'">통합</i>'+divs.map(function(d){return '<i data-ohd="'+esc(d.id)+'" class="'+(OH.div===d.id?'on':'')+'" style="'+(OH.div===d.id?'background:'+d.color+';border-color:'+d.color+';color:#fff':'')+'">'+esc(d.short)+'</i>';}).join('')+'</div><div class="rc-chips"><input id="ohQ" value="'+esc(OH.q)+'" placeholder="🔍 이름 · 사번" style="flex:1;min-width:140px;padding:9px 12px;border:1.5px solid #D5DBE3;border-radius:12px;font-size:14px"></div>';
+  }
+  if(OH.err){ el.innerHTML=h+'<div class="card empty">자료를 불러오지 못했어요.<br>'+esc(OH.err)+'<br><small>SQL 71번을 실행했는지, master 계정인지 확인해 주세요.</small></div>'; ohBind(); return; }
+  var body='';
+  if(v==='list'){
+    var by={}; rows.forEach(function(r){by[r.division_id]=(by[r.division_id]||0)+1;});
+    body='<div class="rc-g2"><div class="rc-card rc-l"><h4>발령 목록 <small>'+rows.length+'건'+(rows.length>300?' (화면은 300건까지)':'')+'</small></h4>'+(rows.length?'<div class="rc-tw"><table class="rc-t"><tr><th>일자<th>사업부<th>성명<th>유형<th>직급<th>내용</tr>'+rows.slice(0,300).map(function(r){var mv=(r.old_org||r.new_org)?esc(r.old_org||'')+(r.old_org&&r.new_org?' → ':'')+esc(r.new_org||''):esc(r.detail||'');return '<tr><td>'+esc(String(r.order_date).slice(2))+(r.date_estimated?'<small style="color:#B7791F"> 추정</small>':'')+'<td>'+dBadge(r.division_id)+'<td>'+esc(r.emp_name)+'<br><small style="color:#8A94A3">'+esc(r.emp_no)+'</small><td>'+esc(r.order_type||'')+(r.review_status==='check'?' <small style="color:#D64545">검수</small>':'')+'<td>'+esc(r.grade||'')+'<td class="rc-ttl">'+mv+'</tr>';}).join('')+'</table></div>':'<div class="empty">이 기간의 인사발령이 없어요.</div>')+'</div>'
+     +'<div class="rc-col"><div class="rc-card"><h4>사업부별 건수</h4><div class="rc-kp">'+divs.map(function(d){return '<div style="background:'+d.soft+'"><b style="color:'+d.color+'">'+(by[d.id]||0)+'</b><small>'+esc(d.short)+'</small></div>';}).join('')+'</div></div><div class="rc-card rc-f"><h4>안내</h4><div class="note">개인정보라서 이 화면은 master 계정만 열 수 있고, 조회할 때마다 열람 기록이 남습니다. 입력·수정은 각 사업부 앱에서 합니다.</div></div></div></div>';
+  } else if(v==='sum'){
+    var ty={},tot={}; OH.sum.forEach(function(r){ty[r.order_type]=ty[r.order_type]||{};ty[r.order_type][r.division_id]={c:Number(r.cnt),e:Number(r.emp_cnt)};tot[r.division_id]=tot[r.division_id]||{c:0,k:0};tot[r.division_id].c+=Number(r.cnt);tot[r.division_id].k+=Number(r.check_cnt);});
+    var tk=Object.keys(ty).sort(function(a,b){var f=function(k){return divs.reduce(function(x,d){return x+((ty[k][d.id]||{}).c||0);},0);};return f(b)-f(a);});
+    body='<div class="rc-card"><h4>사업부 비교 <small>'+esc(OH.from)+' ~ '+esc(OH.to)+'</small></h4><div class="rc-kp">'+divs.map(function(d){var x=tot[d.id]||{c:0,k:0};return '<div style="background:'+d.soft+'"><b style="color:'+d.color+'">'+x.c+'</b><small>'+esc(d.short)+(x.k?' · 검수 '+x.k:'')+'</small></div>';}).join('')+'</div></div><div class="rc-card"><h4>유형별 건수</h4>'+(tk.length?'<div class="rc-tw"><table class="rc-t"><tr><th>유형'+divs.map(function(d){return '<th>'+esc(d.short);}).join('')+'<th>합계</tr>'+tk.map(function(k){var sm=0;return '<tr><td class="rc-ttl">'+esc(k)+divs.map(function(d){var c=(ty[k][d.id]||{}).c||0;sm+=c;return '<td>'+(c||'-');}).join('')+'<td style="font-weight:800">'+sm+'</tr>';}).join('')+'</table></div>':'<div class="empty">이 기간의 인사발령이 없어요.</div>')+'</div>';
+  } else if(v==='aud'){
+    body='<div class="rc-card"><h4>열람·수정 기록 <small>최근 '+OH.aud.length+'건</small></h4>'+(OH.aud.length?'<div class="rc-tw"><table class="rc-t"><tr><th>일시<th>사업부<th>사용자<th>동작<th>대상<th>내용</tr>'+OH.aud.map(function(r){return '<tr><td>'+esc(String(r.at).slice(5,16).replace('T',' '))+'<td>'+(r.division_id&&r.division_id!=='ALL'?dBadge(r.division_id):'통합')+'<td>'+esc(r.actor_name||'')+'<br><small style="color:#8A94A3">'+esc(r.actor_role||'')+'</small><td>'+esc(OH_ACT[r.action]||r.action)+'<td>'+esc(r.target||'')+'<td class="rc-ttl">'+esc(r.detail||'')+'</tr>';}).join('')+'</table></div>':'<div class="empty">기록이 없어요.</div>')+'</div>';
+  } else {
+    var bd={}; OH.acc.forEach(function(r){(bd[r.division_id]=bd[r.division_id]||[]).push(r);});
+    body='<div class="note" style="margin-bottom:8px">master가 사업부 admin·manager별로 열람을 허용하고, 허용된 사람에게만 업로드·수정·삭제를 따로 줄 수 있어요. 엑셀 다운로드·열람 기록·권한 설정은 master만 가능합니다.</div>'
+     +divs.map(function(d){var L=bd[d.id]||[];return '<div class="rc-card"><h4 style="color:'+d.color+'">'+esc(d.short)+' <small>'+L.length+'명</small></h4>'+(L.length?L.map(function(r){
+        var btn=function(k,lb,on,dis){return '<button type="button" class="sp-btn'+(on?'':' g')+'" data-oa="'+esc(r.auth_uid)+'|'+k+'" style="margin:0;flex:1;white-space:nowrap;padding:10px 2px;font-size:13px;'+(on?'background:#1D8A5B;border-color:#1D8A5B;color:#fff':'')+(dis?';opacity:.4':'')+'">'+(on?'✓ ':'')+lb+'</button>';};
+        return '<div style="padding:8px 0;border-top:1px solid #EEF0F3"><div style="font-weight:800;margin-bottom:6px">'+esc(r.name)+' <small style="color:#8A94A3;font-weight:600">'+(r.role==='admin'?'관리자':'팀장')+' · '+esc(r.team||'')+'</small></div><div style="display:flex;gap:6px">'+btn('v','열람',r.allowed,false)+btn('u','업로드',r.can_upload,!r.allowed)+btn('e','수정',r.can_edit,!r.allowed)+btn('d','삭제',r.can_delete,!r.allowed)+'</div></div>';
+       }).join(''):'<div class="empty">admin·manager 계정이 없어요.</div>')+'</div>';}).join('');
+  }
+  el.innerHTML=h+body; ohBind();
+}
+function ohBind(){
+  var el=$('p-oh');
+  el.querySelectorAll('[data-ohv]').forEach(function(b){b.onclick=function(){OH.view=b.dataset.ohv;loadOh();};});
+  el.querySelectorAll('[data-ohp]').forEach(function(b){b.onclick=function(){OH.per=b.dataset.ohp;if(OH.per!=='custom'){loadOh();}else{var r=ohRange();OH.from=r.from;OH.to=r.to;renderOh();}};});
+  el.querySelectorAll('[data-ohd]').forEach(function(b){b.onclick=function(){OH.div=b.dataset.ohd;renderOh();};});
+  var f=$('ohF'),t=$('ohT'); if(f)f.onchange=function(){OH.from=f.value;loadOh();}; if(t)t.onchange=function(){OH.to=t.value;loadOh();};
+  var q=$('ohQ'); if(q) q.oninput=function(){OH.q=q.value;clearTimeout(OH._t);OH._t=setTimeout(function(){var p=q.selectionStart;renderOh();var n=$('ohQ');if(n){n.focus();try{n.setSelectionRange(p,p);}catch(e){}}},250);};
+  el.querySelectorAll('[data-oa]').forEach(function(b){b.onclick=function(){
+    var a=b.dataset.oa.split('|'), r=OH.acc.filter(function(x){return x.auth_uid===a[0];})[0]; if(!r) return;
+    var on=r.allowed,u=r.can_upload,e=r.can_edit,d=r.can_delete;
+    if(a[1]==='v'){ on=!on; if(!on){u=e=d=false;} } else if(!on){ return; } else if(a[1]==='u') u=!u; else if(a[1]==='e') e=!e; else d=!d;
+    b.disabled=true;
+    rpc('group_hr_access_set',{p_uid:a[0],p_on:on,p_upload:u,p_edit:e,p_delete:d}).then(function(){loadOh();},function(er){alert('권한을 저장하지 못했어요: '+((er&&er.message)||''));loadOh();});
+  };});
+}
+function ohExcelX(){ if(!window.XLSX) return; var wb=XLSX.utils.book_new();
+  if(OH.view==='sum'){ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['사업부','유형','건수','인원','검수 필요']].concat(OH.sum.map(function(r){return [divById(r.division_id).short,r.order_type,Number(r.cnt),Number(r.emp_cnt),Number(r.check_cnt)];}))),'사업부 요약'); }
+  else { XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['일자','사업부','사번','성명','유형','직급','이전 소속','이후 소속','내용','일자 추정','검수']].concat(ohRows().map(function(r){return [r.order_date,divById(r.division_id).short,r.emp_no,r.emp_name,r.order_type,r.grade,r.old_org,r.new_org,r.detail,r.date_estimated?'추정':'',r.review_status==='check'?'검수 필요':''];}))),'인사발령'); }
+  try{XLSX.writeFile(wb,'그룹_인사발령_'+OH.from+'~'+OH.to+'.xlsx');}catch(e){} }
+function ohReportX(){ var rows=ohRows(), by={},ty={};
+  rows.forEach(function(r){by[r.division_id]=(by[r.division_id]||0)+1;var k=r.order_type||'(미분류)';ty[k]=ty[k]||{};ty[k][r.division_id]=(ty[k][r.division_id]||0)+1;});
+  var b='<h3>1. 사업부별 건수</h3><table><tr><th>사업부<th>건수</tr>'+divs.map(function(d){return '<tr><td class="t">'+esc(d.short)+'<td>'+(by[d.id]||0)+'</tr>';}).join('')+'<tr><td class="t">합계<td>'+rows.length+'</tr></table>';
+  var tk=Object.keys(ty).sort(); b+='<h3>2. 유형별 건수</h3><table><tr><th>유형'+divs.map(function(d){return '<th>'+esc(d.short);}).join('')+'</tr>'+tk.map(function(k){return '<tr><td class="t">'+esc(k)+divs.map(function(d){return '<td>'+(ty[k][d.id]||'-');}).join('')+'</tr>';}).join('')+'</table>';
+  b+='<h3>3. 발령 명단 ('+rows.length+'건)</h3><table><tr><th>일자<th>사업부<th>사번<th>성명<th>유형<th>직급<th>내용</tr>'+(rows.length?rows.slice(0,500).map(function(r){return '<tr><td>'+esc(String(r.order_date))+'<td>'+esc(divById(r.division_id).short)+'<td>'+esc(r.emp_no)+'<td>'+esc(r.emp_name)+'<td>'+esc(r.order_type||'')+'<td>'+esc(r.grade||'')+'<td style="text-align:left">'+esc((r.old_org||r.new_org)?(r.old_org||'')+(r.old_org&&r.new_org?' → ':'')+(r.new_org||''):(r.detail||''))+'</tr>';}).join(''):'<tr><td colspan="7">발령 없음</tr>')+'</table>';
+  repWin('환경미화운영그룹 인사발령 이력 보고서 (대외비)',OH.from+' ~ '+OH.to+' · '+(OH.div==='ALL'?'통합':divById(OH.div).short),b); }
 
 /* ---------- 시설·장비 데이터 검증 + 엑셀·보고서 ---------- */
 function vfBar(k){return '<div style="display:flex;gap:8px;margin:0 0 10px"><button type="button" class="sp-btn g" data-x3="'+k+'x" style="flex:1;margin:0">📥 엑셀</button><button type="button" class="sp-btn" data-x3="'+k+'r" style="flex:1;margin:0">🖨️ 보고서 (A4)</button></div>';}
@@ -2592,7 +2671,7 @@ function atRows(){return atLFilter().slice().sort(function(a,b){return x3Date(a.
 function atExcelX(){ if(!window.XLSX) return; var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['사업부','성명','소속','구분','시작','종료','일수']].concat(atRows())),'관리자 휴무'); try{XLSX.writeFile(wb,'그룹_관리자휴무_조회.xlsx');}catch(e){} }
 function atReportX(){ var r=atRows(), by={}; r.forEach(function(x){by[x[0]]=(by[x[0]]||0)+x[6];}); repWin('환경미화운영그룹 관리자 휴무 보고서','현재 조회 조건 · '+r.length+'건','<h3>1. 사업부별 휴무 일수</h3><table><tr><th>사업부<th>일수</tr>'+Object.keys(by).map(function(k){return '<tr><td>'+esc(k)+'<td>'+by[k];}).join('')+'</table><h3>2. 휴무 내역</h3><table><tr><th>사업부<th>성명<th>소속<th>구분<th>시작<th>종료<th>일수</tr>'+r.map(function(x){return '<tr><td>'+esc(x[0])+'<td>'+esc(x[1])+'<td>'+esc(x[2])+'<td>'+esc(x[3])+'<td>'+esc(x[4].slice(5))+'<td>'+esc(x[5].slice(5))+'<td>'+x[6];}).join('')+'</table>'); }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-x3]'); if(!b) return; var k=b.dataset.x3;
-  var M={spx:spExcelX,spr:spReportX,scx:scExcelX,scr:scReportX,atx:atExcelX,atr:atReportX,abx:abExcelX,abr:abReportX,dvx:dvExcelX,dvr:dvReportX,insx:insExcelX,insr:insReportX,whx:whExcelX,whr:whReportX,enx:enExcelX,enr:enReportX,fax:faExcelX,far:faReportX,eqx:eqExcelX,eqr:eqReportX}; if(M[k]) M[k]();});
+  var M={spx:spExcelX,spr:spReportX,scx:scExcelX,scr:scReportX,atx:atExcelX,atr:atReportX,abx:abExcelX,abr:abReportX,dvx:dvExcelX,dvr:dvReportX,insx:insExcelX,insr:insReportX,whx:whExcelX,whr:whReportX,enx:enExcelX,enr:enReportX,ohx:ohExcelX,ohr:ohReportX,fax:faExcelX,far:faReportX,eqx:eqExcelX,eqr:eqReportX}; if(M[k]) M[k]();});
 
 
 /* ---------- 인사·파견 (사업부별 · 그룹앱에서 파견 직접 입력 / 인사발령 이력 / 이름 카드 배치 현황) ---------- */
@@ -3588,7 +3667,7 @@ document.addEventListener('click',function(e){
 
 function load(){
   stamp(); wxLoad();
-  var p = state.tab==='sum' ? loadSum() : state.tab==='rec' ? loadRec() : state.tab==='ins' ? loadIns() : state.tab==='wh' ? loadWh() : state.tab==='en' ? loadEn() : state.tab==='pk' ? loadPk() : state.tab==='dc' ? loadDc() : state.tab==='fa' ? loadFa() : state.tab==='eq' ? loadEq() : state.tab==='tr' ? loadTr() : state.tab==='sv' ? loadSv() : state.tab==='mn' ? loadMn() : state.tab==='now' ? loadNow() : (state.tab==='div' ? loadDiv() : state.tab==='at' ? loadAt() : state.tab==='sp' ? loadSp() : state.tab==='sc' ? loadSc() : state.tab==='lb' ? loadLb() : state.tab==='vh' ? loadVh() : state.tab==='fc' ? loadFc() : state.tab==='px' ? loadPx() : state.tab==='ab' ? loadAb() : state.tab==='hr' ? loadHr() : state.tab==='adm' ? loadAdm() : (state.tab==='stat' ? loadStat() : loadRep()));
+  var p = state.tab==='sum' ? loadSum() : state.tab==='rec' ? loadRec() : state.tab==='ins' ? loadIns() : state.tab==='wh' ? loadWh() : state.tab==='en' ? loadEn() : state.tab==='oh' ? loadOh() : state.tab==='pk' ? loadPk() : state.tab==='dc' ? loadDc() : state.tab==='fa' ? loadFa() : state.tab==='eq' ? loadEq() : state.tab==='tr' ? loadTr() : state.tab==='sv' ? loadSv() : state.tab==='mn' ? loadMn() : state.tab==='now' ? loadNow() : (state.tab==='div' ? loadDiv() : state.tab==='at' ? loadAt() : state.tab==='sp' ? loadSp() : state.tab==='sc' ? loadSc() : state.tab==='lb' ? loadLb() : state.tab==='vh' ? loadVh() : state.tab==='fc' ? loadFc() : state.tab==='px' ? loadPx() : state.tab==='ab' ? loadAb() : state.tab==='hr' ? loadHr() : state.tab==='adm' ? loadAdm() : (state.tab==='stat' ? loadStat() : loadRep()));
   return p.catch(function(e){
     var msg=(e&&e.message)||'알 수 없는 오류';
     $('p-'+state.tab).innerHTML='<div class="card empty">데이터를 불러오지 못했어요.<br>'+esc(msg)+'<br>잠시 후 새로고침을 눌러 주세요.</div>';
@@ -3598,7 +3677,7 @@ function showTab(t){
   if(t!=='adm'&&!featOk(t)) return;
   state.tab=t;
   document.querySelectorAll('.tabs button').forEach(function(b){var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
-  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','pk','dc','tr','fa','eq','sv','mn','adm'].forEach(function(k){$('p-'+k).classList.toggle('on',k===t);});
+  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','pk','dc','tr','fa','eq','sv','mn','adm'].forEach(function(k){$('p-'+k).classList.toggle('on',k===t);});
   load();
 }
 
@@ -3779,7 +3858,7 @@ window.__mn={rcmCell:rcmCell,rcmGroup:rcmGroup,rcmOpen:rcmOpen,rcmPreset:rcmPres
 
 /* ===== 하단 메뉴 + 더보기 ===== */
 var GNAV_MAIN=[['now','현황판','🏠'],['div','사업부','🏢'],['at','근태','🗓️'],['ab','비정상상황','🚨']];
-var GNAV_MORE=[['mn','메뉴 권한','🔐'],['sp','특별근무','⏰'],['sc','일정','📅'],['lb','자료실','📁'],['stat','통계','📈'],['vh','차량','🚗'],['fc','청결예보','🧹'],['px','여객','🛫'],['hr','인사·파견','👥'],['rep','리포트','📝'],['pk','주차 현황','🅿️'],['dc','출국장 혼잡도','🛃'],['tr','교통정보','🚆'],['fa','시설 현황','🏢'],['eq','장비 현황','🔧'],['sv','이용 설문','🗳️'],['adm','관리','⚙️']];
+var GNAV_MORE=[['mn','메뉴 권한','🔐'],['sp','특별근무','⏰'],['sc','일정','📅'],['lb','자료실','📁'],['stat','통계','📈'],['vh','차량','🚗'],['fc','청결예보','🧹'],['px','여객','🛫'],['hr','인사·파견','👥'],['oh','인사발령','🗂️'],['rep','리포트','📝'],['pk','주차 현황','🅿️'],['dc','출국장 혼잡도','🛃'],['tr','교통정보','🚆'],['fa','시설 현황','🏢'],['eq','장비 현황','🔧'],['sv','이용 설문','🗳️'],['adm','관리','⚙️']];
 function gnavOk(k){ if(k==='adm'){var b=$('tabAdm');return !!b&&b.style.display!=='none';} return featOk(k); }
 function gnavDraw(){
   var box=document.querySelector('#gnav .in'); if(!box) return;
@@ -3790,7 +3869,7 @@ function gnavDraw(){
   box.innerHTML=h;
   box.querySelectorAll('button').forEach(function(b){b.onclick=function(){ if(b.dataset.g==='more') gmoreOpen(); else showTab(b.dataset.g); };});
 }
-var GSIDE=[['인력·근태',['now','div','at','sp','hr']],['운영',['ab','vh','fc','px','pk','dc','tr','fa','eq','stat','rep']],['기타',['sc','lb','sv','mn','adm']]];
+var GSIDE=[['인력·근태',['now','div','at','sp','hr','oh']],['운영',['ab','vh','fc','px','pk','dc','tr','fa','eq','stat','rep']],['기타',['sc','lb','sv','mn','adm']]];
 function gsideDraw(){
   var box=$('gside'); if(!box) return;
   var all={}; GNAV_MAIN.concat(GNAV_MORE).forEach(function(x){all[x[0]]=x;});

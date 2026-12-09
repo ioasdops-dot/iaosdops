@@ -20270,7 +20270,7 @@ function qdPrintHtml(title,css,body){
 }
 function qsCollect(){
   var out={groups:[],tot:{주간:[0,0,0,0],총:[0,0,0,0]}};
-  QS_GROUPS.forEach(function(g){
+  qsGroups().forEach(function(g){
     var G={k:g.k,rows:[],s:[0,0,0,0]};
     g.teams.forEach(function(t){
       var r=document.querySelector('.qsR[data-t="'+t+'"]'); if(!r) return;
@@ -20301,7 +20301,7 @@ function qsPrint(){
   var kph='<div class="kp">'+kp.map(function(k){ return '<div style="border-top:2mm solid '+k[2]+'"><span>'+k[0]+'</span><b>'+n(k[1])+'<small>명</small></b></div>'; }).join('')+'</div>';
   var cards=D.groups.map(function(g){
     var rows=g.rows.map(function(r){ var p=pc(r.a); return '<tr><td class="l">'+r.t+'</td><td>'+n(r.a[0])+'</td><td>'+n(r.a[1])+'</td><td>'+n(r.a[2])+'</td><td>'+n(r.a[3])+'</td><td class="bz"><div><i style="width:'+Math.min(100,p)+'%;background:'+CL[g.k]+'"></i></div>'+p+'%</td></tr>'; }).join('');
-    return '<div class="cd"><h2 style="background:'+CL[g.k]+'">'+g.k+(g.k==='오전'?' <small>(운영팀 포함)</small>':'')+'</h2><table><tr><th class="l"></th><th>정원</th><th>현원</th><th>출근</th><th>미출근</th><th>충원율</th></tr>'+rows+'<tr class="tt"><td class="l">합계</td><td>'+n(g.s[0])+'</td><td>'+n(g.s[1])+'</td><td>'+n(g.s[2])+'</td><td>'+n(g.s[3])+'</td><td>'+pc(g.s)+'%</td></tr></table></div>';
+    return '<div class="cd"><h2 style="background:'+CL[g.k]+'">'+g.k+(g.k==='오전'?' <small>('+(QS_GROUPS[0].teams.indexOf('운영')>=0&&qsGroups()===QS_GROUPS?'운영팀':'일근')+' 포함)</small>':'')+'</h2><table><tr><th class="l"></th><th>정원</th><th>현원</th><th>출근</th><th>미출근</th><th>충원율</th></tr>'+rows+'<tr class="tt"><td class="l">합계</td><td>'+n(g.s[0])+'</td><td>'+n(g.s[1])+'</td><td>'+n(g.s[2])+'</td><td>'+n(g.s[3])+'</td><td>'+pc(g.s)+'%</td></tr></table></div>';
   }).join('');
   var sum=function(lb,a,bg){ return '<div class="sm" style="background:'+bg+'"><span>'+lb+'</span><div><em>정원</em><b>'+n(a[0])+'</b></div><div><em>현원</em><b>'+n(a[1])+'</b></div><div><em>출근</em><b>'+n(a[2])+'</b></div><div><em>미출근</em><b>'+n(a[3])+'</b></div></div>'; };
   var css='.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}.kp div{border:.3mm solid #D5DBE5;border-radius:2.5mm;padding:3mm;text-align:center}.kp span{display:block;font-size:12pt;font-weight:800;color:#475569}.kp b{font-size:30pt;font-weight:900}.kp small{font-size:12pt;color:#64748B;margin-left:1mm}.cds{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;flex:1;min-height:0}.cd{border:.3mm solid #D5DBE5;border-radius:2.5mm;overflow:hidden;display:flex;flex-direction:column}.cd h2{color:#fff;font-size:14pt;padding:2.5mm 4mm}.cd h2 small{font-size:9pt;font-weight:700}.cd table{width:100%;border-collapse:collapse;font-size:11.5pt;flex:1}.cd th{font-size:9.5pt;color:#64748B;padding:2mm 1mm;border-bottom:.3mm solid #CBD5E1}.cd td{text-align:center;padding:2mm 1mm;border-bottom:.2mm solid #E8EDF3;font-weight:800}.cd .l{text-align:left;padding-left:3mm;font-weight:900}.cd .tt td{background:#F1F5F9;font-weight:900}.bz{width:30mm;font-size:9.5pt}.bz div{height:2.2mm;background:#E5EAF1;border-radius:2mm;overflow:hidden;margin-bottom:.5mm}.bz i{display:block;height:100%}.sms{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.sm{display:grid;grid-template-columns:30mm repeat(4,1fr);align-items:center;border-radius:2.5mm;padding:3mm 4mm;gap:2mm}.sm span{font-size:13pt;font-weight:900}.sm div{text-align:center}.sm em{display:block;font-style:normal;font-size:9.5pt;font-weight:700;color:#475569}.sm b{font-size:20pt;font-weight:900}.ft{font-size:8.5pt;color:#64748B}';
@@ -20357,6 +20357,17 @@ function quotaSub(n){
   if(n===0) loadQuotaInputTab(); else if(n===1) loadQuotaStatusTab(); else loadQuotaOrgTab();
 }
 var QS_GROUPS=[{k:'오전',ic:'',teams:['1팀','2팀','3팀','4팀','운영']},{k:'오후',ic:'',teams:['6팀','7팀','8팀','9팀']},{k:'야간',ic:'',teams:['5팀','10팀']}];
+function qsGroups(){
+  try{
+    var div=iaosDID(), info=(typeof IAOS_TEAM_INFO!=='undefined')?IAOS_TEAM_INFO[div]:null;
+    if(info&&Object.keys(info).length){
+      var g={'오전':[],'오후':[],'야간':[]};
+      Object.keys(info).map(Number).sort(function(a,b){return a-b;}).forEach(function(n){ var sh=info[n].s==='일근'?'오전':info[n].s; if(g[sh]) g[sh].push(n+'팀'); });
+      return [{k:'오전',ic:'',teams:g['오전']},{k:'오후',ic:'',teams:g['오후']},{k:'야간',ic:'',teams:g['야간']}];
+    }
+  }catch(e){}
+  return QS_GROUPS;
+}
 function qsTabOpen(){ return !!(me&&(me.role==='master'||(me.role==='admin'&&menuAccess('quotatab')))); }
 function qsCanEdit(){ return qsTabOpen(); }
 async function loadQuotaStatusTab(){
@@ -20386,8 +20397,8 @@ function renderQuotaStatus(qs,cq){
   h+='<div class="qsGrid">';
   var QA={'오전':'qa','오후':'qp','야간':'qn'};
   var night='';
-  QS_GROUPS.forEach(function(g){
-    var c='<div class="qsCard '+QA[g.k]+'"><div class="qsT">'+g.ic+' '+g.k+(g.k==='오전'?' <small>(운영팀 포함)</small>':'')+'</div>'+hd;
+  qsGroups().forEach(function(g){
+    var c='<div class="qsCard '+QA[g.k]+'"><div class="qsT">'+g.ic+' '+g.k+(g.k==='오전'?' <small>('+(QS_GROUPS[0].teams.indexOf('운영')>=0&&qsGroups()===QS_GROUPS?'운영팀':'일근')+' 포함)</small>':'')+'</div>'+hd;
     g.teams.forEach(function(t){ c+=row(t); });
     c+=sumRow('qsS_'+g.k,g.k+' 합계')+'</div>';
     if(g.k==='야간') night=c; else h+=c;
@@ -20398,7 +20409,7 @@ function renderQuotaStatus(qs,cq){
 }
 function qsRecalc(){
   var S={}; function add(k,a){ S[k]=S[k]||[0,0,0,0]; for(var i=0;i<4;i++) S[k][i]+=a[i]; }
-  QS_GROUPS.forEach(function(g){
+  qsGroups().forEach(function(g){
     g.teams.forEach(function(t){
       var r=document.querySelector('.qsR[data-t="'+t+'"]'); if(!r) return;
       var el=document.getElementById('qsc_'+t); var con=parseInt(el&&(el.value!==undefined?el.value:el.textContent),10)||0;
@@ -20460,7 +20471,7 @@ function renderQuotaOrg(emps){
 async function saveQuotaContract(){
   if(!qsCanEdit()){ toast('⚠️ 저장 권한이 없습니다'); return; }
   var rows=[];
-  QS_GROUPS.forEach(function(g){ g.teams.forEach(function(t){
+  qsGroups().forEach(function(g){ g.teams.forEach(function(t){
     var el=document.getElementById('qsc_'+t); var v=parseInt(el&&el.value,10); if(isNaN(v)||v<0) v=0;
     rows.push({team:t,contract_quota:v,updated_by:me.name,updated_at:new Date().toISOString()});
   }); });

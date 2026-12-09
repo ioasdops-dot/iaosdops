@@ -1350,23 +1350,28 @@ function whReportX(){ var S=whSum();
   repWin('환경미화운영그룹 창고 관리대장 보고서','재고 현재 기준 · 입출고 '+WH.from+' ~ '+WH.to+' · '+(WH.sel?WH.sel.split('|').slice(1).join(' '):(WH.div==='ALL'?'통합':divById(WH.div).short)),b); }
 
 /* ---------- 교육·공지 (교육·출장 인원 + 공지 이력 취합) ---------- */
-var EN={view:'edu',per:'month',from:'',to:'',div:'ALL',edu:[],nt:[],open:'',err:''};
+var EN={view:'edu',per:'month',from:'',to:'',div:'ALL',edu:[],nt:[],open:'',err:'',ec:[],em:[],es:[],er:''};
+var EK={task:'과업교육',special:'특별교육',safety:'정기 안전보건교육'};
+function enByDiv(a){return a.filter(function(r){return EN.div==='ALL'||r.division_id===EN.div;});}
+function enRate(t,d){return t>0?Math.round(d*1000/t)/10:0;}
 function enDiv(r){return EN.div==='ALL'||r.division_id===EN.div||(EN.view==='nt'&&!r.division_id);}
 function enEdu(){return EN.edu.filter(function(r){return EN.div==='ALL'||r.division_id===EN.div;});}
 function enNt(){return EN.nt.filter(function(r){return EN.div==='ALL'||r.division_id===EN.div||!r.division_id;});}
 function loadEn(){
   var el=$('p-en'); var rg=perRange(EN.per,EN.from,EN.to); EN.from=rg.from; EN.to=rg.to; EN.err='';
   if(!el.innerHTML) el.innerHTML='<div class="card empty">불러오는 중…</div>';
-  return Promise.all([rpc('group_edu_list',{p_from:rg.from,p_to:rg.to}),rpc('group_notices',{p_from:rg.from,p_to:rg.to})]).then(function(r){EN.edu=r[0]||[];EN.nt=r[1]||[];renderEn();},function(e){EN.edu=[];EN.nt=[];EN.err=(e&&e.message)||'오류';renderEn();});
+  var ym=String(rg.from).slice(0,7); EN.er=''; var ce=function(e){EN.er=(e&&e.message)||'오류';return [];};
+  return Promise.all([rpc('group_edu_list',{p_from:rg.from,p_to:rg.to}),rpc('group_notices',{p_from:rg.from,p_to:rg.to}),rpc('group_edu_courses',{p_ym:ym}).catch(ce),rpc('group_edu_missed',{p_ym:ym}).catch(ce),rpc('group_edu_sessions',{p_from:rg.from,p_to:rg.to}).catch(ce)]).then(function(r){EN.edu=r[0]||[];EN.nt=r[1]||[];EN.ec=r[2]||[];EN.em=r[3]||[];EN.es=r[4]||[];renderEn();},function(e){EN.edu=[];EN.nt=[];EN.err=(e&&e.message)||'오류';renderEn();});
 }
 function renderEn(){
-  var el=$('p-en'), isE=EN.view==='edu', er=enEdu(), nr=enNt();
-  var h='<div class="rc-hero"><div><h2>🎓 교육·공지</h2><small>'+esc(EN.from)+' ~ '+esc(EN.to)+' · '+(EN.div==='ALL'?'통합':esc(divById(EN.div).short))+' · '+(isE?'교육·출장 '+er.length+'건':'공지 '+nr.length+'건')+'</small></div><div class="rc-hb"><span class="w" data-x3="enr">보고서 (A4·PDF)</span><span data-x3="enx">엑셀 다운로드</span></div></div>';
-  h+='<div class="rc-chips"><i data-ev="edu" class="'+(isE?'on':'')+'">교육·출장 인원</i><i data-ev="nt" class="'+(!isE?'on':'')+'">공지 이력</i></div><div class="rc-chips">'+perChips(EN.per,'ep')+'</div>'+perCustom(EN,'en');
+  var el=$('p-en'), isE=EN.view==='edu', isR=EN.view==='edr', er=enEdu(), nr=enNt();
+  var h='<div class="rc-hero"><div><h2>🎓 교육·공지</h2><small>'+esc(EN.from)+' ~ '+esc(EN.to)+' · '+(EN.div==='ALL'?'통합':esc(divById(EN.div).short))+' · '+(isR?'교육 실적 '+enByDiv(EN.ec).length+'과목':isE?'교육·출장 '+er.length+'건':'공지 '+nr.length+'건')+'</small></div><div class="rc-hb"><span class="w" data-x3="enr">보고서 (A4·PDF)</span><span data-x3="enx">엑셀 다운로드</span></div></div>';
+  h+='<div class="rc-chips"><i data-ev="edu" class="'+(isE?'on':'')+'">교육·출장 인원</i><i data-ev="edr" class="'+(isR?'on':'')+'">교육 실적</i><i data-ev="nt" class="'+(EN.view==='nt'?'on':'')+'">공지 이력</i></div><div class="rc-chips">'+perChips(EN.per,'ep')+'</div>'+perCustom(EN,'en');
   h+='<div class="rc-chips"><i data-ed="ALL" class="'+(EN.div==='ALL'?'on':'')+'">통합</i>'+divs.map(function(d){return '<i data-ed="'+esc(d.id)+'" class="'+(EN.div===d.id?'on':'')+'" style="'+(EN.div===d.id?'background:'+d.color+';border-color:'+d.color+';color:#fff':'')+'">'+esc(d.short)+'</i>';}).join('')+'</div>';
-  if(EN.err){el.innerHTML=h+'<div class="card empty">자료를 불러오지 못했어요.<br>'+esc(EN.err)+'<br><small>SQL 68번을 실행했는지 확인해 주세요.</small></div>';enBind();return;}
+  if(EN.err){el.innerHTML=h+'<div class="card empty">자료를 불러오지 못했어요.<br>'+esc(EN.err)+'<br><small>SQL 68번(교육 실적은 70번)을 실행했는지 확인해 주세요.</small></div>';enBind();return;}
   var list, side;
-  if(isE){
+  if(isR){ var rv=enEduRptView(); list=rv[0]; side=rv[1]; }
+  else if(isE){
     var by={},rs={}; er.forEach(function(r){by[r.division_id]=by[r.division_id]||{e:0,t:0};if(r.reason==='교육')by[r.division_id].e++;else by[r.division_id].t++;rs[r.name]=(rs[r.name]||0)+1;});
     list='<div class="rc-card rc-l"><h4>교육·출장 목록 <small>'+er.length+'건'+(er.length>300?' (화면은 300건까지)':'')+'</small></h4>'+(er.length?'<div class="rc-tw"><table class="rc-t"><tr><th>일자<th>사업부<th>팀<th>성명<th>구분</tr>'+er.slice(0,300).map(function(r){return '<tr><td>'+esc(String(r.log_date).slice(5))+'<td>'+dBadge(r.division_id)+'<td>'+esc(r.team_no)+'<td class="rc-ttl">'+esc(r.name)+(r.note?'<br><small style="color:var(--mut)">'+esc(r.note)+'</small>':'')+'<td class="rc-st '+(r.reason==='교육'?'ok':'')+'">'+esc(r.reason);}).join('')+'</table></div>':'<div class="empty">해당 기간 교육·출장 기록이 없어요.</div>')+'</div>';
     var tk=Object.keys(rs).sort(function(a,b){return rs[b]-rs[a];}).slice(0,10);
@@ -1378,6 +1383,31 @@ function renderEn(){
   }
   el.innerHTML=h+'<div class="rc-g2">'+list+side+'</div>'; enBind();
 }
+
+/* 교육 실적 (사업부 교육 실적 보고서 취합) */
+function enEduRptView(){
+  var C=enByDiv(EN.ec), M=enByDiv(EN.em), S=enByDiv(EN.es), ym=String(EN.from).slice(0,7), by={};
+  EN.ec.forEach(function(r){var x=by[r.division_id]=by[r.division_id]||{t:0,d:0,n:0};x.t+=r.target;x.d+=r.done;x.n++;});
+  var warn=EN.er?'<div class="card empty" style="margin-bottom:8px">교육 실적을 불러오지 못했어요 ('+esc(EN.er)+')<br><small>SQL 70번 실행 여부를 확인해 주세요.</small></div>':'';
+  var list=warn+'<div class="rc-card rc-l"><h4>과목별 실적 <small>'+esc(ym)+' · '+C.length+'과목</small></h4>'+(C.length?'<div class="rc-tw"><table class="rc-t"><tr><th>사업부<th>구분<th>과목<th>대상<th>이수<th>이수율</tr>'+C.map(function(r){var p=enRate(r.target,r.done);return '<tr><td>'+dBadge(r.division_id)+'<td>'+esc(EK[r.kind]||r.kind)+'<td class="rc-ttl">'+esc(r.name)+'<br><small style="color:#8A94A3">'+esc(r.period_text||'')+(r.reason?' · '+esc(r.reason):'')+'</small><td>'+r.target+'<td>'+r.done+'<td style="font-weight:800;color:'+(p>=100?'#1D8A5B':p>=80?'#B7791F':'#D64545')+'">'+p+'%</tr>';}).join('')+'</table></div>':'<div class="empty">'+esc(ym)+'에 등록된 교육 과목이 없어요.</div>')
+   +'<h4 style="margin-top:14px">건별 교육 회차 <small>'+esc(EN.from)+' ~ '+esc(EN.to)+' · '+S.length+'건'+(S.length>300?' (화면은 300건까지)':'')+'</small></h4>'+(S.length?'<div class="rc-tw"><table class="rc-t"><tr><th>일자<th>사업부<th>팀<th>과목<th>참석</tr>'+S.slice(0,300).map(function(r){return '<tr><td>'+esc(String(r.dt).slice(5))+'<td>'+dBadge(r.division_id)+'<td>'+esc(r.team)+'<td class="rc-ttl">'+esc(r.course)+'<td>'+r.present+'/'+r.total+'</tr>';}).join('')+'</table></div>':'<div class="empty">이 기간에 입력된 교육 회차가 없어요.</div>')+'</div>';
+  var side='<div class="rc-col"><div class="rc-card"><h4>사업부 비교 <small>'+esc(ym)+' 이수율</small></h4><div class="rc-kp">'+divs.map(function(d){var x=by[d.id]||{t:0,d:0,n:0};return '<div style="background:'+d.soft+'"><b style="color:'+d.color+'">'+enRate(x.t,x.d)+'%</b><small>'+esc(d.short)+' · '+x.n+'과목 · '+x.d+'/'+x.t+'</small></div>';}).join('')+'</div></div>'
+   +'<div class="rc-card rc-f"><h4>미실시자 <small>'+M.length+'명</small></h4>'+(M.length?'<div class="fa-tb">'+M.slice(0,60).map(function(r){return '<div class="fa-r" style="grid-template-columns:1fr auto"><span class="fa-n">'+dBadge(r.division_id)+' '+esc(r.name)+' <small style="color:#8A94A3">'+esc(r.team||'')+'</small><br><small style="color:#8A94A3">'+esc(r.courses||'')+'</small></span><span><em>'+(r.done_date?'보충완료':r.return_date?'복귀 '+esc(String(r.return_date).slice(5)):esc(r.reason||''))+'</em></span></div>';}).join('')+'</div>':'<div class="note">미실시자가 없어요.</div>')+'</div></div>';
+  return [list,side];
+}
+function enEduRptExcel(){ if(!window.XLSX) return; var wb=XLSX.utils.book_new(), ym=String(EN.from).slice(0,7);
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['사업부','구분','과목','기간','시간','대상','이수','이수율(%)','교육 팀수','회차','미이수 사유']].concat(enByDiv(EN.ec).map(function(r){return [divById(r.division_id).short,EK[r.kind]||r.kind,r.name,r.period_text,Number(r.hours),r.target,r.done,enRate(r.target,r.done),r.teams,r.sessions,r.reason];}))),'과목별 실적');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['사업부','사번','성명','팀','미실시 과목수','미실시 과목','사유','복귀예정','보충완료','비고']].concat(enByDiv(EN.em).map(function(r){return [divById(r.division_id).short,r.emp_no,r.name,r.team,r.miss_n,r.courses,r.reason,r.return_date,r.done_date,r.note];}))),'미실시자');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['일자','사업부','팀','구분','과목','장소','강사','대상','참석']].concat(enByDiv(EN.es).map(function(r){return [r.dt,divById(r.division_id).short,r.team,EK[r.kind]||r.kind,r.course,r.place,r.instructor,r.total,r.present];}))),'건별 회차');
+  try{XLSX.writeFile(wb,'그룹_교육실적_'+ym+'_'+EN.from+'~'+EN.to+'.xlsx');}catch(e){} }
+function enEduRptReport(){ var C=enByDiv(EN.ec), M=enByDiv(EN.em), S=enByDiv(EN.es), ym=String(EN.from).slice(0,7), by={};
+  EN.ec.forEach(function(r){var x=by[r.division_id]=by[r.division_id]||{t:0,d:0,n:0};x.t+=r.target;x.d+=r.done;x.n++;});
+  var tt=0,td=0; Object.keys(by).forEach(function(k){tt+=by[k].t;td+=by[k].d;});
+  var b='<h3>1. 사업부별 이수 현황 ('+esc(ym)+')</h3><table><tr><th>사업부<th>과목수<th>대상<th>이수<th>이수율</tr>'+divs.map(function(d){var x=by[d.id]||{t:0,d:0,n:0};return '<tr><td class="t">'+esc(d.short)+'<td>'+x.n+'<td>'+x.t+'<td>'+x.d+'<td>'+enRate(x.t,x.d)+'%</tr>';}).join('')+'<tr><td class="t">통합<td>'+EN.ec.length+'<td>'+tt+'<td>'+td+'<td>'+enRate(tt,td)+'%</tr></table>';
+  b+='<h3>2. 과목별 실적 ('+C.length+'과목)</h3><table><tr><th>사업부<th>구분<th>과목<th>대상<th>이수<th>이수율<th>미이수 사유</tr>'+(C.length?C.map(function(r){return '<tr><td>'+esc(divById(r.division_id).short)+'<td>'+esc(EK[r.kind]||r.kind)+'<td style="text-align:left">'+esc(r.name)+'<td>'+r.target+'<td>'+r.done+'<td>'+enRate(r.target,r.done)+'%<td style="text-align:left">'+esc(r.reason||'')+'</tr>';}).join(''):'<tr><td colspan="7">등록된 과목 없음</tr>')+'</table>';
+  b+='<h3>3. 미실시자 ('+M.length+'명)</h3><table><tr><th>사업부<th>팀<th>성명<th>미실시 과목<th>사유<th>보충</tr>'+(M.length?M.map(function(r){return '<tr><td>'+esc(divById(r.division_id).short)+'<td>'+esc(r.team||'')+'<td>'+esc(r.name)+'<td style="text-align:left">'+esc(r.courses||'')+'<td>'+esc(r.reason||'')+'<td>'+(r.done_date?'완료':r.return_date?'복귀 '+esc(String(r.return_date).slice(5)):'')+'</tr>';}).join(''):'<tr><td colspan="6">미실시자 없음</tr>')+'</table>';
+  b+='<h3>4. 건별 교육 회차 ('+EN.from+' ~ '+EN.to+', '+S.length+'건)</h3><table><tr><th>일자<th>사업부<th>팀<th>과목<th>참석</tr>'+(S.length?S.slice(0,400).map(function(r){return '<tr><td>'+esc(String(r.dt).slice(5))+'<td>'+esc(divById(r.division_id).short)+'<td>'+esc(r.team)+'<td style="text-align:left">'+esc(r.course)+'<td>'+r.present+'/'+r.total+'</tr>';}).join(''):'<tr><td colspan="5">교육 회차 없음</tr>')+'</table>';
+  repWin('환경미화운영그룹 교육 실적 보고서',ym+' · '+(EN.div==='ALL'?'통합':divById(EN.div).short),b); }
 function enBind(){
   var el=$('p-en');
   el.querySelectorAll('[data-ev]').forEach(function(b){b.onclick=function(){EN.view=b.dataset.ev;EN.open='';renderEn();};});
@@ -1386,11 +1416,11 @@ function enBind(){
   el.querySelectorAll('[data-ep]').forEach(function(b){b.onclick=function(){EN.per=b.dataset.ep;if(EN.per!=='custom'){loadEn();}else{var r=perRange('month');EN.from=r.from;EN.to=r.to;renderEn();}};});
   var f=$('enF'),t=$('enT'); if(f)f.onchange=function(){EN.from=f.value;loadEn();}; if(t)t.onchange=function(){EN.to=t.value;loadEn();};
 }
-function enExcelX(){ if(!window.XLSX) return; var wb=XLSX.utils.book_new(), er=enEdu(), nr=enNt();
+function enExcelX(){ if(EN.view==='edr') return enEduRptExcel(); if(!window.XLSX) return; var wb=XLSX.utils.book_new(), er=enEdu(), nr=enNt();
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['일자','사업부','팀','사번','성명','구분','비고']].concat(er.map(function(r){return [r.log_date,divById(r.division_id).short,r.team_no,r.emp_no,r.name,r.reason,r.note];}))),'교육·출장');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['등록일시','대상','제목','내용','작성자','팝업']].concat(nr.map(function(r){return [r.created_at,r.division_id?divById(r.division_id).short:'전체',r.title,r.content,r.author,r.popup?'Y':''];}))),'공지 이력');
   try{XLSX.writeFile(wb,'그룹_교육공지_'+EN.from+'~'+EN.to+'.xlsx');}catch(e){} }
-function enReportX(){ var er=enEdu(), nr=enNt(), by={}; er.forEach(function(r){var x=by[r.division_id]=by[r.division_id]||{e:0,t:0};if(r.reason==='교육')x.e++;else x.t++;});
+function enReportX(){ if(EN.view==='edr') return enEduRptReport(); var er=enEdu(), nr=enNt(), by={}; er.forEach(function(r){var x=by[r.division_id]=by[r.division_id]||{e:0,t:0};if(r.reason==='교육')x.e++;else x.t++;});
   var b='<h3>1. 사업부별 교육·출장 (연인원)</h3><table><tr><th>사업부<th>교육<th>출장<th>합계</tr>'+divs.map(function(d){var x=by[d.id]||{e:0,t:0};return '<tr><td class="t">'+esc(d.short)+'<td>'+x.e+'<td>'+x.t+'<td>'+(x.e+x.t)+'</tr>';}).join('')+'</table>';
   b+='<h3>2. 교육·출장 명단 ('+er.length+'건)</h3><table><tr><th>일자<th>사업부<th>팀<th>성명<th>구분<th>비고</tr>'+(er.length?er.slice(0,400).map(function(r){return '<tr><td>'+esc(String(r.log_date).slice(5))+'<td>'+esc(divById(r.division_id).short)+'<td>'+esc(r.team_no)+'<td>'+esc(r.name)+'<td>'+esc(r.reason)+'<td style="text-align:left">'+esc(r.note)+'</tr>';}).join(''):'<tr><td colspan="6">기록 없음</tr>')+'</table>';
   b+='<h3>3. 공지 이력 ('+nr.length+'건)</h3><table><tr><th>일시<th>대상<th>제목<th>작성자</tr>'+(nr.length?nr.slice(0,200).map(function(r){return '<tr><td>'+esc(String(r.created_at).slice(5,16))+'<td>'+esc(r.division_id?divById(r.division_id).short:'전체')+'<td style="text-align:left">'+esc(r.title)+'<td>'+esc(r.author)+'</tr>';}).join(''):'<tr><td colspan="4">공지 없음</tr>')+'</table>';

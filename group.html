@@ -2302,7 +2302,7 @@ function vhKindBar(list){
 }
 function vhByKind(list){return list.filter(function(v){return VH.kind==='all'||v.kind===VH.kind;});}
 /* ---- 사업부 차량 운행 이력·통계 (읽기 전용) ---- */
-function vhHdOf(id){var a=vhDivs().filter(function(d){return d.id===id;})[0];return a||{id:id,short:id,color:'#6B7280',soft:'#EEF0F4'};}
+function vhHdOf(id){var a=vhDivs().filter(function(d){return d.id===id;})[0];return a||{id:id,short:(id==='ALL'?'미배정':id),color:'#6B7280',soft:'#EEF0F4'};}
 function vhHistRows(){
   return (VH.hist||[]).filter(function(r){return (VH.hd==='all'||r.division_id===VH.hd)&&(VH.kind==='all'||r.kind===VH.kind);});
 }
@@ -3145,7 +3145,7 @@ function perRange(per,f,t){
 }
 function perChips(cur,attr){return [['today','오늘'],['week','이번 주'],['month','이번 달'],['prev','지난달'],['custom','기간 선택']].map(function(x){return '<i data-'+attr+'="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'">'+x[1]+'</i>';}).join('');}
 function perCustom(obj,id){return obj.per==='custom'?'<div class="rc-dt"><input type="date" id="'+id+'F" value="'+esc(obj.from)+'"> ~ <input type="date" id="'+id+'T" value="'+esc(obj.to)+'"></div>':'';}
-function divById(id){return divs.filter(function(d){return d.id===id;})[0]||{id:id,short:id,color:'#6B7280',soft:'#EEF0F4'};}
+function divById(id){return divs.filter(function(d){return d.id===id;})[0]||{id:id,short:(id==='ALL'?'미배정':id),color:'#6B7280',soft:'#EEF0F4'};}
 function dBadge(id){var d=divById(id);return '<span class="rc-bg" style="background:'+d.color+'">'+esc(d.short)+'</span>';}
 function dateFmt(t){return String(t||'').slice(5,16).replace('-','.');}
 function stCls(s){return /미조치|미확인|미처리|접수|대기/.test(s)?'no':(/완료|확인|처리|인계/.test(s)?'ok':'');}

@@ -454,7 +454,7 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 .rc-hero{background:linear-gradient(135deg,#27476B,#3F6B6B);border-radius:22px;color:#fff;padding:18px 20px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .rc-hero h2{margin:0;font-size:22px}.rc-hero small{opacity:.88;font-weight:700;font-size:13px}.rc-hb{display:flex;gap:7px;flex-wrap:wrap}
 .rc-hb span{padding:10px 15px;border-radius:12px;font-weight:900;font-size:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);cursor:pointer}.rc-hb span.w{background:#fff;color:#27476B;border-color:#fff}
-.rc-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px;align-items:center}.rc-chips i{font-style:normal;padding:8px 14px;border-radius:20px;background:#fff;border:1px solid var(--line);font-weight:800;font-size:14px;cursor:pointer}.rc-chips i.on{background:#27303d;color:#fff;border-color:#27303d}.rc-sp{flex:1}
+.rc-chips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding:3px;margin-bottom:9px;background:#E7ECF2;border-radius:14px;align-items:stretch}.rc-chips i{font-style:normal;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 2px;border-radius:11px;background:transparent;border:0;font-weight:800;font-size:14px;color:#46535F;cursor:pointer;line-height:1.2;word-break:keep-all}.rc-chips i.on{background:#27303d;color:#fff;box-shadow:0 1px 4px rgba(20,30,50,.25)}@media(min-width:900px){.rc-chips:not(:has(input)):not(:has(i:nth-child(6))){max-width:640px}}.rc-chips:has(input){display:flex;background:transparent;padding:0;gap:7px}.rc-chips:has(i:nth-child(6)){display:flex;flex-wrap:wrap;gap:6px;background:transparent;padding:0}.rc-chips:has(i:nth-child(6)) i{flex:0 0 auto;padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:20px}.rc-chips:has(i:nth-child(6)) i.on{background:#27303d;color:#fff;border-color:#27303d}.rc-sp{flex:1}
 .rc-dt{margin:-2px 0 11px}.rc-dt input{padding:8px;border:1px solid var(--line);border-radius:10px;font-size:14px}
 .rc-dl{margin-bottom:12px}.rc-g2tm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start;margin-bottom:12px}@media(max-width:1099px){.rc-g2tm{grid-template-columns:1fr 1fr}}@media(max-width:760px){.rc-g2tm{grid-template-columns:1fr}}.rc-tx .rc-t th,.rc-tx .rc-t td{padding:7px 6px;min-width:42px}.rc-tx .rc-t th:first-child,.rc-tx .rc-t td:first-child{position:sticky;left:0;background:#fff;z-index:1;text-align:left;font-weight:800;min-width:58px}.rc-tx .rc-t th:first-child{background:#EEF2F7}.rc-tx .rc-t tr.rc-sum td:first-child{background:#F1F4F8}.rc-z{color:#C3CAD3}.rc-tx .rc-t td:nth-child(2),.rc-tx .rc-t th:nth-child(2){background:#F7F9FC;font-weight:900;min-width:52px}.rc-dl .rc-t th,.rc-dl .rc-t td{padding:6px 5px}.rc-trend{display:flex;align-items:flex-end;gap:3px;height:112px;margin:2px 0 4px}.rc-trend>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.rc-tb{width:100%;max-width:18px;flex:1;display:flex;flex-direction:column-reverse;justify-content:flex-start;border-radius:4px 4px 0 0;overflow:hidden}.rc-tb i{display:block;width:100%}.rc-trend small{font-size:9.5px;color:var(--mut);margin-top:3px}.rc-lg{display:flex;gap:12px;align-items:center;font-size:12px;font-weight:700;margin:0 0 10px}.rc-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}.rc-lg em{margin-left:auto;font-style:normal;color:var(--mut);font-weight:600}.rc-sum td{background:#F1F4F8;font-weight:900}
 .rc-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;margin-bottom:12px}.rc-col{display:flex;flex-direction:column;gap:12px}
@@ -667,6 +667,8 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Gen29p8bEbT5FwoQzgJnxg_tduW0wMZ';
     <button data-t="es" role="tab" style="display:none">근태 통계</button>
     <button data-t="qt" role="tab" style="display:none">정원·배치확정</button>
     <button data-t="wl" role="tab" style="display:none">작업일지·이동예약</button>
+    <button data-t="rv" role="tab" style="display:none">예약·인사 현황</button>
+    <button data-t="wv" role="tab" style="display:none">폐기물·운행일지</button>
     <button data-t="pk" role="tab">주차 현황</button>
     <button data-t="dc" role="tab">출국장 혼잡도</button>
     <button data-t="tr" role="tab">교통정보</button>
@@ -713,6 +715,8 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Gen29p8bEbT5FwoQzgJnxg_tduW0wMZ';
   <section class="pane" id="p-es"></section>
   <section class="pane" id="p-qt"></section>
   <section class="pane" id="p-wl"></section>
+  <section class="pane" id="p-rv"></section>
+  <section class="pane" id="p-wv"></section>
   <section class="pane" id="p-mn"></section>
 </div>
 
@@ -912,12 +916,12 @@ var AT_GRP={id:'ALL',short:'그룹',name:'그룹 소속 관리자',color:'#6B728
 function admCanUse(){return state.role==='master'||state.role==='admin';}
 /* 기능 권한: 직급 기본값 + 개인 지정 (최고관리자가 관리 탭에서 지정) */
 var FEATS=[['now','현황판'],['div','사업부'],['at','근태'],['sp','특별근무'],['sc','일정'],['lb','자료실'],['stat','통계'],['vh','차량'],['fc','청결예보'],['px','여객'],['hr','인사·파견'],['ab','비정상상황'],['rep','리포트'],['sum','종합'],['rec','내역'],['ins','현장점검'],['wh','창고'],['en','교육·공지']];
-function featOk(k){ if(k==='mn'||k==='oh'||k==='aw'||k==='fi'||k==='es'||k==='qt'||k==='wl') return state.role==='master'; if((k==='sum'||k==='rec'||k==='ins'||k==='wh'||k==='en'||k==='ab'||k==='hr'||k==='pk'||k==='dc'||k==='tr'||k==='fa'||k==='eq'||k==='sv')&&(state.role==='master'||state.role==='group_viewer')) return true; return !state.feats||state.feats.indexOf(k)>=0; }
+function featOk(k){ if(k==='mn'||k==='oh'||k==='aw'||k==='fi'||k==='es'||k==='qt'||k==='wl'||k==='rv') return state.role==='master'; if((k==='sum'||k==='rec'||k==='ins'||k==='wh'||k==='en'||k==='ab'||k==='hr'||k==='pk'||k==='dc'||k==='tr'||k==='fa'||k==='eq'||k==='sv'||k==='wv')&&(state.role==='master'||state.role==='group_viewer')) return true; return !state.feats||state.feats.indexOf(k)>=0; }
 function applyFeats(){
   document.querySelectorAll('.tabs button').forEach(function(b){ var k=b.dataset.t; if(k==='adm') return; b.style.display=featOk(k)?'':'none'; });
   if(!featOk(state.tab)){ var f=FEATS.filter(function(x){return featOk(x[0]);})[0]; state.tab=f?f[0]:'now'; }
   document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===state.tab); });
-  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','es','qt','wl','adm'].forEach(function(k){ var e=$('p-'+k); if(e) e.classList.toggle('on',k===state.tab); });
+  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','es','qt','wl','rv','wv','adm'].forEach(function(k){ var e=$('p-'+k); if(e) e.classList.toggle('on',k===state.tab); });
 }
 function atCanEdit(){return state.role==='master'||(state.role==='admin'&&state.myDiv==='ALL');}
 function atIsGroupMe(){return state.role!=='group_viewer'&&state.role!=='group_staff'&&(state.myDiv==='ALL'||state.role==='master');}
@@ -3566,6 +3570,119 @@ function wlgPrint(){
   var w=window.open('','_blank');if(!w){alert('팝업이 차단되었어요. 팝업을 허용해 주세요.');return;}w.document.write(h);w.document.close();
 }
 window.wlgDiv=wlgDiv;window.wlgSet=wlgSet;window.wlgXlsx=wlgXlsx;window.wlgPrint=wlgPrint;
+/* ---------- 예약·인사 현황 (이동·퇴사·휴무계획 예약 + 인사발령 통계 · 최고관리자 전용) ---------- */
+var RVG={from:'',to:'',div:'ALL',kind:'ALL',data:null};
+var RV_ST={pending:'예약',done:'적용',canceled:'취소',skipped:'건너뜀'};
+var RV_STC={pending:'#B45F06',done:'#1A7F37',canceled:'#8A8F98',skipped:'#8A8F98'};
+function loadRv(){
+  $('p-rv').innerHTML='<div class="card empty">불러오는 중…</div>';
+  return rpc('group_resv_status',{p_from:RVG.from||null,p_to:RVG.to||null}).then(function(r){
+    if(!r||r.ok===false){$('p-rv').innerHTML='<div class="card empty">'+esc((r&&r.error)||'불러오지 못했어요')+'<br><small>SQL 82·83번을 실행했는지 확인해 주세요.</small></div>';return;}
+    RVG.data=r;if(!RVG.from){RVG.from=String(r.from).slice(0,10);RVG.to=String(r.to).slice(0,10);}renderRv();
+  }).catch(function(){$('p-rv').innerHTML='<div class="card empty">불러오지 못했어요<br><small>SQL 82·83번을 실행했는지 확인해 주세요.</small></div>';});
+}
+function rvList(){return RVG.div==='ALL'?divs:divs.filter(function(d){return d.id===RVG.div;});}
+function rvRows(d){return (RVG.data.rows||[]).filter(function(x){return x.division_id===d&&(RVG.kind==='ALL'||x.kind===RVG.kind);}).sort(function(a,b){return (a.status==='pending'?0:1)-(b.status==='pending'?0:1)||String(a.date).localeCompare(String(b.date));});}
+function rvHr(d){return (RVG.data.hr||[]).filter(function(x){return x.division_id===d;})[0]||{};}
+function renderRv(){
+  var el=$('p-rv'),D=RVG.data;if(!D)return;
+  var chips='<div class="chips"><button type="button" class="'+(RVG.div==='ALL'?'on':'')+'" onclick="rvDiv(\'ALL\')">통합</button>'+divs.map(function(d){return '<button type="button" class="'+(d.id===RVG.div?'on':'')+'" onclick="rvDiv(\''+d.id+'\')">'+esc(d.short||d.name)+'</button>';}).join('')+'</div>';
+  var kinds=['ALL','이동','퇴사','휴무계획'];
+  var kc='<div class="chips">'+kinds.map(function(k){return '<button type="button" class="'+(RVG.kind===k?'on':'')+'" onclick="rvKind(\''+k+'\')">'+(k==='ALL'?'전체 예약':k)+'</button>';}).join('')+'</div>';
+  var bar='<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="date" value="'+RVG.from+'" onchange="rvSet(\'from\',this.value)" style="padding:9px;border:1px solid var(--line);border-radius:10px;font-weight:700"><span>~</span><input type="date" value="'+RVG.to+'" onchange="rvSet(\'to\',this.value)" style="padding:9px;border:1px solid var(--line);border-radius:10px;font-weight:700">'
+    +'<button type="button" onclick="rvXlsx()" style="padding:10px 14px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:800">엑셀 다운로드</button>'
+    +'<button type="button" onclick="rvPrint()" style="padding:10px 14px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font-weight:800">A4 가로 보고서(PDF)</button></div>'
+    +'<div style="font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5">사업부 앱 「인사발령」「휴무계획」에서 등록한 이동·퇴사·휴무계획 예약입니다. 대기 중인 예약은 기간과 관계없이 모두 보이고, 적용·취소분은 위 기간만 보여줍니다. 예약은 적용일 다음 날 00:00에 자동 반영됩니다.</div></div>';
+  var cards=rvList().map(function(d){
+    var rows=rvRows(d.id),h=rvHr(d.id),cnt={};(RVG.data.rows||[]).forEach(function(x){if(x.division_id===d.id&&x.status==='pending')cnt[x.kind]=(cnt[x.kind]||0)+1;});
+    var pc=['이동','퇴사','휴무계획'].map(function(k){return '<span style="display:inline-block;margin:3px 6px 3px 0;padding:5px 10px;border-radius:14px;background:'+((cnt[k]||0)>0?'#FFF3E0':'#EEF3FB')+';font-size:13px;font-weight:800">'+k+' 대기 '+(cnt[k]||0)+'</span>';}).join('');
+    var tb=rows.length?rows.map(function(x){return '<div style="display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;align-items:baseline"><b style="min-width:58px">'+esc(String(x.date).slice(5))+'</b><span style="min-width:52px;font-weight:800;color:var(--mut)">'+esc(x.kind)+'</span><span style="flex:1;min-width:0">'+esc(x.name||'')+(x.emp_no?' <small style="color:var(--mut)">'+esc(x.emp_no)+'</small>':'')+'<br><small style="color:var(--mut)">'+esc(x.detail||'')+'</small></span><b style="color:'+(RV_STC[x.status]||'#555')+'">'+esc(RV_ST[x.status]||x.status)+'</b></div>';}).join(''):'<div class="empty" style="padding:10px 0;font-size:13px">해당 예약이 없어요</div>';
+    var kg='<div class="kg" style="margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr))">'+kcell('발령 건수',n0(h.orders),'건')+kcell('대상 인원',n0(h.people),'명')+kcell('검수 필요',n0(h.chk),'건',(h.chk>0?'wn':''))+kcell('중복 의심',n0(h.dup_orders),'건',(h.dup_orders>0?'dg':''))+kcell('최초 입사 등록',n0(h.first_hire),'명')+kcell('자동 정리 백업',n0(h.backup),'건')+'</div>';
+    return '<div class="card"><h3><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+d.color+';margin-right:6px"></i>'+esc(d.name)+'</span></h3>'
+      +'<div style="font-weight:800;font-size:13px;margin:4px 0">인사발령 현황</div>'+kg
+      +'<div style="font-weight:800;font-size:13px;margin:14px 0 4px">예약 현황</div>'+pc+'<div style="margin-top:6px">'+tb+'</div></div>';
+  }).join('');
+  el.innerHTML=chips+kc+bar+cards;
+}
+function rvDiv(d){RVG.div=d;renderRv();}
+function rvKind(k){RVG.kind=k;renderRv();}
+function rvSet(k,v){if(!v)return;RVG[k]=v;if(RVG.from>RVG.to){var t=RVG.from;RVG.from=RVG.to;RVG.to=t;}loadRv();}
+function rvXlsx(){
+  if(!window.XLSX||!RVG.data)return;var A=[['예약·인사 현황',RVG.from+' ~ '+RVG.to],[],['사업부','발령 건수','대상 인원','검수 필요','중복 의심','최초 입사 등록','자동 정리 백업']];
+  rvList().forEach(function(d){var h=rvHr(d.id);A.push([d.name,h.orders||0,h.people||0,h.chk||0,h.dup_orders||0,h.first_hire||0,h.backup||0]);});
+  A.push([],['사업부','구분','적용일','이름','사번','내용','상태']);
+  rvList().forEach(function(d){rvRows(d.id).forEach(function(x){A.push([d.name,x.kind,String(x.date).slice(0,10),x.name||'',x.emp_no||'',x.detail||'',RV_ST[x.status]||x.status]);});});
+  var ws=XLSX.utils.aoa_to_sheet(A);ws['!cols']=[{wch:18},{wch:10},{wch:12},{wch:12},{wch:12},{wch:30},{wch:10}];var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'예약·인사');
+  try{XLSX.writeFile(wb,'예약_인사현황_'+RVG.from+'_'+RVG.to+'.xlsx');}catch(e){}
+}
+function rvPrint(){
+  if(!RVG.data)return;var L=rvList();
+  var h='<html><head><meta charset="utf-8"><title>예약·인사 현황</title><style>@page{size:A4 landscape;margin:12mm}body{font-family:sans-serif;color:#111}h1{font-size:20px;margin:0 0 4px}small{color:#555}.g{display:grid;grid-template-columns:repeat('+Math.max(1,L.length)+',1fr);gap:14px;margin-top:10px}h2{font-size:15px;margin:0 0 6px;border-bottom:2px solid #111;padding-bottom:3px}table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:10px}th,td{border:1px solid #bbb;padding:3px 5px;text-align:left}th{background:#eee}</style></head><body><h1>예약·인사 현황</h1><small>'+esc(RVG.from)+' ~ '+esc(RVG.to)+'</small><div class="g">'
+   +L.map(function(d){var x=rvHr(d.id);var rs=rvRows(d.id).map(function(r){return '<tr><td>'+esc(String(r.date).slice(5))+'</td><td>'+esc(r.kind)+'</td><td>'+esc(r.name||'')+'</td><td>'+esc(RV_ST[r.status]||r.status)+'</td></tr>';}).join('')||'<tr><td colspan="4">없음</td></tr>';
+     return '<div><h2>'+esc(d.name)+'</h2><table><tr><th>발령</th><th>인원</th><th>검수</th><th>중복</th></tr><tr><td>'+(x.orders||0)+'</td><td>'+(x.people||0)+'</td><td>'+(x.chk||0)+'</td><td>'+(x.dup_orders||0)+'</td></tr></table><table><tr><th>적용일</th><th>구분</th><th>이름</th><th>상태</th></tr>'+rs+'</table></div>';}).join('')
+   +'</div><script>window.onload=function(){window.print();}<\/script></body></html>';
+  var w=window.open('','_blank');if(!w){alert('팝업이 차단되었어요. 팝업을 허용해 주세요.');return;}w.document.write(h);w.document.close();
+}
+window.rvDiv=rvDiv;window.rvKind=rvKind;window.rvSet=rvSet;window.rvXlsx=rvXlsx;window.rvPrint=rvPrint;
+
+/* ---------- 폐기물·운행일지 (사업부 앱 「공사업무용차량」 입력분 취합) ---------- */
+var WVG={from:'',to:'',div:'ALL',data:null};
+function loadWv(){
+  if(!WVG.to){var t=today();WVG.to=ymd(t.y,t.m,t.d);WVG.from=ymd(t.y,t.m,1);}
+  $('p-wv').innerHTML='<div class="card empty">불러오는 중…</div>';
+  return rpc('group_waste_status',{p_from:WVG.from,p_to:WVG.to}).then(function(r){
+    if(!r||r.ok===false){$('p-wv').innerHTML='<div class="card empty">'+esc((r&&r.error)||'불러오지 못했어요')+'<br><small>SQL 82·83번을 실행했는지 확인해 주세요.</small></div>';return;}
+    WVG.data=r;renderWv();
+  }).catch(function(){$('p-wv').innerHTML='<div class="card empty">불러오지 못했어요<br><small>SQL 82·83번을 실행했는지 확인해 주세요.</small></div>';});
+}
+function wvgList(){return WVG.div==='ALL'?divs:divs.filter(function(d){return d.id===WVG.div;});}
+function wvgOf(key,d){return (WVG.data[key]||[]).filter(function(x){return x.division_id===d;});}
+function wvgSum(d){var v=wvgOf('veh',d),s={trips:0,km:0,fuel:0,kg:0,wash:0};v.forEach(function(x){s.trips+=x.trips;s.km+=Number(x.km);s.fuel+=Number(x.fuel);s.kg+=Number(x.kg);s.wash+=x.wash;});return s;}
+function renderWv(){
+  var el=$('p-wv'),D=WVG.data;if(!D)return;
+  var chips='<div class="chips"><button type="button" class="'+(WVG.div==='ALL'?'on':'')+'" onclick="wvgDiv(\'ALL\')">통합</button>'+divs.map(function(d){return '<button type="button" class="'+(d.id===WVG.div?'on':'')+'" onclick="wvgDiv(\''+d.id+'\')">'+esc(d.short||d.name)+'</button>';}).join('')+'</div>';
+  var bar='<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="date" value="'+WVG.from+'" onchange="wvgSet(\'from\',this.value)" style="padding:9px;border:1px solid var(--line);border-radius:10px;font-weight:700"><span>~</span><input type="date" value="'+WVG.to+'" onchange="wvgSet(\'to\',this.value)" style="padding:9px;border:1px solid var(--line);border-radius:10px;font-weight:700">'
+    +'<button type="button" onclick="wvgXlsx()" style="padding:10px 14px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:800">엑셀 다운로드</button>'
+    +'<button type="button" onclick="wvgPrint()" style="padding:10px 14px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font-weight:800">A4 가로 보고서(PDF)</button></div>'
+    +'<div style="font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5">사업부 앱 「공사업무용차량 운행일지」에 입력된 운행·주유·폐기물 반출을 기간 합산으로 보여줍니다. 배출 확정은 팀장이 일자별로 확정한 건입니다.</div></div>';
+  var tot={trips:0,km:0,fuel:0,kg:0};wvgList().forEach(function(d){var s=wvgSum(d.id);tot.trips+=s.trips;tot.km+=s.km;tot.fuel+=s.fuel;tot.kg+=s.kg;});
+  var hero='<div class="card"><h3><span>'+(WVG.div==='ALL'?'전체 사업부 합계':'합계')+'</span></h3><div class="kg" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+kcell('운행',n0(tot.trips),'회')+kcell('주행',n0(tot.km),'km')+kcell('주유',n0(tot.fuel),'L')+kcell('폐기물',n0(tot.kg),'kg')+'</div></div>';
+  var cards=wvgList().map(function(d){
+    var s=wvgSum(d.id),vh=wvgOf('veh',d.id),it=wvgOf('items',d.id),cf=wvgOf('confirm',d.id);
+    var ch=it.length?it.map(function(x){return '<span style="display:inline-block;margin:3px 6px 3px 0;padding:5px 10px;border-radius:14px;background:#E6F6F3;font-size:13px;font-weight:800">'+esc(x.k)+' '+n0(x.kg)+'kg</span>';}).join(''):'<span class="empty" style="font-size:13px">폐기물 반출 기록이 없어요</span>';
+    var vt=vh.length?'<table style="width:100%;border-collapse:collapse;font-size:13.5px"><thead><tr style="color:var(--mut);font-size:12px"><th style="text-align:left">차량</th><th style="text-align:right">운행</th><th style="text-align:right">주행 km</th><th style="text-align:right">주유 L</th><th style="text-align:right">폐기물 kg</th></tr></thead><tbody>'+vh.map(function(x){return '<tr style="border-top:1px solid var(--line)"><td style="font-weight:800">'+esc(x.vehicle)+'</td><td style="text-align:right">'+x.trips+'</td><td style="text-align:right">'+n0(x.km)+'</td><td style="text-align:right">'+n0(x.fuel)+'</td><td style="text-align:right">'+n0(x.kg)+'</td></tr>';}).join('')+'</tbody></table>':'<div class="empty" style="padding:10px 0;font-size:13px">운행 기록이 없어요</div>';
+    var cl=cf.length?cf.slice(-8).reverse().map(function(x){return '<div style="display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px"><b style="min-width:58px">'+esc(String(x.date).slice(5))+'</b><span style="flex:1">'+esc(x.by||'')+(x.team?' · '+esc(x.team):'')+'</span><b>'+n0(x.total_kg)+'kg</b></div>';}).join(''):'<div class="empty" style="padding:8px 0;font-size:13px">확정한 날이 없어요</div>';
+    return '<div class="card"><h3><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+d.color+';margin-right:6px"></i>'+esc(d.name)+'</span></h3>'
+      +'<div class="kg" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+kcell('운행',n0(s.trips),'회')+kcell('주행',n0(s.km),'km')+kcell('주유',n0(s.fuel),'L')+kcell('폐기물',n0(s.kg),'kg')+'</div>'
+      +'<div style="font-weight:800;font-size:13px;margin:14px 0 4px">품목별 폐기물</div>'+ch
+      +'<div style="font-weight:800;font-size:13px;margin:14px 0 4px">차량별</div>'+vt
+      +'<div style="font-weight:800;font-size:13px;margin:14px 0 4px">일자별 배출 확정 <small style="color:var(--mut)">최근 8일</small></div>'+cl+'</div>';
+  }).join('');
+  el.innerHTML=chips+bar+hero+cards;
+}
+function wvgDiv(d){WVG.div=d;renderWv();}
+function wvgSet(k,v){if(!v)return;WVG[k]=v;if(WVG.from>WVG.to){var t=WVG.from;WVG.from=WVG.to;WVG.to=t;}loadWv();}
+function wvgXlsx(){
+  if(!window.XLSX||!WVG.data)return;var A=[['폐기물·운행일지',WVG.from+' ~ '+WVG.to],[],['사업부','차량','운행(회)','주행(km)','주유(L)','폐기물(kg)','세차']];
+  wvgList().forEach(function(d){wvgOf('veh',d.id).forEach(function(x){A.push([d.name,x.vehicle,x.trips,Number(x.km),Number(x.fuel),Number(x.kg),x.wash]);});});
+  A.push([],['사업부','품목','폐기물(kg)']);wvgList().forEach(function(d){wvgOf('items',d.id).forEach(function(x){A.push([d.name,x.k,Number(x.kg)]);});});
+  A.push([],['사업부','일자','운행(회)','폐기물(kg)']);wvgList().forEach(function(d){wvgOf('daily',d.id).forEach(function(x){A.push([d.name,x.date,x.trips,Number(x.kg)]);});});
+  A.push([],['사업부','배출 확정일','확정 합계(kg)','확정자','팀']);wvgList().forEach(function(d){wvgOf('confirm',d.id).forEach(function(x){A.push([d.name,x.date,Number(x.total_kg),x.by||'',x.team||'']);});});
+  var ws=XLSX.utils.aoa_to_sheet(A);ws['!cols']=[{wch:18},{wch:14},{wch:12},{wch:12},{wch:12},{wch:12},{wch:8}];var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'폐기물·운행');
+  try{XLSX.writeFile(wb,'폐기물_운행일지_'+WVG.from+'_'+WVG.to+'.xlsx');}catch(e){}
+}
+function wvgPrint(){
+  if(!WVG.data)return;var L=wvgList();
+  var h='<html><head><meta charset="utf-8"><title>폐기물·운행일지</title><style>@page{size:A4 landscape;margin:12mm}body{font-family:sans-serif;color:#111}h1{font-size:20px;margin:0 0 4px}small{color:#555}.g{display:grid;grid-template-columns:repeat('+Math.max(1,L.length)+',1fr);gap:14px;margin-top:10px}h2{font-size:15px;margin:0 0 6px;border-bottom:2px solid #111;padding-bottom:3px}table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:10px}th,td{border:1px solid #bbb;padding:3px 5px;text-align:left}th{background:#eee}</style></head><body><h1>폐기물·운행일지</h1><small>'+esc(WVG.from)+' ~ '+esc(WVG.to)+'</small><div class="g">'
+   +L.map(function(d){var s=wvgSum(d.id);
+     var vt=wvgOf('veh',d.id).map(function(x){return '<tr><td>'+esc(x.vehicle)+'</td><td>'+x.trips+'</td><td>'+n0(x.km)+'</td><td>'+n0(x.fuel)+'</td><td>'+n0(x.kg)+'</td></tr>';}).join('')||'<tr><td colspan="5">없음</td></tr>';
+     var it=wvgOf('items',d.id).map(function(x){return '<tr><td>'+esc(x.k)+'</td><td>'+n0(x.kg)+'</td></tr>';}).join('')||'<tr><td colspan="2">없음</td></tr>';
+     return '<div><h2>'+esc(d.name)+'</h2><table><tr><th>운행</th><th>주행 km</th><th>주유 L</th><th>폐기물 kg</th></tr><tr><td>'+s.trips+'</td><td>'+n0(s.km)+'</td><td>'+n0(s.fuel)+'</td><td>'+n0(s.kg)+'</td></tr></table><table><tr><th>차량</th><th>운행</th><th>km</th><th>L</th><th>kg</th></tr>'+vt+'</table><table><tr><th>품목</th><th>kg</th></tr>'+it+'</table></div>';}).join('')
+   +'</div><script>window.onload=function(){window.print();}<\/script></body></html>';
+  var w=window.open('','_blank');if(!w){alert('팝업이 차단되었어요. 팝업을 허용해 주세요.');return;}w.document.write(h);w.document.close();
+}
+window.wvgDiv=wvgDiv;window.wvgSet=wvgSet;window.wvgXlsx=wvgXlsx;window.wvgPrint=wvgPrint;
+
 /* ---------- 비정상상황 (3개 사업장 합산 · 사업장 화면이 저장한 스냅샷) ---------- */
 var AB={date:'',rows:[]};
 function loadAb(){return rpc('group_abnormal',{p_date:AB.date||null}).then(function(r){AB.rows=r||[];renderAb(r);});}
@@ -4468,7 +4585,7 @@ document.addEventListener('click',function(e){
 
 function load(){
   stamp(); wxLoad();
-  var p = state.tab==='sum' ? loadSum() : state.tab==='rec' ? loadRec() : state.tab==='ins' ? loadIns() : state.tab==='wh' ? loadWh() : state.tab==='en' ? loadEn() : state.tab==='oh' ? loadOh() : state.tab==='aw' ? loadAg() : state.tab==='fi' ? loadFg() : state.tab==='es' ? loadEs() : state.tab==='qt' ? loadQt() : state.tab==='wl' ? loadWl() : state.tab==='pk' ? loadPk() : state.tab==='dc' ? loadDc() : state.tab==='fa' ? loadFa() : state.tab==='eq' ? loadEq() : state.tab==='tr' ? loadTr() : state.tab==='sv' ? loadSv() : state.tab==='mn' ? loadMn() : state.tab==='now' ? loadNow() : (state.tab==='div' ? loadDiv() : state.tab==='at' ? loadAt() : state.tab==='sp' ? loadSp() : state.tab==='sc' ? loadSc() : state.tab==='lb' ? loadLb() : state.tab==='vh' ? loadVh() : state.tab==='fc' ? loadFc() : state.tab==='px' ? loadPx() : state.tab==='ab' ? loadAb() : state.tab==='hr' ? loadHr() : state.tab==='adm' ? loadAdm() : (state.tab==='stat' ? loadStat() : loadRep()));
+  var p = state.tab==='sum' ? loadSum() : state.tab==='rec' ? loadRec() : state.tab==='ins' ? loadIns() : state.tab==='wh' ? loadWh() : state.tab==='en' ? loadEn() : state.tab==='oh' ? loadOh() : state.tab==='aw' ? loadAg() : state.tab==='fi' ? loadFg() : state.tab==='es' ? loadEs() : state.tab==='qt' ? loadQt() : state.tab==='wl' ? loadWl() : state.tab==='rv' ? loadRv() : state.tab==='wv' ? loadWv() : state.tab==='pk' ? loadPk() : state.tab==='dc' ? loadDc() : state.tab==='fa' ? loadFa() : state.tab==='eq' ? loadEq() : state.tab==='tr' ? loadTr() : state.tab==='sv' ? loadSv() : state.tab==='mn' ? loadMn() : state.tab==='now' ? loadNow() : (state.tab==='div' ? loadDiv() : state.tab==='at' ? loadAt() : state.tab==='sp' ? loadSp() : state.tab==='sc' ? loadSc() : state.tab==='lb' ? loadLb() : state.tab==='vh' ? loadVh() : state.tab==='fc' ? loadFc() : state.tab==='px' ? loadPx() : state.tab==='ab' ? loadAb() : state.tab==='hr' ? loadHr() : state.tab==='adm' ? loadAdm() : (state.tab==='stat' ? loadStat() : loadRep()));
   return p.catch(function(e){
     var msg=(e&&e.message)||'알 수 없는 오류';
     $('p-'+state.tab).innerHTML='<div class="card empty">데이터를 불러오지 못했어요.<br>'+esc(msg)+'<br>잠시 후 새로고침을 눌러 주세요.</div>';
@@ -4478,7 +4595,7 @@ function showTab(t){
   if(t!=='adm'&&!featOk(t)) return;
   state.tab=t;
   document.querySelectorAll('.tabs button').forEach(function(b){var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
-  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','es','qt','wl','pk','dc','tr','fa','eq','sv','mn','adm'].forEach(function(k){$('p-'+k).classList.toggle('on',k===t);});
+  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','es','qt','wl','rv','wv','pk','dc','tr','fa','eq','sv','mn','adm'].forEach(function(k){$('p-'+k).classList.toggle('on',k===t);});
   load();
 }
 
@@ -4538,7 +4655,7 @@ function loadSv(){
 
 
 /* ---------- 메뉴 권한 (최고관리자 전용 · 3개 사업부에 한 번에 적용) ---------- */
-var T1CFG_DEF={cache:{voc:5,lost:5,acc:5,quota:5,slothist:5},poll:{notif:30,mpfix:180,acct:30,dash:60,fc:180,beat:60},chat:false,num:{leader:false,manager:false,admin:false},pre:{stats:false},xteam:false,menu:{execdash:{on:true,roles:['admin','manager','leader']},forecast:{on:true,roles:['admin','manager','leader','acting_leader']},floorrpt:{on:true,roles:['admin','manager','leader'],am:true,pm:true},pax:{on:true,roles:['admin','manager','leader','acting_leader']},statsdash:{on:true,roles:['admin','manager','leader','acting_leader','group_leader','division_head','other']},mreport:{on:true,roles:['admin','manager','leader','acting_leader','group_leader','division_head','other']},park:{on:true,roles:[]},cong:{on:true,roles:[]},traffic:{on:true,roles:[]}}}; // menu=마스터가 정하는 메뉴 사용 여부·역할(기본값=기존 동작) / pre.stats=메인 진입 시 월간 통계 미리 조회(기본 끔, 마스터가 켬) / cache=분, poll=초 / num=숫자 직접 입력 허용(마스터 설정)
+var T1CFG_DEF={cache:{voc:5,lost:5,acc:5,quota:5,slothist:5},poll:{notif:30,mpfix:180,acct:30,dash:60,fc:180,beat:60},chat:false,num:{leader:false,manager:false,admin:false},pre:{stats:false},xteam:false,menu:{attstats:{on:true,roles:['admin']},quotatab:{on:true,roles:['admin']},fieldissue:{on:true,roles:[]},execdash:{on:true,roles:['admin','manager','leader']},forecast:{on:true,roles:['admin','manager','leader','acting_leader']},floorrpt:{on:true,roles:['admin','manager','leader'],am:true,pm:true},pax:{on:true,roles:['admin','manager','leader','acting_leader']},statsdash:{on:true,roles:['admin','manager','leader','acting_leader','group_leader','division_head','other']},mreport:{on:true,roles:['admin','manager','leader','acting_leader','group_leader','division_head','other']},park:{on:true,roles:[]},cong:{on:true,roles:[]},traffic:{on:true,roles:[]}}}; // menu=마스터가 정하는 메뉴 사용 여부·역할(기본값=기존 동작) / pre.stats=메인 진입 시 월간 통계 미리 조회(기본 끔, 마스터가 켬) / cache=분, poll=초 / num=숫자 직접 입력 허용(마스터 설정)
 var RC=null, MN_DIFF=false;
 var ALL_MENU_ITEMS=[{"key": "execdash", "icon": "👑", "title": "현황판"}, {"key": "statsdash", "icon": "📊", "title": "통계 대시보드"}, {"key": "forecast", "icon": "🌤️", "title": "T1청결예보"}, {"key": "pax", "icon": "✈️", "title": "항공 여객"}, {"key": "park", "icon": "🅿️", "title": "주차현황"}, {"key": "cong", "icon": "🛃", "title": "출국장 혼잡도"}, {"key": "traffic_rail", "icon": "🚆", "title": "공항철도"}, {"key": "traffic_bus", "icon": "🚌", "title": "공항버스"}, {"key": "traffic_shuttle", "icon": "🚐", "title": "공항셔틀"}, {"key": "mp", "icon": "👥", "title": "인력현황"}, {"key": "workschedule", "icon": "📅", "title": "휴무계획"}, {"key": "specialwork", "icon": "📌", "title": "특별근무"}, {"key": "worklog", "icon": "📝", "title": "현장작업일지"}, {"key": "ho", "icon": "🔄", "title": "인수인계"}, {"key": "jointwork", "icon": "🤝", "title": "공동작업"}, {"key": "voc", "icon": "📞", "title": "민원(서비스응대)"}, {"key": "lost", "icon": "🎒", "title": "습득물 관리"}, {"key": "accident", "icon": "🚑", "title": "안전사고"}, {"key": "kpi", "icon": "📊", "title": "과업평가지표"}, {"key": "veh", "icon": "🚗", "title": "차량운행기록"}, {"key": "workveh", "icon": "🚛", "title": "공사업무용차량 운행일지"}, {"key": "facility", "icon": "🏢", "title": "시설현황"}, {"key": "toilet", "icon": "🚻", "title": "화장실 관리"}, {"key": "shower", "icon": "🚿", "title": "샤워실 관리"}, {"key": "smoking", "icon": "🚬", "title": "흡연실 관리"}, {"key": "rest", "icon": "😴", "title": "휴게시설 관리"}, {"key": "storage", "icon": "📦", "title": "창고 관리"}, {"key": "baby", "icon": "👶", "title": "유아휴게실 관리"}, {"key": "office", "icon": "💻", "title": "사무실 관리"}, {"key": "inspect", "icon": "📝", "title": "현장점검"}, {"key": "waste", "icon": "♻️", "title": "폐기물 처리현황"}, {"key": "warehouse", "icon": "📦", "title": "창고 재고관리"}, {"key": "abnormal", "icon": "🚨", "title": "비정상상황"}, {"key": "equipment", "icon": "🔧", "title": "장비현황"}, {"key": "notice", "icon": "📢", "title": "공지사항"}, {"key": "chat", "icon": "📋", "title": "사규 열람"}, {"key": "iso9001", "icon": "📘", "title": "ISO9001"}, {"key": "news", "icon": "📰", "title": "회사소식"}, {"key": "safety", "icon": "⛑️", "title": "안전작업절차서"}, {"key": "manual", "icon": "📗", "title": "운영매뉴얼"}, {"key": "downloadcenter", "icon": "📥", "title": "전체 다운로드"}, {"key": "admin", "icon": "⚙️", "title": "관리자"}, {"key": "hr", "icon": "🗂️", "title": "인사발령 이력"}, {"key": "attstats", "icon": "📈", "title": "근태 통계"}, {"key": "fieldissue", "icon": "🚨", "title": "FIELD ISSUE"}, {"key": "awards", "icon": "🏅", "title": "포상관리"}, {"key": "eduRpt", "icon": "📋", "title": "교육 실적 보고서"}];
 function toast(m){var t=$('mnToast');if(!t){t=document.createElement('div');t.id='mnToast';t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1F2937;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;z-index:99999;max-width:88%;text-align:center';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2600);}
@@ -4619,7 +4736,7 @@ function rcRender(){
   var h='<div style="'+card+'"><div style="font-size:16px;font-weight:900;color:#1F2937">메뉴 권한 · 전 사업부 일괄 적용</div><div style="font-size:12.5px;color:#6B7280;margin:4px 0 0;line-height:1.5">여기서 정하고 저장하면 T1·T2·부대 사업부 앱에 모두 똑같이 적용됩니다. 사업부 앱 관리자 화면에서는 더 이상 설정하지 않습니다.'+(MN_DIFF?'<br><b style="color:#B45309">지금 사업부마다 설정이 서로 달랐습니다. 화면에는 첫 번째 사업부 값이 나오며, 저장하면 모두 이 화면 값으로 통일됩니다.</b>':'')+'</div></div>';
 h+=rcmHtml(card);
     h+='<div style="'+card+'"><div style="font-size:16px;font-weight:900;color:#1F2937">통계·현황 메뉴 사용 설정</div><div style="font-size:12.5px;color:#6B7280;margin:2px 0 4px;line-height:1.45">메뉴마다 사용 여부와 볼 수 있는 역할을 정합니다. 끄면 메뉴·즐겨찾기·직접 진입이 모두 막히고, 최고관리자는 항상 볼 수 있습니다.</div>';
-  RC_MENU.forEach(function(x){ var c=RC.menu[x[0]]; var chips=RC_ROLES.filter(function(r){ return !x[3]||x[3].indexOf(r[0])!==-1; }).map(function(r){ var on=c.roles.indexOf(r[0])!==-1; return '<span onclick="rcMenuRole(\''+x[0]+'\',\''+r[0]+'\')" style="display:inline-block;margin:4px 6px 0 0;padding:8px 11px;border-radius:10px;font-size:13.5px;font-weight:800;cursor:pointer;'+(on?'background:#0F766E;color:#fff':'background:#F3F4F6;color:#6B7280')+(c.on?'':';opacity:.45')+'">'+(on?'✓ ':'')+r[1]+'</span>'; }).join('');
+  RC_MENU.forEach(function(x){ var c=RC.menu[x[0]]||(RC.menu[x[0]]={on:true,roles:[]}); var chips=RC_ROLES.filter(function(r){ return !x[3]||x[3].indexOf(r[0])!==-1; }).map(function(r){ var on=c.roles.indexOf(r[0])!==-1; return '<span onclick="rcMenuRole(\''+x[0]+'\',\''+r[0]+'\')" style="display:inline-block;margin:4px 6px 0 0;padding:8px 11px;border-radius:10px;font-size:13.5px;font-weight:800;cursor:pointer;'+(on?'background:#0F766E;color:#fff':'background:#F3F4F6;color:#6B7280')+(c.on?'':';opacity:.45')+'">'+(on?'✓ ':'')+r[1]+'</span>'; }).join('');
     var _sub=''; if(x[0]==='floorrpt'&&c.on){ _sub='<div style="margin-top:12px;padding:10px;background:#F7F9FB;border-radius:10px"><div style="font-size:13px;font-weight:800;color:#374151">표시 시각</div><div style="font-size:12px;color:#6B7280">끈 시각은 팝업이 뜨지 않습니다 (기록은 계속 저장)</div><div style="font-size:14px;font-weight:800;margin-top:8px">08:20 리포트</div>'+rcSeg([true,false],c.am!==false,function(o){ return "rcFrSlot('am',"+o+")"; },function(o){ return o?'사용':'끔'; })+'<div style="font-size:14px;font-weight:800;margin-top:10px">14:00 리포트</div>'+rcSeg([true,false],c.pm!==false,function(o){ return "rcFrSlot('pm',"+o+")"; },function(o){ return o?'사용':'끔'; })+'</div>'; }
     h+=rcRow(x[1],x[2],rcSeg([true,false],!!c.on,function(o){ return "rcMenuOn('"+x[0]+"',"+o+")"; },function(o){ return o?'사용':'끔'; })+'<div style="margin-top:6px">'+chips+'</div>'+_sub); });
   h+='</div>';
@@ -4659,7 +4776,7 @@ window.__mn={rcmCell:rcmCell,rcmGroup:rcmGroup,rcmOpen:rcmOpen,rcmPreset:rcmPres
 
 /* ===== 하단 메뉴 + 더보기 ===== */
 var GNAV_MAIN=[['now','현황판','🏠'],['div','사업부','🏢'],['at','근태','🗓️'],['ab','비정상상황','🚨']];
-var GNAV_MORE=[['mn','메뉴 권한','🔐'],['sp','특별근무','⏰'],['sc','일정','📅'],['lb','자료실','📁'],['stat','통계','📈'],['vh','차량','🚗'],['fc','청결예보','🧹'],['px','여객','🛫'],['hr','인사·파견','👥'],['oh','인사발령','🗂️'],['aw','포상','🏅'],['fi','FIELD ISSUE','🚨'],['es','근태 통계','📈'],['qt','정원·배치확정','👥'],['wl','작업일지·이동예약','📒'],['rep','리포트','📝'],['pk','주차 현황','🅿️'],['dc','출국장 혼잡도','🛃'],['tr','교통정보','🚆'],['fa','시설 현황','🏢'],['eq','장비 현황','🔧'],['sv','이용 설문','🗳️'],['adm','관리','⚙️']];
+var GNAV_MORE=[['mn','메뉴 권한','🔐'],['sp','특별근무','⏰'],['sc','일정','📅'],['lb','자료실','📁'],['stat','통계','📈'],['vh','차량','🚗'],['fc','청결예보','🧹'],['px','여객','🛫'],['hr','인사·파견','👥'],['oh','인사발령','🗂️'],['aw','포상','🏅'],['fi','FIELD ISSUE','🚨'],['es','근태 통계','📈'],['qt','정원·배치확정','👥'],['wl','작업일지·이동예약','📒'],['rv','예약·인사 현황','🗓️'],['wv','폐기물·운행일지','🚛'],['rep','리포트','📝'],['pk','주차 현황','🅿️'],['dc','출국장 혼잡도','🛃'],['tr','교통정보','🚆'],['fa','시설 현황','🏢'],['eq','장비 현황','🔧'],['sv','이용 설문','🗳️'],['adm','관리','⚙️']];
 function gnavOk(k){ if(k==='adm'){var b=$('tabAdm');return !!b&&b.style.display!=='none';} return featOk(k); }
 function gnavDraw(){
   var box=document.querySelector('#gnav .in'); if(!box) return;
@@ -4670,7 +4787,7 @@ function gnavDraw(){
   box.innerHTML=h;
   box.querySelectorAll('button').forEach(function(b){b.onclick=function(){ if(b.dataset.g==='more') gmoreOpen(); else showTab(b.dataset.g); };});
 }
-var GSIDE=[['인력·근태',['now','div','at','sp','hr','oh','aw','fi','es','qt','wl']],['운영',['ab','vh','fc','px','pk','dc','tr','fa','eq','stat','rep']],['기타',['sc','lb','sv','mn','adm']]];
+var GSIDE=[['인력·근태',['now','div','at','sp','hr','oh','aw','fi','es','qt','wl','rv']],['운영',['ab','vh','wv','fc','px','pk','dc','tr','fa','eq','stat','rep']],['기타',['sc','lb','sv','mn','adm']]];
 function gsideDraw(){
   var box=$('gside'); if(!box) return;
   var all={}; GNAV_MAIN.concat(GNAV_MORE).forEach(function(x){all[x[0]]=x;});

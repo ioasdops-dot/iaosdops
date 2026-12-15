@@ -39551,7 +39551,7 @@ function deleteIsoById(btn){
   deleteIso(id, path);
 }
 async function deleteIso(id, path){
-  if(!me||(me.role!=='master'&&me.role!=='admin')){toast('⚠️ 최고관리자·관리자만 삭제할 수 있습니다');return;}
+  if(!me||me.role!=='master'){toast('⚠️ 최고관리자만 삭제할 수 있습니다');return;}
   if(!confirm('이 문서를 삭제하시겠습니까?')) return;
   try{
     var delUrl=SUPABASE_URL+'/storage/v1/object/iso9001/'+encodeURIComponent(path);
@@ -40085,7 +40085,7 @@ function deleteNewsById(btn){
   deleteNews(id, path);
 }
 async function deleteNews(id, path){
-  if(!me||(me.role!=='master'&&me.role!=='admin')){toast('⚠️ 최고관리자·관리자만 삭제할 수 있습니다');return;}
+  if(!me||me.role!=='master'){toast('⚠️ 최고관리자만 삭제할 수 있습니다');return;}
   if(!confirm('이 문서를 삭제하시겠습니까?')) return;
   try{
     var delUrl=SUPABASE_URL+'/storage/v1/object/companynews/'+path.split('/').map(encodeURIComponent).join('/');
@@ -40278,7 +40278,7 @@ function deleteSafetyById(btn){
   deleteSafety(id, path);
 }
 async function deleteSafety(id, path){
-  if(!me||(me.role!=='master'&&me.role!=='admin')){toast('⚠️ 최고관리자·관리자만 삭제할 수 있습니다');return;}
+  if(!me||me.role!=='master'){toast('⚠️ 최고관리자만 삭제할 수 있습니다');return;}
   if(!confirm('이 문서를 삭제하시겠습니까?')) return;
   try{
     var delUrl=SUPABASE_URL+'/storage/v1/object/safety-procedures/'+encodeURIComponent(path);
@@ -40650,7 +40650,7 @@ function deleteRiskById(btn){
   deleteRisk(id, path);
 }
 async function deleteRisk(id, path){
-  if(!me||(me.role!=='master'&&me.role!=='admin')){toast('⚠️ 최고관리자·관리자만 삭제할 수 있습니다');return;}
+  if(!me||me.role!=='master'){toast('⚠️ 최고관리자만 삭제할 수 있습니다');return;}
   if(!confirm('이 문서를 삭제하시겠습니까?')) return;
   try{
     var delUrl=SUPABASE_URL+'/storage/v1/object/riskassessment/'+path.split('/').map(encodeURIComponent).join('/');
@@ -41942,7 +41942,7 @@ function deleteRegById(btn){
 }
 async function deleteReg(id, path){
   if(me&&iaosRO()){toast('⚠️ 조회 전용 계정입니다');return;}
-    if(!me||(me.role!=='master'&&me.role!=='admin')){toast('⚠️ 최고관리자·관리자만 삭제할 수 있습니다');return;}
+    if(!me||me.role!=='master'){toast('⚠️ 최고관리자만 삭제할 수 있습니다');return;}
   if(!confirm('이 사규를 삭제하시겠습니까?')) return;
   try{
     var delUrl=SUPABASE_URL+'/storage/v1/object/regulations/'+path.split('/').map(encodeURIComponent).join('/');

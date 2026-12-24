@@ -557,6 +557,31 @@ html{overflow-x:hidden}
 .rp{position:relative;padding:8px 14px;border:1.5px solid var(--g2);border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;color:var(--g4);background:var(--g0)}
 .rp.on{border-color:var(--teal);background:var(--teal-bg);color:var(--teal2)}
 .rp.on-d{border-color:var(--danger);background:var(--danger-bg);color:var(--danger)}
+.jw-item-block{background:linear-gradient(180deg,#eef7f6,#f4f6f8)!important;border:1px solid #d5e8e6!important;border-radius:18px!important;padding:14px!important;box-shadow:0 2px 10px rgba(0,128,118,.08);counter-reset:jwsec}
+.jw-item-block > div:first-child > div:first-child{display:inline-block;background:linear-gradient(135deg,var(--navy),var(--teal2));color:#fff!important;font-size:12.5px!important;font-weight:800;padding:5px 13px;border-radius:20px;letter-spacing:.2px}
+.jw-item-block .fg{background:#fff;border:1px solid #e3ecea;border-left:4px solid var(--teal);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(15,23,42,.05)}
+.jw-item-block .fg:last-child{margin-bottom:0}
+.jw-item-block .jw-lbl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:11px}
+.jw-item-block .jw-lbl::before{counter-increment:jwsec;content:counter(jwsec);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;font-size:12px;font-weight:800;flex-shrink:0;box-shadow:0 2px 5px rgba(0,128,118,.3)}
+.jw-item-block .jw-lbl small{font-size:11.5px;font-weight:500;color:var(--g4)}
+.jw-item-block .rp{padding:8px 13px;font-size:13.5px;text-align:center;background:#f7f9fa;border:1.5px solid #e3e8ec;color:var(--g5);transition:all .15s}
+.jw-item-block .rp.on{background:linear-gradient(135deg,var(--teal),var(--teal2));border-color:var(--teal2);color:#fff;font-weight:800;box-shadow:0 3px 8px rgba(0,128,118,.28)}
+.jw-item-block .jw-cat{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.2}
+.jw-item-block .jw-cat i{font-style:normal;display:flex;line-height:0}
+.jw-item-block .jw-grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.jw-item-block .jw-grid2 .rp{border-radius:13px;padding:13px 8px;font-size:14.5px;font-weight:700}
+.jw-item-block .jw-grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.jw-item-block .jw-grid6 .rp{padding:9px 0;border-radius:11px;font-weight:700}
+input[type="date"].ri,input[type="time"].ri{min-height:calc(1.25em + 25px);line-height:1.25}
+input[type="date"]::-webkit-date-and-time-value{min-height:1.25em;text-align:left;display:block}
+.jw-item-block .ri{background:#f7f9fa;border:1.5px solid #e3e8ec;border-radius:12px}
+.jw-item-block .ri:focus{background:#fff;border-color:var(--teal)}
+.jw-item-block input[id$="_head"]{font-size:20px;font-weight:800;color:var(--navy);text-align:center}
+.jw-tp{border-top:2px dashed #cfe6e3;padding-top:12px;margin-bottom:12px}
+.jw-tph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.jw-tph .jw-xt{display:inline-flex;align-items:center;gap:6px;background:var(--teal-bg);color:var(--teal2);font-weight:800;font-size:14px;padding:6px 13px;border-radius:20px}
+.jw-tph .jw-xt svg{width:16px;height:16px}
+.jw-item-block .jw-link{display:inline-block;font-size:12px;color:var(--teal2);font-weight:700;cursor:pointer;margin-right:8px;padding:4px 10px;background:var(--teal-bg);border-radius:14px}
 .chip-quick{flex-shrink:0;padding:5px 11px;border:1.5px solid var(--g2);border-radius:16px;font-size:13px;font-weight:600;cursor:pointer;color:var(--g5);background:var(--g0);white-space:nowrap}
 .chip-quick.on{border-color:var(--teal);background:var(--teal-bg);color:var(--teal2);font-weight:700}
 .f-ta{width:100%;padding:10px 12px;border:1.5px solid var(--g2);border-radius:var(--r2);font-size:15px;font-family:var(--font);color:var(--g6);background:var(--g0);outline:none;resize:none;margin-top:8px;display:none}
@@ -818,6 +843,23 @@ html{overflow-x:hidden}
 .fiTag.u{background:#FBEDEB;color:#B0645D}
 .fiBody{font-size:16px;line-height:1.55;color:var(--g7);white-space:pre-wrap;word-break:break-word}
 .fiPhoto{margin-top:10px;max-width:100%;max-height:200px;border-radius:10px;border:1px solid var(--g2);cursor:zoom-in;display:block}
+.kxHeat{width:100%;border-collapse:separate;border-spacing:3px;font-size:14px;text-align:center}
+.kxHeat th{font-weight:800;color:var(--g6);white-space:nowrap}.kxHeat tr>th:first-child{text-align:left;font-size:14.5px;color:var(--g8)}
+.kxHeat td{border-radius:6px;padding:9px 4px;font-weight:800}.kxHeat td.kxSum{color:var(--navy);font-weight:900;background:none}.kxHeat td.kxTg{color:var(--g4);background:none;font-weight:700}
+.kxPill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800}.kxPill.ok{background:#e4f5ec;color:#1f8a5b}.kxPill.no{background:#fbe9e7;color:#c0504d}.kxPill.na{background:#f1f3f5;color:#9ca3af}
+.kxCells{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.kxCells>div{border-radius:7px;padding:5px 0;text-align:center;font-weight:800;font-size:14px}.kxCells small{display:block;font-size:10.5px;color:var(--g4);font-weight:600}
+.kxHeatCard{display:none}.kxBlks{display:block}
+@media(min-width:900px){.kxHeatCard{display:block}.kxBlks{display:none}}
+.kxPair{display:block}
+@media(min-width:900px){.kxPair{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:stretch;margin:0 13px 11px}.kxPair>.card{margin:0}}
+.fiSlots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.fiSlot{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:1px solid var(--g2);background:#fff}
+.fiSlot img{width:100%;height:100%;object-fit:cover;display:block}
+.fiSlot .x{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fiSlot.add{border:2px dashed var(--navy);background:var(--navy-bg);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:800;gap:4px;cursor:pointer}
+.fiSlot.add b{font-size:26px;line-height:1}
+.fiPhotos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.fiPhotos img{width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--g2);cursor:zoom-in;display:block}
 .fiFoot{margin-top:9px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--g4)}
 .fiFoot button{padding:5px 11px;border:1.5px solid var(--g2);border-radius:8px;background:#fff;color:var(--g6);font-size:13px;font-weight:700;cursor:pointer}
 .fiAuto{background:var(--g1);border-radius:12px;padding:11px 13px;margin-bottom:12px;font-size:14px;color:var(--g6);line-height:1.7}
@@ -852,9 +894,10 @@ html{overflow-x:hidden}
   .fiSide{display:block;position:sticky;top:12px}
   .fiMain>.fiNewBtn,.fiMain>.fiFilters{display:none}
   .fiList{grid-template-columns:minmax(0,1fr);gap:12px}
-  .fiCard{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:16px;padding:16px 18px}
+  .fiCard{display:grid;grid-template-columns:minmax(0,1fr) 310px;column-gap:16px;padding:16px 18px}
   .fiCard .fiTop,.fiCard .fiBody,.fiCard .fiRes,.fiCard .fiFoot{grid-column:1}
   .fiCard .fiPhoto{grid-column:2;grid-row:1/span 3;margin:0;max-height:170px;width:100%;object-fit:cover}
+  .fiCard .fiPhotos{grid-column:2;grid-row:1/span 3;margin:0;align-content:start}.fiCard .fiPhotos img{height:96px}
   .fiNewBtn{width:100%;padding:14px}
 }
 
@@ -939,16 +982,35 @@ document.addEventListener('DOMContentLoaded',function(){ homeOrderApply(); }); s
 // 숫자 직접 입력 허용 여부: 마스터는 항상, 조장·대리조장/팀장/어드민은 마스터가 켠 경우만
 // 메뉴 사용 가능 여부: master는 항상 허용 / 끄면 모두 차단 / 켜져 있으면 체크된 역할만 (역할 목록에 없는 계정은 'other')
 var MENU_ROLE_KNOWN=['admin','manager','leader','acting_leader','group_leader','division_head'];
-function menuAccess(key){ try{ if(typeof me==='undefined'||!me) return false; if(me.role==='master') return true; if(key==='admin'&&(me.signupAccess===true||me.hrAccess===true)) return true; if(key==='downloadcenter') return dlAnyAllowed(); var c=T1CFG.menu&&T1CFG.menu[key]; if(!c) return true; if(c.on===false) return false; var rk=MENU_ROLE_KEY(me.role); return c.roles.indexOf(rk)!==-1; }catch(e){ return true; } }
+function menuAccess(key){ try{ if(typeof me==='undefined'||!me) return false; if(rrole()==='master') return true; if(key==='admin'&&(me.signupAccess===true||me.hrAccess===true)) return true; if(key==='downloadcenter') return dlAnyAllowed(); var c=T1CFG.menu&&T1CFG.menu[key]; if(!c) return true; if(c.on===false) return false; var rk=MENU_ROLE_KEY(rrole()); if(rk==='other'&&(rrole()==='member'||rrole()==='work_vehicle'||rrole()==='vehicle_guest')){ var _rs=c.roles, _sp=(_rs.indexOf('member')!==-1||_rs.indexOf('work_vehicle')!==-1||_rs.indexOf('vehicle_guest')!==-1); return _sp?_rs.indexOf(rrole())!==-1:_rs.indexOf('other')!==-1; } return c.roles.indexOf(rk)!==-1; }catch(e){ return true; } }
 function MENU_ROLE_KEY(r){ return MENU_ROLE_KNOWN.indexOf(r)!==-1?r:'other'; }
+// ═══ 메뉴별 작성·수정·삭제·다운로드 권한 (2026-12-24) — 설정이 없으면 기존 규칙 그대로, 마스터는 항상 가능 ═══
+var ACT_ROLES=[['admin','Admin'],['manager','팀장'],['leader','조장'],['acting_leader','교육생'],['member','조별공용'],['work_vehicle','공사차량'],['vehicle_guest','게스트']];
+var ACT_KEYS=['write','edit','del','dl'];
+var ACT_NAMES={write:'작성',edit:'수정',del:'삭제',dl:'다운로드'};
+var ACT_DEF={
+  mp:{acts:['write','edit','del','dl'],legacy:{write:['admin','manager','leader','acting_leader'],edit:['admin','manager','leader','acting_leader'],del:['admin','manager','leader','acting_leader'],dl:['admin','manager','leader','acting_leader']}},
+  worklog:{acts:['write','edit','dl'],legacy:{write:['admin','manager','leader'],edit:['admin','manager','leader'],dl:['admin','manager','leader']}},
+  jointwork:{acts:['write','edit','del','dl'],legacy:{write:['leader','acting_leader','manager','admin'],edit:['manager','admin','leader','acting_leader'],del:['manager','admin','leader'],dl:['leader','acting_leader','manager','admin']}}
+};
+
+/* 2026-12-24 전 메뉴 작성·수정·삭제·다운로드 정의: x=기존 허용 계정 안에서만 켜고 끔(기존 권한 확대 없음) */
+(function(){var X={"workschedule":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"specialwork":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"attstats":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"],"dl":["admin"]}},"eduevent":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"fieldissue":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader"],"edit":["admin","manager","leader"],"del":["admin","manager","leader"],"dl":["admin","manager","leader"]}},"perf":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"],"dl":["admin"]}},"kpi":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"mtgmaterial":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"],"dl":["admin"]}},"voc":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"lost":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"accident":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"ho":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"veh":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader","vehicle_guest"],"edit":["admin","manager","leader","acting_leader","vehicle_guest"],"del":["admin","manager","leader","acting_leader","vehicle_guest"],"dl":["admin","manager","leader","acting_leader","vehicle_guest"]}},"workveh":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader","work_vehicle"],"edit":["admin","manager","leader","acting_leader","work_vehicle"],"del":["admin","manager","leader","acting_leader","work_vehicle"],"dl":["admin","manager","leader","acting_leader","work_vehicle"]}},"waste":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"facility":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"toilet":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"shower":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"smoking":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"rest":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"baby":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"office":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"storage":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"inspect":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"warehouse":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"equipment":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"],"dl":["admin","manager","leader","acting_leader"]}},"pax":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader"],"edit":["admin","manager","leader"],"del":["admin","manager","leader"],"dl":["admin","manager","leader"]}},"notice":{"acts":["write","edit","del"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"]}},"noticeconfirm":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"],"dl":["admin"]}},"news":{"acts":["write","edit","del"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"]}},"campaign":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager","leader"],"edit":["admin","manager","leader"],"del":["admin","manager","leader"],"dl":["admin","manager","leader"]}},"groupchat":{"acts":["write","edit","del"],"x":1,"legacy":{"write":["admin","manager","leader","acting_leader"],"edit":["admin","manager","leader","acting_leader"],"del":["admin","manager","leader","acting_leader"]}},"chat":{"acts":["write","edit","del"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"]}},"iso9001":{"acts":["write","edit","del"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"]}},"safety":{"acts":["write","edit","del"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"]}},"manual":{"acts":["write","edit","del"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"]}},"risk":{"acts":["write","edit","del"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"]}},"training":{"acts":["write","edit","del"],"x":1,"legacy":{"write":["admin"],"edit":["admin"],"del":["admin"]}},"admconfirm":{"acts":["write","edit","del","dl"],"x":1,"legacy":{"write":["admin","manager"],"edit":["admin","manager"],"del":["admin","manager"],"dl":["admin","manager"]}},"execdash":{"acts":["dl"],"x":1,"legacy":{"dl":["admin","manager","leader"]}},"statsdash":{"acts":["dl"],"x":1,"legacy":{"dl":["admin","manager","leader","acting_leader"]}},"mreport":{"acts":["dl"],"x":1,"legacy":{"dl":["admin","manager","leader","acting_leader"]}},"forecast":{"acts":["dl"],"x":1,"legacy":{"dl":["admin","manager","leader","acting_leader"]}},"park":{"acts":["dl"],"x":1,"legacy":{"dl":["admin","manager","leader","acting_leader"]}},"cong":{"acts":["dl"],"x":1,"legacy":{"dl":["admin","manager","leader","acting_leader"]}},"traffic":{"acts":["dl"],"x":1,"legacy":{"dl":["admin","manager","leader","acting_leader"]}},"hr":{"acts":["dl"],"x":1,"legacy":{"dl":["admin","manager"]}},"awards":{"acts":["dl"],"x":1,"legacy":{"dl":["admin","manager"]}},"eduRpt":{"acts":["dl"],"x":1,"legacy":{"dl":["admin","manager"]}}};Object.keys(X).forEach(function(k){ if(!ACT_DEF[k]) ACT_DEF[k]=X[k]; });})();
+var ACT_TABLE_MENU={"wf_leave":"workschedule","wf_off_period":"workschedule","wf_fixed_off":"workschedule","wf_holidays":"workschedule","wf_quarter_start":"workschedule","wf_leave_secret":"workschedule","wf_tm_codes":"workschedule","wf_special_assignments":"specialwork","wf_special_events":"specialwork","erp_leave":"attstats","edu_events":"eduevent","edu_schedules":"eduevent","field_issues":"fieldissue","performance_records":"perf","kpi_data":"kpi","kpi_targets":"kpi","weekly_meetings":"mtgmaterial","weekly_meeting_items":"mtgmaterial","monthly_strategy_items":"mtgmaterial","voc_data":"voc","lost_found":"lost","safety_accidents":"accident","industrial_accident":"accident","handover":"ho","vehicle_log":"veh","work_vehicle_log":"workveh","waste_data":"waste","waste_confirm":"waste","facility_data":"facility","facility_files":"facility","toilet_master":"toilet","shower_master":"shower","smoking_room_master":"smoking","smoking_check_data":"smoking","rest_facility_master":"rest","baby_room_master":"baby","office_master":"office","storage_room_master":"storage","inspection_data":"inspect","inspect_item_defs":"inspect","inspect_na":"inspect","inspect_stamps":"inspect","warehouse_daily":"warehouse","warehouse_item":"warehouse","warehouse_ledger":"warehouse","warehouse_master":"warehouse","warehouse_txn":"warehouse","equipment_data":"equipment","equipment_master":"equipment","equip_inspection_data":"equipment","equip_patterns":"equipment","fc_pax":"pax","fc_pax_month":"pax","notices":"notice","notice_confirm_docs":"noticeconfirm","companynews_posts":"news","companynews_files":"news","campaigns":"campaign","campaign_eligible":"campaign","campaign_finalists":"campaign","campaign_winners":"campaign","chat_messages":"groupchat","regulation_files":"chat","iso9001_files":"iso9001","iso_cert_types":"iso9001","safety_files":"safety","operation_manual_files":"manual","risk_assessment_files":"risk","training_material_files":"training","admin_confirm_docs":"admconfirm","admin_confirm_files":"admconfirm"};
+var ACT_SCREEN_MENU={traffic:'traffic',mreport:'mreport',statsdash:'statsdash',eduRpt:'eduRpt',hr:'hr',awards:'awards'};
+function actCopy(dst,src){ try{ if(!src||!src.act||typeof src.act!=='object') return; var o={}; ACT_KEYS.forEach(function(a){ if(Array.isArray(src.act[a])) o[a]=src.act[a].filter(function(x){ return ACT_ROLES.some(function(r){ return r[0]===x; }); }); }); if(Object.keys(o).length) dst.act=o; }catch(e){} }
+function actCfg(menu,act){ var c=T1CFG&&T1CFG.menu&&T1CFG.menu[menu]; var a=c&&c.act&&c.act[act]; return Array.isArray(a)?a:null; }
+function actOk(menu,act,legacy){ try{ if(typeof me==='undefined'||!me) return false; if(rrole()==='master') return true; if(!ACT_ROLES.some(function(r){ return r[0]===rrole(); })) return !!legacy; var a=actCfg(menu,act); if(!a) return !!legacy; if(a.indexOf(rrole())===-1) return false; var d=ACT_DEF[menu]; var L=(d&&d.legacy&&d.legacy[act])||[]; return L.indexOf(rrole())!==-1?!!legacy:true; }catch(e){ return !!legacy; } }
+
 // ★ 2026-11-02 전체 메뉴 권한: 마스터가 모든 메뉴를 역할별로 보이기/숨기기 (설정이 없는 메뉴는 기존처럼 전원 표시)
 var MP_ALIAS={traffic_rail:'traffic',traffic_bus:'traffic',traffic_shuttle:'traffic'};
 function mpOk(k){ return menuAccess(MP_ALIAS[k]||k); }
-function mpGoBlocked(n){ try{ if(typeof me==='undefined'||!me||me.role==='master'||typeof ALL_MENU_ITEMS==='undefined') return false; var it=ALL_MENU_ITEMS.find(function(x){ return x.key===n&&x.action==="go('"+n+"')"; }); return !!it&&!mpOk(n); }catch(e){ return false; } }
+function mpGoBlocked(n){ try{ if(typeof me==='undefined'||!me||me.role==='master'||typeof ALL_MENU_ITEMS==='undefined') return false; if(typeof PERM_XGO!=='undefined'&&PERM_XGO[n]&&!ALL_MENU_ITEMS.some(function(x){ return x.key===n; })) return !mpOk(PERM_XGO[n]); var it=ALL_MENU_ITEMS.find(function(x){ return x.key===n&&x.action==="go('"+n+"')"; }); return !!it&&!mpOk(n); }catch(e){ return false; } }
 function menuPermApply(){ try{
   if(typeof me==='undefined'||!me||typeof ALL_MENU_ITEMS==='undefined') return;
   var acts={}; ALL_MENU_ITEMS.forEach(function(it){ acts[String(it.action).replace(/"/g,"'")]=it.key; });
-  document.querySelectorAll('.menu-btn,.mh-tab-item').forEach(function(b){ var k=acts[(b.getAttribute('onclick')||'').replace(/"/g,"'")]; if(k) b.classList.toggle('mp-off',!mpOk(k)); });
+  document.querySelectorAll('.menu-btn,.mh-tab-item').forEach(function(b){ var k=acts[(b.getAttribute('onclick')||'').replace(/"/g,"'")]; if(!k&&typeof PERM_XT!=='undefined'&&b.classList.contains('menu-btn')){ var _x=PERM_XT[menuTitleOf(b)]; if(_x&&!_x.kind) k=_x.k; } if(k) b.classList.toggle('mp-off',!mpOk(k)); });
+  try{ if(me.role!=='master'){ document.querySelectorAll('.menu-btn,.mh-tab-item').forEach(function(b){ var k=acts[(b.getAttribute('onclick')||'').replace(/"/g,"'")]; if(!k&&typeof PERM_XT!=='undefined'){ var _x=PERM_XT[menuTitleOf(b)]; if(_x&&!_x.kind) k=_x.k; } if(k&&permGranted(k)){ b.classList.remove('mp-off'); b.style.display=''; var cat=b.closest&&b.closest('.menu-cat'); if(cat&&cat.id!=='menuCat_fav') cat.style.display=''; } }); } }catch(e){}
 }catch(e){} }
 // master 전용: 메뉴 카드 모서리에 사용 상태 뱃지(끔=빨강, 일부 역할만=주황) 표시. 전부 사용 중이면 표시 없음
 var MENU_BADGE_BTN={execdash:'execDashMenuBtn',forecast:'forecastMenuBtn',pax:'paxMenuBtn',statsdash:'statsDashMenuBtn',mreport:'mReportMenuBtn',park:'parkMenuBtn',cong:'congMenuBtn',traffic:'trafficMenuBtn',kpi:'kpiMenuBtn',waste:'wasteMenuBtn'};
@@ -973,7 +1035,7 @@ function menuBadgeApply(){ try{
     document.querySelectorAll('.menu-cat .menu-btn').forEach(function(b){ if(b.querySelector('.menu-state-badge')) return; var k=acts[(b.getAttribute('onclick')||'').replace(/"/g,"'")]; if(k) put(b,MP_ALIAS[k]||k); }); } }catch(e){}
 }catch(e){} }
 function canNumInput(){ var r=(typeof me!=='undefined'&&me)?me.role:''; if(r==='master') return true; if(r==='leader'||r==='acting_leader') return !!T1CFG.num.leader; if(r==='manager') return !!T1CFG.num.manager; if(r==='admin') return !!T1CFG.num.admin; return true; }
-function t1cfgApply(v){ try{ if(!v||typeof v!=='object') return; ['cache','poll'].forEach(function(g){ var o=v[g]; if(!o) return; Object.keys(T1CFG_DEF[g]).forEach(function(k){ var n=Number(o[k]); if(n>0&&isFinite(n)) T1CFG[g][k]=n; }); }); if(typeof v.chat==='boolean') T1CFG.chat=v.chat; if(v.num&&typeof v.num==='object'){ ['leader','manager','admin'].forEach(function(k){ if(typeof v.num[k]==='boolean') T1CFG.num[k]=v.num[k]; }); } if(v.pre&&typeof v.pre==='object'&&typeof v.pre.stats==='boolean') T1CFG.pre.stats=v.pre.stats; if(typeof v.xteam==='boolean') T1CFG.xteam=v.xteam; if(typeof v.ma==='boolean') T1CFG.ma=v.ma; if(v.menu&&typeof v.menu==='object'){ Object.keys(T1CFG.menu).forEach(function(k){ if(!T1CFG_DEF.menu[k]) delete T1CFG.menu[k]; }); Object.keys(v.menu).forEach(function(k){ var m=v.menu[k]; if(T1CFG_DEF.menu[k]||!/^[a-z0-9_]+$/.test(k)||!m||!Array.isArray(m.roles)) return; T1CFG.menu[k]={on:m.on!==false,roles:m.roles.filter(function(x){return typeof x==='string';})}; }); Object.keys(T1CFG_DEF.menu).forEach(function(k){ var m=v.menu[k]; if(!m||typeof m!=='object') return; if(typeof m.on==='boolean') T1CFG.menu[k].on=m.on; if(Array.isArray(m.roles)) T1CFG.menu[k].roles=m.roles.filter(function(x){return typeof x==='string';}); if(k==='floorrpt'){ if(typeof m.am==='boolean') T1CFG.menu[k].am=m.am; if(typeof m.pm==='boolean') T1CFG.menu[k].pm=m.pm; } }); } if(v.dl&&typeof v.dl==='object'){ if(!T1CFG.dl) T1CFG.dl=dlDefaults(); DL_ITEMS.forEach(function(it){ var a=v.dl[it[0]]; if(Array.isArray(a)) T1CFG.dl[it[0]]=a.filter(function(x){ return DL_ROLES.some(function(r){ return r[0]===x; }); }); }); } if(Array.isArray(v.homeOrder)) T1CFG.homeOrder=hoNorm(v.homeOrder); homeOrderApply(); CHAT_ENABLED=!!T1CFG.chat; try{ if(typeof menuBadgeApply==='function') menuBadgeApply(); }catch(e){} }catch(e){} }
+function t1cfgApply(v){ try{ if(!v||typeof v!=='object') return; ['cache','poll'].forEach(function(g){ var o=v[g]; if(!o) return; Object.keys(T1CFG_DEF[g]).forEach(function(k){ var n=Number(o[k]); if(n>0&&isFinite(n)) T1CFG[g][k]=n; }); }); if(typeof v.chat==='boolean') T1CFG.chat=v.chat; if(v.num&&typeof v.num==='object'){ ['leader','manager','admin'].forEach(function(k){ if(typeof v.num[k]==='boolean') T1CFG.num[k]=v.num[k]; }); } if(v.pre&&typeof v.pre==='object'&&typeof v.pre.stats==='boolean') T1CFG.pre.stats=v.pre.stats; if(typeof v.xteam==='boolean') T1CFG.xteam=v.xteam; if(typeof v.ma==='boolean') T1CFG.ma=v.ma; if(v.menu&&typeof v.menu==='object'){ Object.keys(T1CFG.menu).forEach(function(k){ if(!T1CFG_DEF.menu[k]) delete T1CFG.menu[k]; }); Object.keys(v.menu).forEach(function(k){ var m=v.menu[k]; if(T1CFG_DEF.menu[k]||!/^[a-z0-9_]+$/.test(k)||!m||!Array.isArray(m.roles)) return; T1CFG.menu[k]={on:m.on!==false,roles:m.roles.filter(function(x){return typeof x==='string';})}; actCopy(T1CFG.menu[k],m); }); Object.keys(T1CFG_DEF.menu).forEach(function(k){ var m=v.menu[k]; if(!m||typeof m!=='object') return; if(typeof m.on==='boolean') T1CFG.menu[k].on=m.on; if(Array.isArray(m.roles)) T1CFG.menu[k].roles=m.roles.filter(function(x){return typeof x==='string';}); actCopy(T1CFG.menu[k],m); if(k==='floorrpt'){ if(typeof m.am==='boolean') T1CFG.menu[k].am=m.am; if(typeof m.pm==='boolean') T1CFG.menu[k].pm=m.pm; } }); } if(v.dl&&typeof v.dl==='object'){ if(!T1CFG.dl) T1CFG.dl=dlDefaults(); DL_ITEMS.forEach(function(it){ var a=v.dl[it[0]]; if(Array.isArray(a)) T1CFG.dl[it[0]]=a.filter(function(x){ return DL_ROLES.some(function(r){ return r[0]===x; }); }); }); } if(Array.isArray(v.homeOrder)) T1CFG.homeOrder=hoNorm(v.homeOrder); homeOrderApply(); CHAT_ENABLED=!!T1CFG.chat; try{ if(typeof menuBadgeApply==='function') menuBadgeApply(); }catch(e){} }catch(e){} }
 try{ var _c0=localStorage.getItem('t1cfg'); if(_c0) t1cfgApply(JSON.parse(_c0)); }catch(e){}
 async function t1cfgLoad(){ try{ if(typeof me==='undefined'||!me) return; var r=await sb.from('app_settings').select('value').eq('key','refresh').limit(1); if(r&&!r.error&&r.data&&r.data[0]&&r.data[0].value){ t1cfgApply(r.data[0].value); try{ localStorage.setItem('t1cfg',JSON.stringify(r.data[0].value)); }catch(e){} try{ if(typeof MPC!=='undefined'&&MPC&&MPC.k) mpcRender(); }catch(e){} } }catch(e){} }
 function t1Every(key,defSec,fn){ (function loop(){ var sec=(T1CFG.poll[key]||defSec); setTimeout(function(){ try{ fn(); }catch(e){} loop(); }, sec*1000); })(); } // 매번 현재 설정값을 읽어 다음 간격 결정
@@ -1382,6 +1444,7 @@ function t1CClear(name){ try{ for(var i=localStorage.length-1;i>=0;i--){ var key
             console.warn('[게스트 차단]', method, table);
             return { data: null, error: { message: '조회 전용 계정입니다', code: 'guest_readonly' } };
           }
+          try{ var _gm=(typeof ACT_TABLE_MENU!=='undefined')&&ACT_TABLE_MENU[table]; if(_gm&&method!=='GET'){ var _ga=method==='DELETE'?'del':(method==='PATCH'?'edit':'write'); if(typeof actCfg==='function'&&actCfg(_gm,_ga)&&!actOk(_gm,_ga,true)){ if(typeof toast==='function') toast('⚠️ '+ACT_NAMES[_ga]+' 권한이 없습니다'); return { data: null, error: { message: '권한이 없습니다', code: 'menu_act_denied' } }; } } }catch(_e){}
           var _usersCompat=false;
           if(table==='users' && method==='GET' && params && params.select && params.select!=='*'){
             var _cols=String(params.select).split(',').map(function(c){return c.trim();});
@@ -2061,6 +2124,12 @@ function t1CClear(name){ try{ for(var i=localStorage.length-1;i>=0;i--){ var key
 .a4-t1 td,.a4-t1 th{padding:2.6px 4px}.a4-t1 .cols td{padding:2.6px 4px}.a4-t1 .kp b{font-size:19px}.a4-t1 .two,.a4-t1 .kp{margin-bottom:9px}
 .a4-t2 table{font-size:10.2px}.a4-t2 td,.a4-t2 th{padding:1.8px 4px}.a4-t2 .cols td{padding:1.8px 4px}.a4-t2 .kp b{font-size:17px}.a4-t2 .kp div{padding:5px 4px}.a4-t2 .two,.a4-t2 .kp{margin-bottom:7px}.a4-t2 .hd{margin-bottom:8px}.a4-t2 .chart{height:80px}
 .a4-t3 table{font-size:9.4px}.a4-t3 td,.a4-t3 th{padding:1.2px 3px}.a4-t3 .cols td{padding:1.2px 3px}.a4-t3 .kp b{font-size:15px}.a4-t3 .br{margin:3px 0}
+.wvrep{display:none;margin-top:6px;padding:12px;border:1.5px dashed #f5a35c;border-radius:12px;background:#fff7ed;margin-bottom:14px}
+.wvrep h4{font-size:15px;font-weight:800;color:#c2410c;margin:0 0 9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wvrep h4 small{font-weight:600;color:#9a6a3a;font-size:12px}
+.wvrep label{display:block;font-size:13px;font-weight:700;color:#7c4a1d;margin:0 0 4px}.wvrep .ra{font-size:11px;font-weight:800;background:#fde4c8;color:#c2410c;border-radius:6px;padding:1px 6px;margin-left:5px}
+.wvrep .ri{border-color:#f0c9a0}
+.wv2-rl{margin-top:5px;padding:6px 9px;border-radius:8px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;font-size:13px;line-height:1.4;text-align:left;font-weight:500}.wv2-rl b{color:#c2410c}
+.a4 .st.rep{color:#9a3412;border-left-color:#ea580c}.a4 table.rep th{background:#ffedd5;color:#7c2d12}.a4 table.rep td{border-color:#e4b98c}
 /* 인쇄 */
 #wv2PrintRoot{display:none}
 .wv2-prday{width:794px;box-sizing:border-box;padding:38px 46px;background:#fff}
@@ -2085,6 +2154,9 @@ function t1CClear(name){ try{ for(var i=localStorage.length-1;i>=0;i--){ var key
 .mg-ph-card{background:#fff;border:1px solid var(--g2);border-radius:var(--r2);margin-bottom:9px;overflow:hidden}
 .mg-ph-head{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:15px 14px;background:none;border:none;cursor:pointer;text-align:left}
 .mg-ph .mg-ttl{font-size:20px}.mg-ph .mg-sub{font-size:15px}
+.perm-chip{background:#FFF3E0;color:#B45309;border:1.5px solid #F5C77E;border-radius:10px;padding:3px 9px;font-size:12px;font-weight:900;white-space:nowrap;z-index:3;cursor:pointer}
+.menu-btn .perm-chip{position:absolute;top:6px;right:6px}
+.mg-item .perm-chip{margin-left:6px;flex:none}
 .mg-ph .mg-item{display:flex;align-items:center;gap:11px;width:100%;padding:15px 14px;background:none;border:none;border-top:1px solid #F1F3F5;cursor:pointer;text-align:left}
 .mg-ph .mg-ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--teal-bg);color:var(--teal2);display:flex;align-items:center;justify-content:center}
 .mg-ph .mg-nm{flex:1;min-width:0;font-size:19px;font-weight:800;color:var(--g7)}
@@ -2106,6 +2178,22 @@ function t1CClear(name){ try{ for(var i=localStorage.length-1;i>=0;i--){ var key
 }
 /* 메뉴 정리: 사원 명부·이용 설문 결과 메뉴 숨김 (기능 코드는 그대로 보존) */
 #empRosterBtn,#svMenuBtn{display:none!important}
+
+/* 시설관리 PC 화면: 카드를 여러 줄로 배치해 빈 공간 제거 (폰은 변경 없음) */
+@media(min-width:900px){
+.fac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;grid-auto-flow:dense}
+.fac-grid>div{margin-bottom:0!important}
+.fac-grid>.fac-pairwrap{grid-column:span 2}
+.fac-pairwrap>div{padding:12px 14px!important}
+#tlP1>input[type=text],[id$=P1]>input[type=text]{max-width:640px;display:block}
+#tlP1>div:has(>select){display:inline-flex!important;width:calc(50% - 8px);max-width:316px;margin-right:8px;box-sizing:border-box;vertical-align:top}
+[id$=P1]>select{width:320px!important}
+#tlStats,[id$=Stats]{max-width:640px}
+#tlFloorStats>span{flex:0 0 auto!important;padding:8px 26px!important}
+[id$=FloorStats]>span{padding:5px 18px!important;font-size:13.5px!important}
+.fac-grid>div:not(.fac-pairwrap)>div:first-child{flex-wrap:wrap}
+.fac-grid>div:not(.fac-pairwrap)>div:first-child span{white-space:normal!important;overflow:visible!important;-webkit-line-clamp:unset!important;display:inline!important}
+}
 </style>
 </head>
 <body>
@@ -2648,6 +2736,12 @@ function t1CClear(name){ try{ for(var i=localStorage.length-1;i>=0;i--){ var key
         <div class="menu-title">인사발령 이력</div>
         <div class="menu-desc">직원별 전보·휴복직·승진 이력 조회 · 대외비</div>
         <span class="menu-arrow">조회하기 →</span>
+      </button>
+      <button class="menu-btn" id="menuBtnHrAdmin" onclick="goHrAdmin()" style="display:none">
+        <span class="menu-icon" style="font-size:18px;line-height:18px">🧾</span>
+        <div class="menu-title">인사발령 관리</div>
+        <div class="menu-desc">발령 입력 · 발령 이력 · 자리별 담당자 · 파견 · 전출·이동·퇴사 예약</div>
+        <span class="menu-arrow">입력하기 →</span>
       </button>
       <button class="menu-btn" id="menuBtnEr" onclick="go('eduRpt')" style="display:none">
         <span class="menu-icon" style="font-size:18px;line-height:18px">📋</span>
@@ -3700,6 +3794,7 @@ function t1CClear(name){ try{ for(var i=localStorage.length-1;i>=0;i--){ var key
       <button onclick="mgrAttStepDay(-1)" style="flex:0 0 auto;width:38px;height:38px;border:1.5px solid var(--g2);border-radius:8px;background:white;color:var(--g6);font-size:16px;font-weight:700;cursor:pointer">◀</button>
       <div id="mgrAttDateCenter" style="flex:1;text-align:center;padding:8px 4px;border:1.5px solid var(--teal2);border-radius:8px;background:var(--teal-bg);color:var(--teal2);font-weight:700;font-size:14px">당일</div>
       <button onclick="mgrAttStepDay(1)" style="flex:0 0 auto;width:38px;height:38px;border:1.5px solid var(--g2);border-radius:8px;background:white;color:var(--g6);font-size:16px;font-weight:700;cursor:pointer">▶</button>
+      <button id="mgrAttTodayBtn" onclick="mgrAttGoToday()" style="flex:0 0 auto;height:38px;padding:0 14px;border:1.5px solid var(--teal2);border-radius:8px;background:var(--teal2);color:white;font-size:14px;font-weight:800;cursor:pointer">오늘</button>
       <input type="date" id="mgrAttDatePick" onchange="mgrAttGoToDate(this.value)" style="flex:0 0 auto;width:38px;height:38px;padding:0;border:1.5px solid var(--g2);border-radius:8px;color:transparent;background:white url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23666%22><path d=%22M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z%22/></svg>') center/20px no-repeat;cursor:pointer">
       <button onclick="t1ManualRefresh('mgr')" title="최신으로 갱신" style="flex:0 0 auto;width:38px;height:38px;border:1.5px solid var(--g2);border-radius:8px;background:white;color:var(--g6);font-size:16px;font-weight:700;cursor:pointer">🔄</button>
     </div>
@@ -6573,6 +6668,7 @@ textarea.rpt-edit{resize:vertical;min-height:36px}
 .wl-card i.tg-yc{color:#1D4ED8}.wl-card i.tg-hm{color:#7C3AED}.wl-card i.tg-gg{color:#DC2626}.wl-card i.tg-bg{color:#EA580C}.wl-card i.tg-gj{color:#DB2777}.wl-card i.tg-sj{color:#9F1239}.wl-card i.tg-hj{color:#92400E}.wl-card i.tg-bc{color:#0F766E}.wl-card i.tg-ps{color:var(--g5)}
 .wl-card.on i[class^=tg-]{color:#fff!important}
 .wl-card.dis{opacity:.4;cursor:default}
+.wl-card.on span{color:#fff!important}
 .wl-card.kyum{background:#fff7e6;border-color:#f59e0b;color:#92400e}.wl-card.kyum i{color:#b45309}
 .wl-open{background:#f0fdfa;border:1.5px solid var(--teal);border-radius:12px;padding:9px;margin:2px 0 8px}
 .wl-open .wl-gh{margin-top:8px}
@@ -8123,6 +8219,12 @@ body.wl-printing #sWorkLog #wlBody{padding:0 !important}body.wl-printing #sWorkL
         <div class="f-lbl">비고</div>
         <input type="text" id="eeNote" class="ri" placeholder="비고 (선택)" style="margin-bottom:11px">
 
+        <label style="display:flex;align-items:flex-start;gap:9px;padding:11px;border:1px solid var(--g2);border-radius:var(--r2);margin-bottom:11px;cursor:pointer">
+          <input type="checkbox" id="eeAllowMulti" style="width:19px;height:19px;flex-shrink:0;margin-top:1px">
+          <div><div style="font-size:14px;font-weight:700;color:var(--g7)">여러 회차 중복 신청 허용</div>
+          <div style="font-size:12px;color:var(--g4)">끄면 1인 1회차만 신청 가능 (기본). 켜면 한 사람이 여러 회차를 신청할 수 있습니다</div></div>
+        </label>
+
         <div class="f-lbl">공개 대상 (선택 안 하면 관리자만 볼 수 있음)</div>
         <div class="rg" id="eeTargetRoleG" style="flex-wrap:wrap;gap:6px;margin-bottom:5px">
           <div class="rp" data-role="__all__" onclick="eeToggleTargetRole(this)">전체공개</div>
@@ -8343,13 +8445,9 @@ body.wl-printing #sWorkLog #wlBody{padding:0 !important}body.wl-printing #sWorkL
         <textarea id="fiResult" class="ri" rows="3" maxlength="2000" placeholder="예) 시설팀 보수 완료, 14:20 바닥 청소 후 안전 표지 철거" style="resize:vertical;font-size:16px"></textarea>
       </div>
       <div class="fg" id="fiPhotoBox">
-        <label class="f-lbl">사진 (1장 · 자동 축소)</label>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <label class="fiPhotoBtn">📷 사진 선택<input type="file" id="fiPhotoIn" accept="image/*" style="display:none" onchange="fiPickPhoto(this)"></label>
-          <button type="button" id="fiPhotoDel" onclick="fiClearPhoto()" style="display:none;padding:9px 14px;border:1.5px solid var(--g2);border-radius:10px;background:#fff;color:var(--g5);font-size:14px;font-weight:700;cursor:pointer">사진 삭제</button>
-          <span id="fiPhotoInfo" style="font-size:13px;color:var(--g4)"></span>
-        </div>
-        <img id="fiPhotoPrev" style="display:none;max-width:100%;max-height:220px;border-radius:12px;margin-top:10px;border:1px solid var(--g2)">
+        <label class="f-lbl">사진 <span style="font-weight:600;color:var(--g4)">(최대 3장 · 자동 축소)</span> <span id="fiPhotoCnt" style="color:var(--navy);font-weight:800"></span></label>
+        <div class="fiSlots" id="fiSlots"></div>
+        <input type="file" id="fiPhotoIn" accept="image/*" multiple style="display:none" onchange="fiPickPhoto(this)">
       </div>
       <button class="btn-prim" id="fiSaveBtn" onclick="fiSave()" style="width:100%">💾 등록</button>
       <button id="fiDelBtn" onclick="fiDelete()" style="display:none;width:100%;margin-top:8px;padding:11px;background:var(--danger-bg);color:var(--danger);border:1.5px solid var(--danger);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer">🗑 삭제</button>
@@ -8806,6 +8904,10 @@ body.wl-printing #sWorkLog #wlBody{padding:0 !important}body.wl-printing #sWorkL
         <span style="color:var(--g4);font-size:14px">~</span>
         <input type="month" id="jwDlTo" style="padding:9px 10px;border:1.5px solid var(--g2);border-radius:var(--r2);font-size:15px;outline:none">
       </div>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-bottom:13px">
+        <select id="jwDlTeam" style="padding:9px 10px;border:1.5px solid var(--g2);border-radius:var(--r2);font-size:14px;outline:none;background:white"><option value="">팀·조 전체</option></select>
+        <select id="jwDlType" style="padding:9px 10px;border:1.5px solid var(--g2);border-radius:var(--r2);font-size:14px;outline:none;background:white"><option value="">작업 유형 전체</option><option>세정작업</option><option>먼지제거작업</option><option>스팀작업</option><option>기타</option><option value="__legacy">(이전 방식 대분류)</option><option value="__replace">작업대체·연계팀 대체</option></select>
+      </div>
       <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
         <div class="rp" onclick="setJwRange(this,'month')" style="font-size:13px;padding:5px 10px">이번달</div>
         <div class="rp" onclick="setJwRange(this,'last')" style="font-size:13px;padding:5px 10px">지난달</div>
@@ -8987,6 +9089,7 @@ body.wl-printing #sWorkLog #wlBody{padding:0 !important}body.wl-printing #sWorkL
         </div>
         <input id="wvDestEtc" type="text" class="ri" placeholder="기타 목적지 직접 입력" style="display:none;margin-top:6px;margin-bottom:0">
       </div>
+      <div class="wvrep" id="wvRepBox"><h4>🔧 차량 수리 <small>수리 업체에 갔을 때만 나옵니다</small></h4><div class="fg" style="margin-bottom:9px"><label>수리 업체 <span class="ra">자동 입력</span></label><input type="text" id="wvRepVendor" class="ri" style="margin-bottom:0" oninput="this.dataset.touched='1'"></div><div class="fg" style="margin-bottom:0"><label>수리 내용 *</label><input type="text" id="wvRepNote" class="ri" placeholder="예: 타이어 6개 교체" style="margin-bottom:0"></div></div>
       <div class="wv2-sec"><h4>📋 운행 목적 <small>폐기물을 싣고 갔다면 품목과 실중량만 입력하세요</small></h4><div id="wvWasteBox"></div></div>
       <div class="fg"><label class="f-lbl">🧑‍🤝‍🧑 선탑자</label><input type="text" id="wvCoRider" class="ri" placeholder="예: 홍길동 (없으면 비워두세요)" style="margin-bottom:0"><div id="wvCoRiderRecent" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px"></div></div>
       <div class="fg"><label class="f-lbl">⛽ 주유량 (L) <span style="font-weight:500;font-size:12px;color:var(--g4)">— 주유했을 때만</span></label><input type="number" step="any" id="wvFuel" class="ri" placeholder="예: 45" style="margin-bottom:0"></div>
@@ -9425,6 +9528,23 @@ body.wl-printing #sWorkLog #wlBody{padding:0 !important}body.wl-printing #sWorkL
   </div>
   <!-- 인사발령 관리 (최고관리자) -->
   <div id="adP8" style="display:none">
+    <div class="pg-hd"><div><h1>기상 경보 기준</h1><small>홈 화면 경보 배너가 뜨는 기준을 정합니다 (모든 사용자에게 적용)</small></div></div>
+    <div class="card"><div class="cb">
+      <div style="font-size:15px;font-weight:800;color:var(--g7);margin-bottom:4px">공식 기상특보 연동</div>
+      <div style="font-size:12.5px;color:var(--g5);line-height:1.55;margin-bottom:10px">기상청 특보(수도권, 인천 지역)가 발효되면 홈 화면에 자동으로 표시됩니다. 연결 상태를 확인해 보세요.</div>
+      <button class="btn-prim" onclick="offDiag()">공식 특보 조회 테스트</button>
+      <div id="offDiag" style="font-size:12.5px;line-height:1.6;margin-top:10px;color:var(--g6)"></div>
+    </div></div>
+    <div style="height:10px"></div>
+    <div class="card"><div class="cb">
+      <div id="wxPrev" style="font-size:12.5px;line-height:1.6;background:var(--g1);border-radius:10px;padding:10px 12px;color:var(--g6)">불러오는 중...</div>
+      <div id="wxForm"></div>
+      <div style="font-size:11.5px;color:var(--g4);line-height:1.55;margin-top:6px">기본값은 기상청 특보 기준입니다. 기준을 낮추면 공식 특보가 없어도 앱에 경보가 표시될 수 있고, 이때 배너 아래에 “앱 자체 기준 적용 중”이 함께 표시됩니다.</div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button onclick="wxResetForm()" style="flex:1;padding:12px;background:var(--g1);color:var(--g6);border:none;border-radius:10px;font-weight:800;cursor:pointer">기본값 채우기</button><button class="btn-prim" onclick="wxSave()" style="flex:1">저장</button></div>
+    </div></div>
+    <div style="height:20px"></div>
+  </div>
+  <div id="adP7" style="display:none">
     <div class="pg-hd"><div><h1>🧾 인사발령 관리</h1><small style="color:var(--g4)">발령을 입력하면 직원 소속·직급과 이력에 반영됩니다</small></div></div>
     <div id="trWrap"></div>
     <div style="height:30px"></div>
@@ -9809,6 +9929,7 @@ body.wl-printing #sWorkLog #wlBody{padding:0 !important}body.wl-printing #sWorkL
       </div>
       <input id="wveDestEtc" type="text" class="ri" placeholder="기타 목적지 직접 입력" style="display:none;margin-top:6px;margin-bottom:0">
     </div>
+    <div class="wvrep" id="wveRepBox"><h4>🔧 차량 수리 <small>수리 업체에 갔을 때만 나옵니다</small></h4><div class="fg" style="margin-bottom:9px"><label>수리 업체 <span class="ra">자동 입력</span></label><input type="text" id="wveRepVendor" class="ri" style="margin-bottom:0" oninput="this.dataset.touched='1'"></div><div class="fg" style="margin-bottom:0"><label>수리 내용</label><input type="text" id="wveRepNote" class="ri" placeholder="예: 타이어 6개 교체" style="margin-bottom:0"></div></div>
     <div class="fg"><label class="f-lbl">📋 목적 *</label><input type="text" id="wvePurpose" class="ri" placeholder="예: 폐기물 반출 (폐지 650kg)" style="margin-bottom:0"></div>
     <div class="fg"><label class="f-lbl">♻️ 폐기물 반출 (품목 · 실중량)</label><div id="wveWasteBox"></div></div>
     <div class="fg"><label class="f-lbl">🧑‍🤝‍🧑 선탑자</label><input type="text" id="wveCoRider" class="ri" style="margin-bottom:0"></div>
@@ -10842,7 +10963,7 @@ function edLiveRender(t,y,ex){
     var entered=v>0; var pct=(entered&&a[1]>0)?v/a[1]*100:0;
     var late=(!entered)&&((a[0]==='오후'&&live==='am')||(a[0]==='야간'&&live!=='all'));
     return '<div class="edv-rg">'+edRing(pct,a[2],150,16,entered?v:'—',entered?'명':'',34)
-      +'<b>'+a[0]+(a[0]==='야간'?'':'조')+'</b><small>'+(entered?('전일 '+(pv==null?'-':pv)+' '+edDl(v,pv)+' · 정원 '+a[1]):((late?'근무 전':'입력 전')+' · 전일 '+(pv==null?'-':pv)))+'</small></div>';
+      +'<b>'+a[0]+'</b><small>'+(entered?('전일 '+(pv==null?'-':pv)+' '+edDl(v,pv)+' · 정원 '+a[1]):((late?'근무 전':'입력 전')+' · 전일 '+(pv==null?'-':pv)))+'</small></div>';
   }).join('');
   var etc='관리자 '+(ss['관리자']||0)+' · 지원 '+(ss['지원']||0)+' · 교육·출장 '+(ss['교육·출장']||0);
   var hoP=t.hoTotal?Math.round(t.hoConfirmed/t.hoTotal*100):0;
@@ -11374,7 +11495,7 @@ function wlOwnTeam(t){ return !!(me&&((me.role==='manager'&&me.team===t)||(me.ro
 function wlCanGender(){ return !!(me&&(wlIsAdm()||(me.role==='manager'&&me.team===WL.team))); } // 성별 설정: master·admin 전체, 팀장은 자기 팀만
 function wlSeeWf(){ return !!(me&&['leader','manager','admin','master'].indexOf(me.role)>=0); } // group_leader는 wf_* 조회 불가 → 저장된 스냅샷만
 function wlMyTeamNo(){ var m=String((me&&me.team)||'').match(/^(\d+)팀/); return m?m[1]+'팀':''; }
-function wlCanWrite(){ return !!(me&&((wlIsAdm()&&!(WL.adminRO&&!WL.editOn))||(me.role==='manager'&&me.team===WL.team)||(me.role==='leader'&&wlMyTeamNo()&&wlMyTeamNo()===WL.team))); }   // 조장: 본인 팀(번호 기준) 일지 작성·수정 (DB RLS도 동일)
+function wlCanWrite(){ var _lg=!!(me&&((wlIsAdm()&&!(WL.adminRO&&!WL.editOn))||(me.role==='manager'&&me.team===WL.team)||(me.role==='leader'&&wlMyTeamNo()&&wlMyTeamNo()===WL.team))); return actOk('worklog',(typeof WL!=='undefined'&&WL&&WL.status)?'edit':'write',_lg); }   // 조장: 본인 팀(번호 기준) 일지 작성·수정 (DB RLS도 동일)
 function wlShift(d,n){ var p=d.split('-').map(Number); var t=new Date(Date.UTC(p[0],p[1]-1,p[2]+n)); return t.toISOString().slice(0,10); }
 function wlDow(d){ var p=d.split('-').map(Number); return WL_DOW[new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()]; }
 function wlQuarter(d){ var p=d.split('-').map(Number); return p[0]+'-Q'+(Math.floor((p[1]-1)/3)+1); }
@@ -11527,6 +11648,8 @@ async function wlJwAdd(){
     });
     jwRenderScheduleSuggestions(); jwPartRender();
     document.getElementById('jwDate').value=WL.date; jwUpdateWeekday();
+    Object.keys(jwItemState||{}).forEach(function(b){ jwRenderHistInBlock(b); });
+    jwAutoHead();
     jwTab(0);
     var bar=document.getElementById('jwBackBar'), tx=document.getElementById('jwBackTxt');
     if(bar){ bar.style.display='flex'; tx.textContent='📋 '+WL.date+' '+T+' 일지에서 입력 중 · 저장하면 일지로 돌아갑니다'; }
@@ -12453,6 +12576,7 @@ async function wlWeekLoad(){
   await wlLoad(); WL.view='week'; wlRender();
 }
 async function wlWeekExcel(){
+  if(!actOk('worklog','dl',true)){ toast('⚠️ 다운로드 권한이 없습니다'); return; }
   var sh=WL.weekSheets||[]; if(!sh.length){ toast('내려받을 일지가 없습니다'); return; }
   var wb=XLSX.utils.book_new();
   sh.forEach(function(x){ XLSX.utils.book_append_sheet(wb,x.ws,x.date.slice(5)); });
@@ -12472,6 +12596,7 @@ function wlViewWeek(){
   return h;
 }
 function wlPrint(aid){
+  if(!actOk('worklog','dl',true)){ toast('⚠️ 다운로드 권한이 없습니다'); return; }
   document.body.classList.add('wl-printing');
   var done=function(){ document.body.classList.remove('wl-printing'); window.removeEventListener('afterprint',done); };
   window.addEventListener('afterprint',done); setTimeout(done,60000);
@@ -12535,6 +12660,7 @@ function wlExcelSheet(){
   return ws;
 }
 async function wlExcel(){
+  if(!actOk('worklog','dl',true)){ toast('⚠️ 다운로드 권한이 없습니다'); return; }
   if(typeof XLSX==='undefined'){ toast('엑셀 라이브러리를 불러오지 못했습니다'); return; }
   var ws=wlExcelSheet();
   var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'현장작업일지');
@@ -13032,6 +13158,7 @@ function gwFit(){
 }
 window.addEventListener('resize',function(){ try{ gwFit(); }catch(e){} });
 async function gwPdf(){
+  if(!actOk('worklog','dl',true)){ toast('⚠️ 다운로드 권한이 없습니다'); return; }
   var secs=[].slice.call(document.querySelectorAll('#gwPrintArea > section')); if(!secs.length){ toast('먼저 리포트를 만들어주세요'); return; }
   var pg=document.getElementById('gwProg'), setP=function(t){ if(pg) pg.textContent=t; toast(t); };
   try{
@@ -13467,6 +13594,7 @@ function wlPCompareHtml(){
    ;
 }
 async function wlPExcel(){
+  if(!actOk('worklog','dl',true)){ toast('⚠️ 다운로드 권한이 없습니다'); return; }
   if(typeof XLSX==='undefined'){ toast('엑셀 라이브러리를 불러오지 못했습니다'); return; }
   var team=WP.scope==='team', t=team?wlPTeamTable():wlPCompareTable(), nc=t.head.length;
   var ttl=team?('환경미화 '+WL.team+' '+(WP.mode==='week'?'주간':'월간')+' 현장 작업일지 집계'):('환경미화 팀별 '+(WP.mode==='week'?'주간':'월간')+' 비교');
@@ -13495,7 +13623,7 @@ var AN={mode:'week',loading:false,err:'',cur:null,prev:null};
 var ES={year:null,month:0,shift:'all',loading:false,err:'',rows:null,emps:{},gen:{},years:[]};
 var ES_CATS=[['연차','#1F8F6A'],['반차','#3B82F6'],['병가','#C0392B'],['보건휴가','#8B5CF6'],['건강검진','#F59E0B'],['창립기념일','#EC4899'],['경조·기타','#94A3B8']];
 function esCat(c){ c=String(c||''); return /창립/.test(c)?'창립기념일':/년차|연차/.test(c)?'연차':/반차/.test(c)?'반차':/병가/.test(c)?'병가':/보건휴가/.test(c)?'보건휴가':/건강검진/.test(c)?'건강검진':'경조·기타'; }
-function esCan(){ return !!me&&(me.role==='master'||(me.role==='admin'&&menuAccess('attstats'))); }
+function esCan(){ return !!me&&(me.role==='master'||(me.role==='admin'&&menuAccess('attstats'))||permGranted('attstats')); }
 function goAttStats(){ go('attstats'); }
 function esOpen(){ goAttStats(); }
 function esN(v,dash){ v=Number(v)||0; if(!v) return dash===false?'0':'-'; return (Math.round(v*10)/10).toLocaleString('ko-KR'); }
@@ -13610,7 +13738,7 @@ function esInsights(d,Y,mo){
   var mv=Object.keys(ES.emps).filter(function(k){ var e=ES.emps[k]; return e.resign_date&&e.exit_type==='사업부이동'&&e.resign_date>=P.a&&e.resign_date<=P.b; }).length;
   if(ret.length){
     var rl=0, parts2=[];
-    ret.forEach(function(k){ var e=ES.emps[k], to=e.resign_date, fr=new Date(new Date(to+'T00:00:00').getTime()-60*86400000).toISOString().slice(0,10), s=0;
+    ret.forEach(function(k){ var e=ES.emps[k], to=e.resign_date, fr=new Date(new Date(to+'T00:00:00Z').getTime()-60*86400000).toISOString().slice(0,10), s=0;
       (ES.rows||[]).forEach(function(x){ if(x.emp_no!==k) return; var c=esCat(x.att_code); if(c!=='연차'&&c!=='반차') return; if(x.start_date>=fr&&x.start_date<=to) s+=Number(x.days)||1; });
       rl+=s; parts2.push(s); });
     var per=n>0&&P.days>0?(a['연차']+a['반차'])/n/P.days*60:0, avgR=rl/ret.length;
@@ -13721,7 +13849,7 @@ function esCards(d,Y,mo){
   // 퇴직자
   var ret=Object.keys(ES.emps).filter(function(k){ var e=ES.emps[k]; return e.resign_date&&e.exit_type!=='사업부이동'&&e.resign_date>=P.a&&e.resign_date<=P.b; });
   var mv=Object.keys(ES.emps).filter(function(k){ var e=ES.emps[k]; return e.resign_date&&e.exit_type==='사업부이동'&&e.resign_date>=P.a&&e.resign_date<=P.b; }).length;
-  if(ret.length){ var rl=0; ret.forEach(function(k){ var e=ES.emps[k], to=e.resign_date, fr=new Date(new Date(to+'T00:00:00').getTime()-60*86400000).toISOString().slice(0,10);
+  if(ret.length){ var rl=0; ret.forEach(function(k){ var e=ES.emps[k], to=e.resign_date, fr=new Date(new Date(to+'T00:00:00Z').getTime()-60*86400000).toISOString().slice(0,10);
       (ES.rows||[]).forEach(function(x){ if(x.emp_no!==k) return; var c=esCat(x.att_code); if(c!=='연차'&&c!=='반차') return; if(x.start_date>=fr&&x.start_date<=to) rl+=Number(x.days)||1; }); });
     var per=n>0&&P.days>0?(a['연차']+a['반차'])/n/P.days*60:0, avgR=rl/ret.length, mx2=Math.max(avgR,per,1);
     tile('🎓','퇴직 전 연차',per>0?esSg(esPct(avgR,per))+' vs 재직자':'',f1(avgR),'일','퇴직 <b>'+ret.length+'명</b> · 퇴직일 직전 60일 연차·반차 1인 평균'+(mv?' · 사업부 이동 '+mv+'명 제외':''),
@@ -14073,6 +14201,7 @@ function wlViewAn(){
   return h+'<div style="padding:10px 13px"><div id="wlPrintArea" class="wl-rpt">'+wlAnHtml()+'</div></div>';
 }
 async function wlAnExcel(){
+  if(!actOk('worklog','dl',true)){ toast('⚠️ 다운로드 권한이 없습니다'); return; }
   if(typeof XLSX==='undefined'){ toast('엑셀 라이브러리를 불러오지 못했습니다'); return; }
   var S=wlAnStats(), A=AN.cur, c=A.all, rows=wlAnTeamRows();
   var R=[['환경미화 현장작업일지 '+(AN.mode==='week'?'주간':'월간')+' 분석 리포트'],[wlAnTitle()+' · 저장된 일지 기준'],[],
@@ -14099,9 +14228,11 @@ function go(name){
   if(name==='fieldissue'&&!fiCan()){ toast('⚠️ FIELD ISSUE 사용 권한이 없습니다. master에게 요청하세요'); return; }
   if(name!=='login'&&name!=='main'&&mpGoBlocked(name)){ toast('⚠️ 사용 권한이 없습니다'); return; }
   if(name==='login'){ try{ ['noticeM','newsPopupM'].forEach(function(id){ var e=document.getElementById(id); if(e) e.classList.remove('on'); }); _noticeQueue=[]; _newsQueue=[]; _newsShowing=false; }catch(e){} }
-  if(me&&me.role==='vehicle_guest'&&name!=='veh'&&name!=='login'){ return; }
-  if(me&&me.role==='work_vehicle'&&name!=='workveh'&&name!=='login'){ return; }
-  if(me&&(me.role==='member'||me.role==='work_vehicle')&&name!=='main'&&name!=='login'&&name!=='eduattend'&&name!=='campaigndetail'&&['toilet','shower','smoking','rest','baby','waste','workveh'].indexOf(name)===-1){
+  var _gr=permGranted(name);
+  if(!_gr){
+  if(me&&me.role==='vehicle_guest'&&name!=='veh'&&name!=='login'&&!(name==='main'&&permAnyGranted())){ return; }
+  if(me&&me.role==='work_vehicle'&&name!=='workveh'&&name!=='login'&&!(name==='main'&&permAnyGranted())){ return; }
+  if(me&&(me.role==='member'||me.role==='work_vehicle')&&name!=='main'&&name!=='login'&&name!=='eduattend'&&name!=='campaigndetail'&&!(me.role==='member'&&name==='eduevent')&&['toilet','shower','smoking','rest','baby','waste','workveh'].indexOf(name)===-1){
     if(!window._memberAllowedScreens){
       window._memberAllowedScreens={};
       document.querySelectorAll('#menuCat_ref .menu-btn').forEach(function(el){
@@ -14134,6 +14265,7 @@ function go(name){
   if((name==='workforce'||name==='workschedule'||name==='specialwork')&&(!me||!(me.role==='admin'||me.role==='manager'||me.role==='leader'||me.role==='acting_leader'||isExecRole(me.role)))){ toast('⚠️ 조장 이상만 접근할 수 있습니다'); return; }
   if(name==='hr'&&me&&me.role!=='master'&&HR.allowed===false){ toast('⚠️ 열람 권한이 없습니다. master에게 요청하세요'); return; }
   if(name==='awards'&&!awCan()){ toast('⚠️ 포상관리 열람 권한이 없습니다. master에게 요청하세요'); return; }
+  }
   if(name==='traffic'&&(!me||!menuAccess('traffic'))){ toast('⚠️ 사용 권한이 없습니다'); return; }
   if(name==='park'){ if(!menuAccess('park')){ toast('⚠️ 사용 권한이 없습니다'); return; } CG.mode='park'; name='cong'; }   // 주차현황은 터미널 실시간 현황의 '주차' 탭으로 통합
   if(name==='cong'&&!menuAccess('cong')&&!menuAccess('park')){ toast('⚠️ 사용 권한이 없습니다'); return; }
@@ -14219,6 +14351,7 @@ function go(name){
     // 소속/성명 자동입력
     var _vn=document.getElementById('vhName'); if(_vn&&me&&!_vn.value) _vn.value=me.name||'';
     var _vd=document.getElementById('vhDept'); if(_vd&&me&&!_vd.value) _vd.value=me.team||'';
+    t1TodayFill('vhDate');
     // 도착 시간 = 화면을 여는(작성하는) 현재 한국시간으로 자동 입력 (이미 값이 있으면 덮어쓰지 않음)
     var _veEl=document.getElementById('vhEnd');
     if(_veEl&&!_veEl.value&&typeof setTimeSel==='function'){
@@ -14231,6 +14364,7 @@ function go(name){
     loadWorkVehData();
     var _wvn=document.getElementById('wvName'); if(_wvn&&me&&!_wvn.value) _wvn.value=me.name||'';
     var _wvd=document.getElementById('wvDept'); if(_wvd&&me&&!_wvd.value) _wvd.value=me.team||'';
+    t1TodayFill('wvDate');
   }
   if(name==='jointwork'){
     loadJointWorkScreen();
@@ -14482,7 +14616,7 @@ function applyRoleUI(){
     // 메인 버튼 숨기고 로그아웃 버튼 표시
     var backBtn=document.getElementById('vehBackBtn');if(backBtn)backBtn.style.display='none';
     var logoutBtn=document.getElementById('vehLogoutBtn');if(logoutBtn)logoutBtn.style.display='block';
-    setTimeout(function(){ go('veh'); },100);
+    if(permAnyGranted()){ var _vb=document.getElementById('vehBackBtn'); if(_vb) _vb.style.display=''; } else setTimeout(function(){ go('veh'); },100);
   }
   // 열람전용 팀원 계정: 홈화면 + 열람·자료 메뉴만, 하단탭도 홈만
   // (열람·자료 섹션 전체를 기본 허용하고, 공지사항/전체채팅만 제외 → 이 섹션에 메뉴가 추가되면 자동으로 열람전용 계정에도 노출됨)
@@ -14707,6 +14841,7 @@ function openFavPicker(){
   if(maxEl) maxEl.textContent=FAV_MAX; if(maxEl2) maxEl2.textContent=FAV_MAX;
   listEl.innerHTML='';
   ALL_MENU_ITEMS.forEach(function(it){
+    if(it.hidden&&it.hidden()) return;
     var row=document.createElement('div');
     var on=favs.indexOf(it.key)!==-1;
     row.setAttribute('data-key', it.key);
@@ -14946,6 +15081,7 @@ function updateMenuCatVisibility(){
   try{ if(me&&me.role!=='master'&&AW.allowed===undefined&&!AW._chk) awCheckAccess(); }catch(e){}
   try{ var _asb=document.getElementById('attStatsMenuBtn'); if(_asb) _asb.style.display=esCan()?'':'none'; }catch(e){}
   try{ var _fib=document.getElementById('fiMenuBtn'); if(_fib) _fib.style.display=fiCan()?'':'none'; var _fic=document.getElementById('fiHomeCard'); if(_fic){ if(!fiCan()) _fic.style.display='none'; else if(_fic.style.display==='none') fiLoadHome(); } }catch(e){}
+  try{ var _hab=document.getElementById('menuBtnHrAdmin'); if(_hab) _hab.style.display=(me&&(me.role==='master'||me.hrAccess===true))?'':'none'; }catch(e){} // 관리자 화면 '인사발령' 탭과 같은 조건
   try{ var _awb=document.getElementById('menuBtnAwards'); if(_awb) _awb.style.display=awCan()?'':'none'; }catch(e){}
   try{ if(me&&me.role!=='master'&&HR.allowed===undefined&&!HR._chk) hrCheckAccess(); }catch(e){}
   try{ var _hrb=document.getElementById('menuBtnHr'); if(_hrb) _hrb.style.display=hrCan()?'':'none'; }catch(e){}
@@ -14966,17 +15102,15 @@ function updateMenuCatVisibility(){
 var MENU_FOLDER_DEFS=[
   {icon:'✍️', label:'인력 입력', col:0, titles:['인력현황','공동작업','현장작업일지'], bg:'var(--teal-bg)', fg:'var(--teal2)'},
   {icon:'📅', label:'휴무·근태', col:0, titles:['휴무계획','특별근무','근태 통계'], bg:'var(--danger-bg)', fg:'var(--danger)'},
-  {icon:'👔', label:'인사발령', col:0, titles:['인사발령 이력','포상관리'], bg:'var(--danger-bg)', fg:'var(--danger)'},
-  {icon:'🎒', label:'교육', col:0, titles:['교육 실적 보고서','교육·회의·출장'], bg:'var(--danger-bg)', fg:'var(--danger)'},
-  {icon:'📥', label:'접수·처리', col:0, titles:['민원(서비스응대)','습득물 관리','안전사고','인수인계','FIELD ISSUE'], bg:'var(--teal-bg)', fg:'var(--teal2)'},
+  {icon:'👔', label:'인사·성과', col:0, titles:['인사발령 이력','인사발령 관리','포상관리','교육 실적 보고서','교육·회의·출장','FIELD ISSUE','주요 수행실적','과업평가지표','회의자료'], bg:'var(--danger-bg)', fg:'var(--danger)'},
+  {icon:'📥', label:'접수·처리', col:0, titles:['민원(서비스응대)','습득물 관리','안전사고','인수인계'], bg:'var(--teal-bg)', fg:'var(--teal2)'},
   {icon:'🚗', label:'차량·폐기물', col:0, titles:['차량운행기록','공사업무용차량 운행일지','폐기물 처리현황'], bg:'var(--warn-bg)', fg:'var(--warn)'},
   {icon:'🏢', label:'시설', col:1, titles:['시설현황','화장실 관리','샤워실 관리','흡연실 관리','휴게시설 관리','유아휴게실 관리','사무실 관리','현장점검'], bg:'var(--navy-bg)', fg:'var(--navy)'},
   {icon:'📦', label:'자재·장비', col:1, titles:['창고 재고관리','창고 관리','장비현황'], bg:'var(--warn-bg)', fg:'var(--warn)'},
   {icon:'📊', label:'현황·통계', col:1, titles:['현황판','통계 대시보드','월간·연간 리포트'], bg:'var(--g2)', fg:'var(--g7)'},
-  {icon:'📋', label:'성과·평가', col:2, titles:['주요 수행실적','과업평가지표'], bg:'var(--g2)', fg:'var(--g7)'},
   {icon:'✈️', label:'공항 정보', col:1, titles:['T1청결예보','항공 여객','터미널 실시간 현황','주차현황','직원 교통정보'], bg:'var(--navy-bg)', fg:'var(--navy)'},
   {icon:'📢', label:'공지·소식', col:2, titles:['공지사항','공지 확인서','회사소식','사업부 행사','전체채팅'], bg:'var(--pink-bg)', fg:'var(--pink)'},
-  {icon:'📖', label:'규정·문서', col:2, titles:['사규 열람','ISO','안전작업절차서','운영매뉴얼','위험성평가','교육자료','회의자료'], bg:'var(--pink-bg)', fg:'var(--pink)'},
+  {icon:'📖', label:'규정·문서', col:2, titles:['사규 열람','ISO','안전작업절차서','운영매뉴얼','위험성평가','교육자료'], bg:'var(--pink-bg)', fg:'var(--pink)'},
   {icon:'🔐', label:'관리자 전용', col:2, titles:['관리자','현재 접속자','전체 다운로드','삭제 기록','관리자 확인사항','갱신 주기 설정'], bg:'var(--purple-bg)', fg:'var(--purple)'},
   {icon:'⚙️', label:'개인 설정', col:1, titles:['개인 설정'], bg:'var(--g2)', fg:'var(--g7)'},
   {icon:'🚨', label:'비정상상황', col:2, titles:['비정상상황'], bg:'var(--danger-bg)', fg:'var(--danger)'}
@@ -15014,6 +15148,7 @@ function menuAccToggle(idx){
 function menuAccGo(idx,k){
   var f=MENU_FOLDER_DEFS[idx]; if(!f) return;
   var subs=menuFolderBtns(f);
+  if(typeof k==='string'){ var hit=subs.filter(function(b){ return menuTitleOf(b)===k; })[0]; if(hit) hit.click(); return; }
   if(subs[k]) subs[k].click();
 }
 function renderMenuFolders(){
@@ -15040,9 +15175,9 @@ function renderMenuFolders(){
   }
   function itemRow(v,b2,k,phone){
     var ic=b2.querySelector('.menu-icon');
-    return '<button type="button" class="mg-item" onclick="menuAccGo('+v.idx+','+k+')">'
+    return '<button type="button" class="mg-item" onclick="menuAccGo('+v.idx+',\''+menuTitleOf(b2).replace(/'/g,'')+'\')">'
       +'<span class="mg-ic">'+(ic?ic.innerHTML:'')+'</span>'
-      +'<span class="mg-nm">'+menuTitleOf(b2)+'</span>'+(phone?'<span style="color:#B0B8C0;font-size:17px">›</span>':'')+'</button>';
+      +'<span class="mg-nm">'+menuTitleOf(b2)+'</span>'+(phone?'<span style="color:#B0B8C0;font-size:17px">›</span>':'')+permChipHtml(permKeyOfBtn(b2))+'</button>';
   }
   // 폰: 접이식
   var ph=vis.map(function(v){
@@ -15079,6 +15214,7 @@ function renderMenuFolders(){
   });
   gridEl.style.display='block';
   if(headerBar) headerBar.style.display='none';
+  if(_folderOpen&&_folderIdx!==null&&MENU_FOLDER_DEFS[_folderIdx]&&menuFolderBtns(MENU_FOLDER_DEFS[_folderIdx]).length>1){ try{ openMenuFolder(_folderIdx,true); }catch(e){} } else { _folderOpen=false; var _ov=document.getElementById('menuFolderOpenView'); if(_ov&&_ov.style.display!=='none'){ _ov.style.display='none'; _ov.innerHTML=''; } }
   if(typeof menuRecentRender==='function') menuRecentRender();
 }
 // ── 메뉴 검색 · 최근 사용 ──
@@ -15090,7 +15226,7 @@ function menuAllVisibleBtns(){
   });
   return out;
 }
-function menuTitleOf(b){ var e=b.querySelector('.menu-title'); return e?e.textContent.trim():''; }
+function menuTitleOf(b){ var e=b.querySelector('.menu-title'); if(!e) return ''; var t=''; for(var i=0;i<e.childNodes.length;i++){ if(e.childNodes[i].nodeType===3) t+=e.childNodes[i].nodeValue; } t=t.trim(); return t||e.textContent.trim(); } // 제목 옆 배지(조회 수·새 알림)는 제외하고 글자만
 function menuRecentGet(){ try{ var a=JSON.parse(localStorage.getItem('t1_recent_menus')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
 function menuRecentPush(title){
   if(!title) return;
@@ -15142,8 +15278,9 @@ document.addEventListener('click',function(e){
 },true);
 var _folderOpen=false;
 var _folderConsumeNextPop=false; // closeMenuFolder가 직접 history.back()을 호출했을 때, 그로 인해 나중에 도착하는 popstate를 무시하기 위한 표시
-function openMenuFolder(idx){
-  var f=MENU_FOLDER_DEFS[idx]; if(!f) return;
+var _folderIdx=null;
+function openMenuFolder(idx,silent){
+  var f=MENU_FOLDER_DEFS[idx]; if(!f) return; _folderIdx=idx;
   var visibleBtns=menuFolderBtns(f);
   // 폴더 안에 메뉴가 1개뿐이면 폴더를 펼치지 않고 그 메뉴로 바로 들어간다
   if(visibleBtns.length===1){ visibleBtns[0].click(); return; }
@@ -15160,14 +15297,14 @@ function openMenuFolder(idx){
     visibleBtns.forEach(function(orig){
       var c=orig.cloneNode(true);
       c.removeAttribute('id'); Array.prototype.forEach.call(c.querySelectorAll('[id]'),function(x){ x.removeAttribute('id'); });
-      c.removeAttribute('onclick'); c.style.display='';
+      c.removeAttribute('onclick'); c.style.display=''; var _pk=permKeyOfBtn(orig); if(_pk&&me&&me.role==='master'){ c.style.position='relative'; c.insertAdjacentHTML('beforeend',permChipHtml(_pk)); }
       c.addEventListener('click',function(ev){ ev.preventDefault(); orig.click(); });
       g.appendChild(c);
     });
     view.style.display='block';
   }
   _folderOpen=true;
-  try{ history.pushState({kind:'folder'}, ''); }catch(e){}
+  if(!silent){ try{ history.pushState({kind:'folder'}, ''); }catch(e){} }
 }
 function closeMenuFolder(){
   if(_folderOpen&&history.state&&history.state.kind==='folder'){
@@ -15276,6 +15413,15 @@ function finishLogin(){
     if(!resumeLastScreen()) go('main');
   }
   setTimeout(function(){ initAppData(); tryAutoCheckin(); checkHeatAlert(); eeCheckAutoAttendance(); if(typeof updateVocLostTabBadges==='function') updateVocLostTabBadges(); updateNotifBadge(); }, 100);
+  // 인력 배치 입력 알림을 눌러 들어온 경우 — 조장: 인력 입력 화면 / 운영팀: 입력 현황 화면으로 바로 이동
+  try{
+    var _mpq=new URLSearchParams(window.location.search);
+    if(_mpq.get('mpinput')||_mpq.get('mpstat')){
+      var _mpTabNo=_mpq.get('mpstat')?2:0;
+      setTimeout(function(){ try{ go('mp'); mpTab(_mpTabNo); }catch(e){} }, 700);
+      history.replaceState(null,'',window.location.pathname);
+    }
+  }catch(e){}
   updateStaff();
   updateFloorChart();
   updateMpSummary();
@@ -16782,6 +16928,7 @@ function mpcRender(){
 }
 // 전일 배치 저장·불러오기 — 입력 완료 때 칸별 이름을 mp_card_assign에 저장하고, 다음 날 가장 최근 저장분(8일 이내)을 읽어 같은 칸에 배치
 async function mpcSaveAssign(D,shift,team,asg){
+  if(!mpActGuard('write')) return;
   try{
     if(!D||!shift||!team||!asg||!Object.keys(asg).length) return;
     await sb.from('mp_card_assign').upsert({date:D,shift:shift,team_code:team,assign:asg,writer:me?me.name:'',updated_at:new Date().toISOString()},{onConflict:'date,shift,team_code'});
@@ -17012,6 +17159,7 @@ async function mpcPrepLoadDraft(){
   }catch(e){ console.warn('미리 배치 불러오기 실패',e); }
 }
 async function mpcPrepSave(){
+  if(!mpActGuard('write')) return;
   var st=MPC; if(st.ctx!=='prep'||!st.prepD||!st.prepD.ok) return;
   var keep={}; Object.keys(st.asg).forEach(function(k){ if((st.asg[k]||[]).length) keep[k]=st.asg[k].slice(); });
   try{
@@ -17300,6 +17448,7 @@ function renderSupportInputArea(){
   calcSupTot();
 }
 async function saveSupportEntry(){
+  if(!mpActGuard('write')) return;
   var fromTeam=document.getElementById('supFromTeam').value;
   var toTeam=document.getElementById('supToTeam').value;
   if(!toTeam){ toast('⚠️ 받는 조를 선택해주세요'); return; }
@@ -17446,6 +17595,7 @@ async function openSupportModalFor(team, shift, id){
   if(id) startSupEdit(id);
 }
 async function deleteSupEntry(id){
+  if(!mpActGuard('del')) return;
   var r=supHistRows.filter(function(x){ return x.id===id; })[0]; if(!r) return;
   if(!supCanEditTeam(r.from_team_code)){ toast('⚠️ 본인 팀의 지원 내역만 삭제할 수 있습니다'); return; }
   if(!confirm('→ '+r.to_team_code+' 지원 '+mpSupRowSum(r)+'명 기록을 삭제할까요?\n삭제하면 받는 조 인력현황에서도 빠집니다.')) return;
@@ -18695,7 +18845,7 @@ function noticePlainContent(text){ return String(text||'').replace(/\s*\[\[cpwin
 function noticeBodyHtml(text){
   var raw=String(text||'');
   var m=raw.match(/\[\[cpwin:([A-Za-z0-9_\-]+)\]\]/);
-  var h=sfRender(m?raw.replace(/\s*\[\[cpwin:[A-Za-z0-9_\-]+\]\]\s*/g,'\n').trim():raw);
+  var h=sfApplyMarkup(linkifyText(sfEsc(m?raw.replace(/\s*\[\[cpwin:[A-Za-z0-9_\-]+\]\]\s*/g,'\n').trim():raw))).replace(/\n/g,'<br>');
   if(m) h+='<div style="margin-top:16px;text-align:center"><button type="button" onclick="cpOpenWinnerFromNotice(\''+m[1]+'\')" style="padding:12px 22px;background:linear-gradient(135deg,#f59e0b,#f97316);color:white;border:none;border-radius:24px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(249,115,22,.35)">🏆 당선작 카드 보기</button></div>';
   return h;
 }
@@ -19782,7 +19932,7 @@ function updateStaff(){
   if(!_mpDataLoadedToday || !_mgrAttDataLoadedToday) return;
   // 현재(오늘) 근무 인원
   var today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
-  var yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  var yesterday=new Date(Date.now()+9*3600000-86400000).toISOString().slice(0,10);
 
   function calcDayTotal(dayKey){
     // mpDataByLeader는 오늘 데이터만 메모리에 있음
@@ -21538,6 +21688,7 @@ async function loadHandoverByShift(shift){
     el.innerHTML='<div style="text-align:center;padding:20px;color:var(--danger);font-size:14px">로드 오류: '+e.message+'</div>';
   }
 }
+function goHrAdmin(){ go('admin'); try{ adTab(7); }catch(e){} } // 전체 메뉴 → 관리자 화면의 인사발령 탭으로 바로 이동
 function adTab(n){
   tabSwitch('ad',n,9);
   if(n===7) dmInit();
@@ -21547,7 +21698,17 @@ function adTab(n){
   if(n===5) loadPwResetRequests();
   if(n===6){ loadStorageUsage(); loadDbUsage(); }
 }
-function t1TodayFill(id){ try{ var e=document.getElementById(id); if(e&&!e.value) e.value=new Date(Date.now()+9*3600000).toISOString().slice(0,10); }catch(x){} }
+function t1TodayFill(id){
+  try{
+    var e=document.getElementById(id); if(!e) return;
+    var today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+    // 비어 있거나, 앱을 켜 둔 채 날짜가 지나 어제 값이 남아 있으면 오늘로 (직접 고른 날짜는 유지)
+    if(!e.value || (e.dataset.manual!=='1' && e.value!==today)){ e.value=today; delete e.dataset.manual; }
+    // 아이폰: 숨겨진 상태에서 넣은 날짜가 화면에 안 보이는 현상 → 화면이 보인 뒤 한 번 더 지정
+    setTimeout(function(){ var v=e.value; if(v){ e.value=''; e.value=v; } },80);
+  }catch(x){}
+}
+document.addEventListener('change',function(ev){ var t=ev.target; if(t&&t.type==='date'&&ev.isTrusted&&(t.id==='vhDate'||t.id==='wvDate')) t.dataset.manual='1'; });
 function vhTab(n){tabSwitch('vh',n,3);if(n===0){autoFillBefore();t1TodayFill('vhDate');}}
 
 // ═══ 인력현황 누적 ═══
@@ -21675,6 +21836,7 @@ function mpConfCheck(sh,team,total){
   return res;
 }
 function mpConfWrite(sh,team,isDraft,ck,writer,payload){
+  if(!mpActGuard('write')) return;
   var today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
   var now=new Date().toISOString();
   var autoNow=isDraft&&ck.ok&&mpConfPastCut(sh); // 마감 시각이 이미 지났고 조건이 맞으면 바로 자동 확정
@@ -22835,6 +22997,7 @@ function wvRenderStatsOld(){
           h+='<span style="font-size:14px;color:var(--g6);font-weight:600">'+(r.dest||'')+'</span>';
           if(r.washed==='세차완료') h+='<span style="font-size:11px;font-weight:800;color:#0e7490;background:#ecfeff;border-radius:6px;padding:1px 6px">🚿 세차</span>';
           if(WV_REPAIR_TYPES.indexOf(wvNormDest(r.dest))!==-1) h+='<span style="font-size:11px;font-weight:800;color:#c2410c;background:#fff7ed;border-radius:6px;padding:1px 6px">🔧 수리</span>';
+          var _rp0=wv2RepOf(r); if(_rp0.note) h+='<span style="font-size:12px;color:#9a3412">'+eeEsc(_rp0.note)+'</span>';
           h+='<span style="font-size:12px;color:var(--g4);margin-left:auto">'+(r.name||'')+'</span>';
           h+='</div>';
         });
@@ -23295,6 +23458,19 @@ var JW_TYPES={
 };
 JW_CAT_ICONS['세정작업']='🧼'; JW_CAT_ICONS['먼지제거작업']='💨'; JW_CAT_ICONS['스팀작업']='♨️'; JW_CAT_ICONS['기타']='🛠️';
 function jwNormName(s){ return String(s||'').replace(/\s+/g,'').toLowerCase(); }
+// 수정·삭제 권한: master·admin·manager = 전체, leader·acting_leader = 본인이 작성한 기록만 (DB 정책에서도 동일하게 강제)
+function jwCanModifyRows(rows){
+  if(!me||!rows||!rows.length) return false;
+  if(me.role==='master'||me.role==='admin'||me.role==='manager') return true;
+  if(me.role==='leader'||me.role==='acting_leader') return rows.every(function(r){ return r.writer_id&&r.writer_id===me.id; });
+  return false;
+}
+function jwCanEdit(rows){ return actOk('jointwork','edit',jwCanModifyRows(rows)); }
+function jwCanDel(rows){ return actOk('jointwork','del',canDeleteWorkItem()&&jwCanModifyRows(rows)); }
+function jwDelPre(){ return actOk('jointwork','del',canDeleteWorkItem()); }
+function jwWriteLegacy(){ return !!(me&&['leader','acting_leader','manager','admin'].indexOf(me.role)!==-1); }
+function jwApplyActUI(){ try{ var w=actOk('jointwork','write',true), d=actOk('jointwork','dl',true); var t0=document.getElementById('jwT0'), t3=document.getElementById('jwT3'); if(t0) t0.style.display=w?'':'none'; if(t3) t3.style.display=d?'':'none'; if(!w){ jwTab(1); } }catch(e){} }
+// ── 작업 항목 블록 (여러 개 추가 가능, 각 블록: 작업구분(외부/내부)→작업유형→세부항목(선택)→세부 작업내역→층→세부위치→투입인원) ──
 function jwAddItemBlock(prefill,parentBid){
   jwItemSeq++;
   var bid='jwi'+jwItemSeq;
@@ -23415,6 +23591,45 @@ function jwPickScope(bid,val,el){
   st.scope=val;
   Array.from(document.getElementById(bid+'_scopeG').children).forEach(function(c){ c.classList.toggle('on', c===el); });
 }
+var JW_CAT_SVG=(function(){
+  function w(p){ return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'; }
+  return {
+    '세정작업': w('<path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/>'),
+    '먼지제거작업': w('<path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/>'),
+    '스팀작업': w('<path d="M8 3c-1.5 1.5 1.5 3 0 4.5S8 10 8 10"/><path d="M12 3c-1.5 1.5 1.5 3 0 4.5S12 10 12 10"/><path d="M16 3c-1.5 1.5 1.5 3 0 4.5S16 10 16 10"/><path d="M4 14h16v1a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-1z"/>'),
+    '기타': w('<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>')
+  };
+})();
+['세정작업','먼지제거작업','스팀작업','기타'].forEach(function(k){ JW_CAT_ICONS[k]=JW_CAT_SVG[k].replace('width="24" height="24"','width="14" height="14" style="vertical-align:-2px"'); });   // 목록·통계에서도 이모지 대신 단색 선 아이콘
+function jwBuildCategoryButtonsInBlock(bid){
+  var wrap=document.getElementById(bid+'_catG');
+  if(!wrap) return;
+  wrap.innerHTML='';
+  var state=jwItemState[bid];
+  var extraCats=(state?state.categories:[]).filter(function(c){return !JW_TYPES[c];});   // 과거 방식 대분류 기록을 수정할 때만 표시
+  var _selCats=(state?state.categories.slice():[]);
+  Object.keys(jwItemState).forEach(function(k){ if(jwItemState[k].parent===bid) jwItemState[k].categories.forEach(function(c){ if(_selCats.indexOf(c)===-1) _selCats.push(c); }); });
+  Object.keys(JW_TYPES).concat(extraCats).forEach(function(cat){
+    var b=document.createElement('div');
+    b.className='rp'+((_selCats.indexOf(cat)!==-1)?' on':''); b.innerHTML='<div class="jw-cat"><i>'+(JW_CAT_SVG[cat]||JW_CAT_SVG['기타'])+'</i><span></span></div>'; b.querySelector('span').textContent=cat;
+    b.onclick=function(){ jwTypeToggle(bid,cat); };
+    wrap.appendChild(b);
+  });
+}
+function jwToggleCategoryInBlock(bid,cat){
+  var state=jwItemState[bid]; if(!state) return;
+  if(state.categories[0]===cat && JW_TYPES[cat]){ state.categories=[]; }   // 같은 유형을 다시 누르면 해제
+  else{ state.categories=[cat]; }
+  var c0=state.categories[0]||'';
+  state.workSel.forEach(function(s){ s.cat=c0; });
+  var std=JW_TYPES[c0]||[];
+  if(c0 && !state.legacy) state.subs=state.subs.filter(function(x){ return std.indexOf(x)!==-1 || state._subKeep; });
+  state.workSel.forEach(function(s){ if(s.sub && state.subs.indexOf(s.sub)===-1) s.sub=''; });
+  if(state.subs.indexOf(state.activeSub)===-1) state.activeSub=state.subs[0]||'';
+  jwBuildCategoryButtonsInBlock(bid);
+  jwRenderSubsInBlock(bid);
+  jwRenderNamesInBlock(bid);
+}
 function jwCommitSubEtc(bid){
   var st=jwItemState[bid]; var el=document.getElementById(bid+'_subEtc'); if(!st||!el) return;
   var v=String(el.value||'').trim().replace(/\s+/g,' '); if(!v) return;
@@ -23449,6 +23664,7 @@ function jwRenderSubsInBlock(bid){
     g.appendChild(b);
   });
 }
+// 이전에 입력한 작업 내역(내 팀·조 → 필요 시 전체) 목록
 function jwRenderHistInBlock(bid){
   var st=jwItemState[bid]; var box=document.getElementById(bid+'_histG'); if(!box||!st) return;
   var rows=(jointWorkData||[]).filter(function(r){ return r.record_type!=='replace' && r.work_name && r.category; });
@@ -23478,6 +23694,7 @@ function jwRenderHistInBlock(bid){
 }
 function jwToggleHistExp(bid){ var st=jwItemState[bid]; if(!st) return; st.histExp=!st.histExp; jwRenderHistInBlock(bid); }
 function jwToggleHistAll(bid){ var st=jwItemState[bid]; if(!st) return; st.histAll=!st.histAll; jwRenderHistInBlock(bid); }
+// 선택된 작업 내역 목록(각각 수정 가능)
 function jwRenderNamesInBlock(bid){
   var st=jwItemState[bid]; var box=document.getElementById(bid+'_nameList'); if(!box||!st) return;
   box.innerHTML='';
@@ -23742,6 +23959,7 @@ function setJwRange(el,range){
 }
 async function dlJointWork(){
   if(!canDownload()) return;
+  if(!actOk('jointwork','dl',true)){ toast('⚠️ 다운로드 권한이 없습니다'); return; }
   var from=document.getElementById('jwDlFrom').value;
   var to=document.getElementById('jwDlTo').value;
   var filtered=jointWorkData.slice();
@@ -23798,6 +24016,11 @@ function jwToggleTeam(el,code){
   jwAutoHead();
 }
 // ─ 참여 인원 (일지 연동) ─
+function jwPartToggleBox(open){
+  var b=document.getElementById('jwPartBox'), a=document.getElementById('jwPartArrow'); if(!b) return;
+  var show=(typeof open==='boolean')?open:(b.style.display==='none');
+  b.style.display=show?'flex':'none'; if(a) a.textContent=show?'▼':'▶';
+}
 var jwParts={}, jwPartEmps={}, jwPartLastN=0;
 async function jwPartRender(){
   var wrap=document.getElementById('jwPartWrap'), box=document.getElementById('jwPartBox');
@@ -24045,6 +24268,7 @@ function jwResetForm(){
 }
 async function subJointWork(){
   if(!canWrite()) return;
+  if(!jwEditId&&!jwEditBatchKey&&!actOk('jointwork','write',jwWriteLegacy())){ toast('⚠️ 작성 권한이 없습니다'); return; }
   var date=document.getElementById('jwDate').value;
   var note=document.getElementById('jwNote').value.trim();
   var shift=jwUpdateShiftBadge();
@@ -24144,12 +24368,17 @@ async function subJointWork(){
     if(jwEditId){
       if(rows.length!==1){ toast('⚠️ 수정 모드에서는 대분류·작업명을 1개씩만 선택해주세요 (여러 개는 새 항목으로 등록해주세요)'); return; }
       // 수정 모드: 항목 1개만 지원(단일 row update)
-      res=await sb.from('joint_work_data').update(rows[0]).eq('id',jwEditId);
+      var _orig=(jointWorkData||[]).filter(function(x){ return x.id===jwEditId; });
+      if(!jwCanEdit(_orig)){ toast('⚠️ 수정 권한이 없습니다 (조장은 본인이 작성한 기록만 수정할 수 있습니다)'); return; }
+      res=await sb.from('joint_work_data').update(rows[0]).eq('id',jwEditId).select('id');
+      if(!res.error && !(res.data&&res.data.length)){ toast('⚠️ 수정되지 않았습니다 (권한 없음 또는 이미 삭제된 기록)'); return; }
     }else if(jwEditBatchKey){
       // 묶음 전체 수정 모드: 원본 항목 삭제 후 새로 작성한 항목들로 교체 (batch_id는 원본 유지)
       if(!rows.length){ toast('작업 항목을 1개 이상 입력해주세요'); return; }
       rows.forEach(function(rw){ rw.batch_id=jwEditBatchKey; });
-      var delRes=await sb.from('joint_work_data').delete().in('id',jwEditIds);
+      var _origG=(jointWorkData||[]).filter(function(x){ return jwEditIds.indexOf(x.id)!==-1; });
+      if(!jwCanEdit(_origG)){ toast('⚠️ 수정 권한이 없습니다 (조장은 본인이 작성한 기록만 수정할 수 있습니다)'); return; }
+      var delRes=await sb.from('joint_work_data').delete().in('id',jwEditIds).select('id');
       if(delRes.error){ toast('수정 오류: '+_safeErrMsg(delRes.error)); return; }
       res=await sb.from('joint_work_data').insert(rows);
     }else{
@@ -24181,6 +24410,7 @@ function jwSchedToggleNewTeam(el,tc){
   else{ jwSchedNewTeams.push(tc); el.classList.add('on'); }
 }
 async function jwSchedAddOne(){
+  if(!actOk('jointwork','write',jwWriteLegacy())){ toast('⚠️ 작성 권한이 없습니다'); return; }
   if(!canWrite()) return;
   var floor=(document.getElementById('jwSchedNewFloor').value||'').trim();
   var loc=(document.getElementById('jwSchedNewLoc').value||'').trim();
@@ -24203,6 +24433,7 @@ async function jwSchedAddOne(){
   }catch(e){ toast('추가 오류: '+String(_safeErrMsg(e)||e)); }
 }
 async function jwSchedDownload(){
+  if(!actOk('jointwork','dl',true)){ toast('⚠️ 다운로드 권한이 없습니다'); return; }
   if(!jwScheduleData.length){ toast('다운로드할 스케줄이 없습니다'); return; }
   var header=['팀','층','세부위치','대분류','작업내역'];
   var rows=[header];
@@ -24221,6 +24452,7 @@ async function jwSchedDownload(){
   }catch(e){ toast('⚠️ 다운로드 실패: '+_safeErrMsg(e)); }
 }
 function jwSchedUpload(inputEl){
+  if(!actOk('jointwork','write',jwWriteLegacy())){ toast('⚠️ 작성 권한이 없습니다'); try{ inputEl.value=''; }catch(e){} return; }
   var file=inputEl.files[0]; if(!file) return;
   if(!_validateFileList([file], ['.xlsx','.xls'], 15).length){ inputEl.value=''; return; }
   var reader=new FileReader();
@@ -24447,6 +24679,7 @@ function eeAddScheduleRow(existing){
       +'<input type="time" class="ri eeSchedEnd" value="'+(existing&&existing.end_time?existing.end_time:'')+'" style="flex:1;margin-bottom:0">'
     +'</div>'
     +'<input type="text" class="ri eeSchedLoc" placeholder="장소" value="'+(existing&&existing.location?eeEsc(existing.location):'')+'" style="margin-bottom:7px">'
+    +'<input type="number" min="1" inputmode="numeric" class="ri eeSchedCap" placeholder="신청 인원 제한 (비우면 제한 없음)" value="'+(existing&&existing.capacity?existing.capacity:'')+'" style="margin-bottom:7px">'
     +'<div style="display:flex;align-items:center;gap:8px">'
       +'<button type="button" onclick="eeSetVenueGps(\''+rid+'\')" style="padding:7px 11px;background:var(--navy-bg);color:var(--navy);border:none;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">📍 현재 위치를 교육장 좌표로 저장</button>'
       +'<span class="eeSchedGpsStatus" style="font-size:11px;color:var(--g4)">'+((existing&&existing.venue_lat)?'✅ 좌표 저장됨':'미설정 (선택사항 — QR참석확인 시 GPS 보조인증용)')+'</span>'
@@ -24689,6 +24922,7 @@ async function eeSubmitEvent(){
   var content=(document.getElementById('eeContent').value||'').trim()||null;
   var deadline=document.getElementById('eeDeadline').value||null;
   var note=(document.getElementById('eeNote').value||'').trim()||null;
+  var allowMulti=!!(document.getElementById('eeAllowMulti')&&document.getElementById('eeAllowMulti').checked);
 
   var rows=Array.from(document.querySelectorAll('#eeScheduleRows > div'));
   if(!rows.length){ toast('⚠️ 일정을 최소 1개 이상 추가하세요'); return; }
@@ -24768,6 +25002,7 @@ async function eeSubmitEvent(){
   document.getElementById('eeContent').value='';
   document.getElementById('eeDeadline').value='';
   document.getElementById('eeNote').value='';
+  document.getElementById('eeAllowMulti').checked=false;
   document.getElementById('eeCatCustom').value='';
   document.getElementById('eeScheduleRows').innerHTML='';
   eeSetCat(document.querySelector('#eeCatG .rp'),'교육');
@@ -24794,6 +25029,7 @@ async function eeEditEvent(eventId){
   document.getElementById('eeContent').value=ev.content||'';
   document.getElementById('eeDeadline').value=ev.apply_deadline||'';
   document.getElementById('eeNote').value=ev.note||'';
+  document.getElementById('eeAllowMulti').checked=!!ev.allow_multi;
   var catBtn=Array.from(document.querySelectorAll('#eeCatG .rp')).find(function(p){ return p.textContent===ev.category; })||document.querySelector('#eeCatG .rp');
   eeSetCat(catBtn, ev.category==='기타'?'기타':catBtn.textContent);
   if(ev.category==='기타') document.getElementById('eeCatCustom').value=ev.category_custom||'';
@@ -24845,7 +25081,7 @@ function eeFillYearFilter(){
   var years={};
   eeEventsCache.forEach(function(e){ (e._schedules||[]).forEach(function(s){ if(s.event_date) years[s.event_date.slice(0,4)]=true; }); });
   var thisYear=String(new Date(Date.now()+9*3600000).getUTCFullYear());
-  years[thisYear]=true;
+  years[thisYear]=true; years[String(+thisYear+1)]=true;
   var yearList=Object.keys(years).sort(function(a,b){return b-a;});
   var prevVal=sel.value;
   sel.innerHTML='<option value="">전체 연도</option>'+yearList.map(function(y){ return '<option value="'+y+'">'+y+'년</option>'; }).join('');
@@ -25071,6 +25307,26 @@ async function eeSubmitApply(){
     console.error('[eeSubmitApply 오류]', err);
     toast('⚠️ 신청 중 오류가 발생했습니다: '+String(err&&_safeErrMsg(err)||err));
   }
+}
+
+async function eeCancelMyApply(){
+  var eventId=eeApplyCurEventId;
+  var empId=(document.getElementById('eeApplyEmpId').value||'').trim(), name=(document.getElementById('eeApplyName').value||'').trim();
+  if(!eventId||!empId||!name){ toast('⚠️ 사번과 성명을 입력하세요'); return; }
+  try{
+    var vr=await sb.rpc('edu_verify_emp',{p_emp_no:empId,p_name:name});
+    if(vr&&vr.error){ toast('⚠️ 사번 확인 실패: '+_safeErrMsg(vr.error)); return; }
+    if(!vr||vr.data!=='ok'){ toast('⚠️ 사번과 성명이 명부와 일치하지 않습니다'); return; }
+    var res=await sb.from('edu_applications').select('id,schedule_id').eq('event_id',eventId).eq('employee_id',empId);
+    var rows=res.data||[]; if(!rows.length){ toast('취소할 신청내역이 없습니다'); return; }
+    var ev=(eeEventsCache||[]).find(function(e){ return e.id===eventId; }); var today=kstDate();
+    var ok=rows.filter(function(r){ var sc=((ev&&ev._schedules)||[]).find(function(x){return x.id===r.schedule_id;}); return !sc||!sc.event_date||sc.event_date>=today; });
+    if(!ok.length){ toast('⚠️ 이미 지난 일정은 취소할 수 없습니다'); return; }
+    if(!confirm(name+'님의 신청 '+ok.length+'건을 취소할까요?')) return;
+    for(var i=0;i<ok.length;i++){ await sb.from('edu_applications').delete().eq('id',ok[i].id); }
+    toast('✅ 신청이 취소되었습니다');
+    eeTab(0);
+  }catch(err){ toast('⚠️ 취소 중 오류: '+String(err&&_safeErrMsg(err)||err)); }
 }
 
 // ═══ 관리자 신청현황 ═══
@@ -25983,7 +26239,7 @@ function jwKoParticle(word){
 }
 function renderJointWorkList(){
   var list=document.getElementById('jwList'); if(!list) return;
-  var isAdminOnly=canDeleteWorkItem();
+  var isAdminOnly=jwDelPre();
   var mfEl=document.getElementById('jwFilterMonth'); var mf=mfEl?mfEl.value:'';
   var dfEl=document.getElementById('jwFilterDate'); var df=dfEl?dfEl.value:'';
   var tfEl=document.getElementById('jwFilterTeam'); var tf=tfEl?tfEl.value:'';
@@ -26049,29 +26305,32 @@ function renderJointWorkList(){
     h+='<div style="margin-top:8px;font-size:10px;color:var(--g3)">작성자: '+(g.writer||'')+'</div>';
     h+='<div style="margin-top:8px;text-align:right;display:flex;gap:6px;justify-content:flex-end">';
     var allHaveCategory=g.rows.every(function(r){return !!r.category;});
-    if(allHaveCategory){
+    var _canMod=jwCanEdit(g.rows), _canDelRow=jwCanDel(g.rows);
+    if(allHaveCategory && _canMod){
       if(g.rows.length>1){
         h+='<button onclick="openJwEditGroup(\''+g.key+'\')" style="background:var(--g1);border:1px solid var(--g2);border-radius:8px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--g6);cursor:pointer">✏️ 수정</button>';
       }else{
         h+='<button onclick="openJwEdit('+g.rows[0].id+')" style="background:var(--g1);border:1px solid var(--g2);border-radius:8px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--g6);cursor:pointer">✏️ 수정</button>';
       }
     }
-    if(isAdminOnly){h+='<button onclick="deleteJwBatch(\''+g.key+'\')" style="background:var(--danger-bg);border:1px solid rgba(217,64,64,.25);border-radius:8px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--danger);cursor:pointer">🗑 삭제'+(g.rows.length>1?' (전체)':'')+'</button>';}
+    if(isAdminOnly && _canDelRow){h+='<button onclick="deleteJwBatch(\''+g.key+'\')" style="background:var(--danger-bg);border:1px solid rgba(217,64,64,.25);border-radius:8px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--danger);cursor:pointer">🗑 삭제'+(g.rows.length>1?' (전체)':'')+'</button>';}
     h+='</div>';
     h+='</div></div>';
   });
   list.innerHTML=h;
 }
 async function deleteJwBatch(key){
-  if(!canDeleteWorkItem()){ toast('⚠️ 삭제 권한이 없습니다'); return; }
+  if(!jwDelPre()){ toast('⚠️ 삭제 권한이 없습니다'); return; }
   if(!canWrite()) return;
   var rows=(jointWorkData||[]).filter(function(r){ return (r.batch_id||('__row_'+r.id))===key; });
   if(!rows.length) return;
   if(!confirm(rows.length>1?('묶인 '+rows.length+'건을 모두 삭제하시겠습니까?'):'이 기록을 삭제하시겠습니까?')) return;
   try{
     var ids=rows.map(function(r){return r.id;});
-    var res=await sb.from('joint_work_data').delete().in('id',ids);
+    if(!jwCanDel(rows)){ toast('⚠️ 삭제 권한이 없습니다 (조장은 본인이 작성한 기록만 가능합니다)'); return; }
+    var res=await sb.from('joint_work_data').delete().in('id',ids).select('id');
     if(res.error){ toast('삭제 오류: '+_safeErrMsg(res.error)); return; }
+    if((res.data||[]).length!==ids.length){ toast('⚠️ 삭제되지 않은 기록이 있습니다 (권한 없음)'); loadJointWorkFromDB(); return; }
     logDeletion('공동작업', rows.map(function(r){return (r.teams||r.location||'')+' '+(r.category||'');}).join(' / ').slice(0,300));
     toast('🗑 삭제되었습니다');
     loadJointWorkFromDB();
@@ -26099,14 +26358,14 @@ function jwEditSelected(key){
   openJwEdit(ids[0]);
 }
 async function jwDeleteSelected(key){
-  if(!canDeleteWorkItem()){ toast('⚠️ 삭제 권한이 없습니다'); return; }
+  if(!jwDelPre()){ toast('⚠️ 삭제 권한이 없습니다'); return; }
   if(!canWrite()) return;
   var ids=jwGetSelectedIds(key);
   if(!ids.length){ toast('삭제할 항목을 선택해주세요'); return; }
   if(!confirm(ids.length+'건을 삭제하시겠습니까?')) return;
   try{
     var targets=(jointWorkData||[]).filter(function(r){ return ids.indexOf(r.id)!==-1; });
-    if(!jwCanModifyRows(targets)){ toast('⚠️ 삭제 권한이 없습니다 (leader는 본인이 작성한 기록만 가능합니다)'); return; }
+    if(!jwCanDel(targets)){ toast('⚠️ 삭제 권한이 없습니다 (조장은 본인이 작성한 기록만 가능합니다)'); return; }
     var res=await sb.from('joint_work_data').delete().in('id',ids).select('id');
     if(res.error){ toast('삭제 오류: '+_safeErrMsg(res.error)); return; }
     if((res.data||[]).length!==ids.length){ toast('⚠️ 삭제되지 않은 기록이 있습니다 (권한 없음)'); loadJointWorkFromDB(); return; }
@@ -26119,6 +26378,7 @@ function openJwEditGroup(key){
   if(!canWrite()) return;
   var rows=(jointWorkData||[]).filter(function(r){ return (r.batch_id||('__row_'+r.id))===key; });
   if(!rows.length) return;
+  if(!jwCanEdit(rows)){ toast('⚠️ 수정 권한이 없습니다 (조장은 본인이 작성한 기록만 수정할 수 있습니다)'); return; }
   if(!rows.every(function(r){return !!r.category;})){
     toast('⚠️ 구분 이전 방식으로 작성된 기록은 수정할 수 없습니다. 삭제 후 새로 등록해주세요.');
     return;
@@ -26165,6 +26425,7 @@ function openJwEdit(id){
   if(!canWrite()) return;
   var r=jointWorkData.find(function(x){return x.id===id;});
   if(!r) return;
+  if(!jwCanEdit([r])){ toast('⚠️ 수정 권한이 없습니다 (조장은 본인이 작성한 기록만 수정할 수 있습니다)'); return; }
   if(!r.category){
     toast('⚠️ 구분 이전 방식으로 작성된 기록은 수정할 수 없습니다. 삭제 후 새로 등록해주세요.');
     return;
@@ -26219,13 +26480,15 @@ function openJwEdit(id){
   toast('수정 모드 (항목 1개만 수정 가능합니다)');
 }
 async function deleteJw(id){
-  if(!canDeleteWorkItem()){ toast('⚠️ 삭제 권한이 없습니다'); return; }
+  if(!jwDelPre()){ toast('⚠️ 삭제 권한이 없습니다'); return; }
   if(!canWrite()) return;
   if(!confirm('이 공동작업 기록을 삭제하시겠습니까?')) return;
   try{
     var target=(jointWorkData||[]).find(function(r){return r.id===id;});
-    var res=await sb.from('joint_work_data').delete().eq('id',id);
+    if(target&&!jwCanDel([target])){ toast('⚠️ 삭제 권한이 없습니다 (조장은 본인이 작성한 기록만 가능합니다)'); return; }
+    var res=await sb.from('joint_work_data').delete().eq('id',id).select('id');
     if(res.error){ toast('삭제 실패: '+_safeErrMsg(res.error)); return; }
+    if(!(res.data&&res.data.length)){ toast('⚠️ 삭제되지 않았습니다 (권한 없음)'); return; }
     logDeletion('공동작업', target?((target.teams||target.location||'')+' '+(target.category||'')):('id:'+id));
     jointWorkData=jointWorkData.filter(function(r){return r.id!==id;});
     renderJointWorkList();
@@ -26481,6 +26744,7 @@ function loadJointWorkScreen(){
   loadJwSuggestions();
   loadJointWorkFromDB();
   loadJointWorkSchedule();
+  jwApplyActUI();
   var now=new Date(Date.now()+9*3600000);
   var tm=now.getUTCFullYear()+'-'+jwPad(now.getUTCMonth()+1);
   var mf=document.getElementById('jwFilterMonth'); if(mf) mf.value=tm;
@@ -26802,6 +27066,7 @@ function calcNightSpecial(idPrefix){
   });
   var el=document.getElementById(idPrefix+'Tot');
   if(el){el.textContent=s;}
+  if(idPrefix==='ns'){ try{ mpAttRefresh(); }catch(e){} }
 }
 var _nsPending=null;
 function subNightSpecial(draft){
@@ -27172,7 +27437,7 @@ function kxCollect(){ return KX.items.filter(function(x){ return String(x.text||
 // ── 분석 탭 ──
 async function kxOpenAnalysis(){
   var sel=document.getElementById('kxYear'); var now=new Date().getFullYear();
-  if(sel&&!sel.options.length){ for(var y=now;y>=now-3;y--) sel.insertAdjacentHTML('beforeend','<option value="'+y+'">'+y+'년</option>'); }
+  if(sel&&!sel.options.length){ for(var y=now+1;y>=now-3;y--) sel.insertAdjacentHTML('beforeend','<option value="'+y+'">'+y+'년</option>'); }
   kxLoadTargets().then(function(){ kxAnalysis(); }); kxAnalysis();
 }
 async function kxLoadTargets(){
@@ -27182,13 +27447,13 @@ async function kxLoadTargets(){
 }
 function kxYearChange(){ kxLoadTargets().then(kxAnalysis); }
 function kxBars(vals,labels,color,fmt){
-  var W=320,H=110,pl=24,pb=18,n=vals.length, mx=Math.max.apply(null,vals.map(function(v){return v||0;}).concat([1]));
+  var wide=(window.innerWidth>=900), fs=wide?12:9.5, W=wide?640:320,H=wide?140:110,pl=wide?30:24,pb=wide?22:18,n=vals.length, mx=Math.max.apply(null,vals.map(function(v){return v||0;}).concat([1]));
   var bw=(W-pl)/n, s='<svg viewBox="0 0 '+W+' '+(H+pb)+'" style="width:100%;height:auto;display:block">';
-  [0,0.5,1].forEach(function(g){ var yy=H-g*(H-14); s+='<line x1="'+pl+'" x2="'+W+'" y1="'+yy+'" y2="'+yy+'" stroke="#e5e7eb" stroke-width="1"/><text x="2" y="'+(yy+3)+'" font-size="9" fill="#9ca3af">'+(Math.round(mx*g*10)/10)+'</text>'; });
+  [0,0.5,1].forEach(function(g){ var yy=H-g*(H-14); s+='<line x1="'+pl+'" x2="'+W+'" y1="'+yy+'" y2="'+yy+'" stroke="#e5e7eb" stroke-width="1"/><text x="2" y="'+(yy+3)+'" font-size="'+(wide?11:9)+'" fill="#9ca3af">'+(Math.round(mx*g*10)/10)+'</text>'; });
   vals.forEach(function(v,i){ var x=pl+i*bw+bw*0.2, w=bw*0.6;
-    if(v==null){ s+='<text x="'+(x+w/2)+'" y="'+(H-4)+'" font-size="9" text-anchor="middle" fill="#cbd5e1">-</text>'; }
-    else { var h=Math.max(1,(v/mx)*(H-14)); s+='<rect x="'+x+'" y="'+(H-h)+'" width="'+w+'" height="'+h+'" rx="3" fill="'+color+'"/><text x="'+(x+w/2)+'" y="'+(H-h-3)+'" font-size="9.5" text-anchor="middle" fill="#334155" font-weight="700">'+(fmt?fmt(v):v)+'</text>'; }
-    s+='<text x="'+(x+w/2)+'" y="'+(H+12)+'" font-size="9.5" text-anchor="middle" fill="#64748b">'+labels[i]+'</text>'; });
+    if(v==null){ s+='<text x="'+(x+w/2)+'" y="'+(H-4)+'" font-size="'+fs+'" text-anchor="middle" fill="#cbd5e1">-</text>'; }
+    else { var h=Math.max(1,(v/mx)*(H-14)); s+='<rect x="'+x+'" y="'+(H-h)+'" width="'+w+'" height="'+h+'" rx="3" fill="'+color+'"/><text x="'+(x+w/2)+'" y="'+(H-h-3)+'" font-size="'+fs+'" text-anchor="middle" fill="#334155" font-weight="700">'+(fmt?fmt(v):v)+'</text>'; }
+    s+='<text x="'+(x+w/2)+'" y="'+(H+(wide?15:12))+'" font-size="'+fs+'" text-anchor="middle" fill="#64748b">'+labels[i]+'</text>'; });
   return s+'</svg>';
 }
 function kxHBars(rows,color){
@@ -27206,16 +27471,69 @@ function kxAnalysis(){
   var lastIdx=-1; voc.forEach(function(v,i){ if(v!==null) lastIdx=i; });
   var prev=lastIdx>0&&voc[lastIdx-1]!==null?voc[lastIdx-1]:null, curV=lastIdx>=0?voc[lastIdx]:null;
   var delta=(prev!==null&&curV!==null)?curV-prev:null, pk=have.length?Math.max.apply(null,have):0, pkM=voc.indexOf(pk)+1;
-  var h='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">'
-   +[['누적 VOC',tot+'건','var(--navy)'],['월평균',avg+'건','var(--navy)'],['전월 대비',delta===null?'-':((delta>0?'▲ +':delta<0?'▼ ':'● ')+delta),delta>0?'var(--danger)':delta<0?'var(--success)':'var(--g5)'],['최다월',have.length?(pkM+'월 '+pk+'건'):'-','var(--warn)']]
-     .map(function(c){ return '<div style="background:white;border:1px solid var(--g2);border-radius:10px;padding:8px 4px;text-align:center"><div style="font-size:11px;color:var(--g4)">'+c[0]+'</div><div style="font-size:14.5px;font-weight:900;color:'+c[2]+'">'+c[1]+'</div></div>'; }).join('')+'</div>';
-  h+='<div class="card"><div class="cb"><div style="font-size:14.5px;font-weight:800;margin-bottom:6px">📈 VOC 및 민원 발생건수 (월별)</div>'+kxBars(voc,lab,'#e0a53a')+'</div></div>';
-  h+='<div class="card"><div class="cb"><div style="font-size:14.5px;font-weight:800;margin-bottom:6px">🔎 대내외 점검 지적건수 (월별)</div>'+kxBars(ins,lab,'#6b7fd7')+'</div></div>';
+  // ── 월×지표 한눈에 (초록=목표 안 · 빨강=목표 밖) ──
+  var agg=function(idx){ var vs=mons.map(function(m){return num(m,'kpi'+idx);}).filter(function(v){return v!==null;}); if(!vs.length) return null; var s=vs.reduce(function(a,b){return a+b;},0); return (idx<=2)?s:Math.round(s/vs.length*10)/10; };
+  var low={1:1,2:1}; // 낮을수록 좋은 지표
+  var tgOf=function(i){ var t=KX.targets[i]; return (t===undefined||t===null||t==='')?null:Number(t); };
+  var fn=function(v){ return String(Math.round(v*100)/100); };
+  var cellOk=function(i,v){ var t=tgOf(i); if(t===null||v===null) return null; return i===1?(v<=t/12+1e-9):(low[i]?(v<=t):(v>=t)); };
+  var BG={ok:'#e4f5ec',no:'#fbe9e7',na:'#f1f3f5'};
+  var rowsH='', blkH='';
+  for(var i=1;i<=6;i++){
+    var t=tgOf(i), cur=agg(i), ok=(cur!==null&&t!==null)?(low[i]?(cur<=t):(cur>=t)):null, un=KPI_UNITS[i-1];
+    var pill=ok===null?'<span class="kxPill na">-</span>':ok?'<span class="kxPill ok">✔ 달성</span>':'<span class="kxPill no">✖ 미달</span>';
+    var tds='', cells='';
+    mons.forEach(function(m){
+      var v=num(m,'kpi'+i), c=cellOk(i,v), bg=v===null?BG.na:(c===null?'#fff':(c?BG.ok:BG.no));
+      tds+='<td style="background:'+bg+(v===null?';color:#cbd5e1':'')+'">'+(v===null?'-':fn(v))+'</td>';
+      cells+='<div style="background:'+bg+';color:'+(v===null?'#cbd5e1':'var(--g8)')+'"><small>'+m+'월</small>'+(v===null?'-':fn(v))+'</div>';
+    });
+    var tgTxt=t===null?'-':fn(t)+un;
+    rowsH+='<tr><th>'+i+'. '+kxEsc(KPI_LABELS[i-1])+'</th>'+tds+'<td class="kxSum">'+(cur===null?'-':fn(cur)+un)+'</td><td class="kxTg">'+tgTxt+'</td><td>'+pill+'</td></tr>';
+    blkH+='<div class="card kxBlk"><div class="cb"><div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><b style="flex:1;font-size:14.5px">'+i+'. '+kxEsc(KPI_LABELS[i-1])+'</b>'+pill+'</div><div class="kxCells">'+cells+'</div><div style="font-size:12.5px;color:var(--g4);margin-top:8px">'+(low[i]?'누적':'평균')+' <b style="color:var(--navy);font-size:14px">'+(cur===null?'-':fn(cur)+un)+'</b> · 목표 '+tgTxt+'</div></div></div>';
+  }
+  // ── 분석 요약 (입력된 수치로 자동 계산) ──
+  var nowM=(y===new Date().getFullYear())?(new Date().getMonth()+1):12;
+  var sm=[]; // [아이콘, 색, 문장]
+  var okN=0, noList=[], naN=0;
+  for(var q=1;q<=6;q++){ var tq=tgOf(q), cq=agg(q); if(tq===null||cq===null){ naN++; continue; } var oq=low[q]?(cq<=tq):(cq>=tq); if(oq) okN++; else noList.push(KPI_LABELS[q-1]); }
+  sm.push([noList.length?'⚠':'✔', noList.length?'var(--danger)':'var(--success)', '6개 지표 중 <b>'+okN+'개 목표 달성</b>'+(noList.length?' · 미달: <b>'+noList.map(kxEsc).join(', ')+'</b>':'')+(naN?' · 목표 미입력 '+naN+'개':'')]);
+  var tv=tgOf(1);
+  if(have.length){
+    var sv='VOC 누적 <b>'+tot+'건</b>'+(tv?' (연 목표 '+tv+'건의 <b>'+Math.round(tot/tv*100)+'%</b>)':'')+' · 입력된 '+have.length+'개월 월평균 <b>'+avg+'건</b>';
+    var okV=true;
+    if(tv){ var mt=Math.round(tv/12*10)/10; var proj=Math.round(avg*12); okV=proj<=tv; sv+=' · 월 기준('+mt+'건) '+(avg>mt?'초과':'이내')+' · 이 추세면 연말 약 <b>'+proj+'건</b>으로 목표 '+(okV?'이내':'<b style="color:var(--danger)">초과 예상</b>'); }
+    sm.push([okV?'✔':'⚠', okV?'var(--success)':'var(--warn)', sv]);
+    var pkMs=[]; voc.forEach(function(v,ix){ if(v!==null&&v===pk) pkMs.push(ix+1); });
+    var qs=[0,3,6,9].map(function(st){ return voc.slice(st,st+3).reduce(function(a,b){return a+(b||0);},0); }), qmx=Math.max.apply(null,qs), qi=qs.indexOf(qmx)+1;
+    var s2='VOC 최다월 <b>'+pkMs.join('·')+'월('+pk+'건)</b> · 최다 분기 <b>'+qi+'분기('+qmx+'건)</b> · 분기별 '+qs.map(function(v,ix){return (ix+1)+'Q '+v;}).join(' / ');
+    var ids=[]; voc.forEach(function(v,ix){ if(v!==null) ids.push(ix); });
+    if(ids.length>=2){ var l1=ids[ids.length-1], l0=ids[ids.length-2], dd=voc[l1]-voc[l0]; s2+=' · 최근 '+(l1+1)+'월은 '+(l0+1)+'월 대비 <b style="color:'+(dd>0?'var(--danger)':dd<0?'var(--success)':'var(--g5)')+'">'+(dd>0?'▲ '+dd+'건 증가':dd<0?'▼ '+(-dd)+'건 감소':'변동 없음')+'</b>'; }
+    sm.push(['📈','var(--navy)',s2]);
+    if(tv){ var mt2=tv/12, ex=[]; voc.forEach(function(v,ix){ if(v!==null&&v>mt2+1e-9) ex.push(ix+1); }); sm.push([ex.length?'⚠':'✔', ex.length?'var(--warn)':'var(--success)', 'VOC가 월 기준('+(Math.round(mt2*10)/10)+'건)을 넘은 달: '+(ex.length?'<b>'+ex.join('·')+'월 ('+ex.length+'개월)</b>':'없음')]); }
+  }
+  var t2=tgOf(2), c2=agg(2);
+  if(c2!==null) sm.push([(t2===null||c2<=t2)?'✔':'⚠', (t2===null||c2<=t2)?'var(--success)':'var(--danger)', '대내외 점검 지적 누적 <b>'+c2+'건</b>'+(t2!==null?' (목표 '+t2+'건 이하)':'')]);
+  var bad=[];
+  for(var r3=3;r3<=6;r3++){ var t3=tgOf(r3); if(t3===null) continue; mons.forEach(function(m){ var v=num(m,'kpi'+r3); if(v!==null&&v<t3) bad.push(m+'월 '+KPI_LABELS[r3-1].replace(/\(.*\)/,'')+' <b>'+fn(v)+'%</b>(목표 '+fn(t3)+'%)'); }); }
+  sm.push([bad.length?'⚠':'✔', bad.length?'var(--warn)':'var(--success)', '월별 목표 미달(%지표): '+(bad.length?bad.join(' · '):'없음')]);
+  var miss=[]; for(var mm=1;mm<nowM;mm++){ if(num(mm,'kpi1')===null&&num(mm,'kpi3')===null) miss.push(mm+'월'); }
+  if(miss.length) sm.push(['📝','var(--g5)','미입력 월: <b>'+miss.join(', ')+'</b> (입력 탭에서 입력하면 분석에 반영됩니다)']);
+  var sumH='<div class="card"><div class="cb"><div style="font-size:15px;font-weight:900;margin-bottom:8px">📊 분석 요약 <span style="font-size:12px;font-weight:600;color:var(--g4)">'+y+'년 · 입력된 수치로 자동 계산</span></div>'
+    +sm.map(function(x){ return '<div style="display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--g1);font-size:14px;line-height:1.55;color:var(--g7)"><span style="flex:0 0 22px;text-align:center;color:'+x[1]+';font-weight:900">'+x[0]+'</span><div style="flex:1">'+x[2]+'</div></div>'; }).join('')
+    +'</div></div>';
+  var head='';
+  mons.forEach(function(m){ head+='<th>'+m+'월</th>'; });
+  var h=sumH+'<div style="margin:0 13px 8px;font-size:12.5px;color:var(--g5);font-weight:600"><span style="background:'+BG.ok+';padding:2px 8px;border-radius:6px">초록</span> 목표 안 · <span style="background:'+BG.no+';padding:2px 8px;border-radius:6px">빨강</span> 목표 밖 · 회색 미입력 <span style="color:var(--g4)">(VOC는 연 목표÷12를 월 기준으로 봄)</span></div>';
+  h+='<div class="card kxHeatCard"><div class="cb" style="overflow:auto"><table class="kxHeat"><tr><th></th>'+head+'<th>연간</th><th>목표</th><th>결과</th></tr>'+rowsH+'</table></div></div>';
+  h+='<div class="kxBlks">'+blkH+'</div>';
   // 유형·위치
   var all=[], estN=0; mons.forEach(function(m){ kxItemsFor(y,m).forEach(function(x){ x.m=m; all.push(x); if(x.est) estN++; }); });
   var cnt=function(key,order){ var o={}; all.forEach(function(x){ o[x[key]]=(o[x[key]]||0)+1; }); return order.map(function(k){ return {k:k,v:o[k]||0,p:all.length?Math.round((o[k]||0)/all.length*100):0}; }).filter(function(r){return r.v>0;}).sort(function(a,b){return b.v-a.v;}); };
+  h+='<div class="kxPair">';
   h+='<div class="card"><div class="cb"><div style="font-size:14.5px;font-weight:800;margin-bottom:4px">🏷 민원 유형별</div>'+(all.length?kxHBars(cnt('type',KX_TYPES),'#e0a53a'):'<div style="color:var(--g4);font-size:13px">분류된 민원이 없습니다</div>')+(estN?'<div style="font-size:11.5px;color:var(--g4);margin-top:6px">※ '+estN+'건은 메모 문장에서 자동 추정한 값입니다. 입력 탭에서 확인·저장하면 확정됩니다.</div>':'')+'</div></div>';
   h+='<div class="card"><div class="cb"><div style="font-size:14.5px;font-weight:800;margin-bottom:4px">📍 위치별 (층)</div>'+(all.length?kxHBars(cnt('floor',KX_FLOORS),'#5b8def'):'<div style="color:var(--g4);font-size:13px">-</div>')+'<div style="font-size:14.5px;font-weight:800;margin:12px 0 4px">📍 구역별</div>'+(all.length?kxHBars(cnt('zone',KX_ZONES),'#3aa391'):'<div style="color:var(--g4);font-size:13px">-</div>')+'</div></div>';
+  h+='</div>';
   // 목표 대비
   var agg=function(idx){ var vs=mons.map(function(m){return num(m,'kpi'+idx);}).filter(function(v){return v!==null;}); if(!vs.length) return null; var s=vs.reduce(function(a,b){return a+b;},0); return (idx<=2)?s:Math.round(s/vs.length*10)/10; };
   var low={1:1,2:1}; // 낮을수록 좋은 지표
@@ -31178,6 +31496,7 @@ async function saveVoc(){
       writer: me.name+(me.team?' ('+me.team+')':''),
       content: content,
       status: vocSelectedStatus,
+      completed_at: vocSelectedStatus==='완료'?new Date().toISOString():null,
       note: note||null,
       channel: vocSelectedChannel,
       category: vocSelectedCategory,
@@ -31189,6 +31508,7 @@ async function saveVoc(){
     });
     if(res.error) throw res.error;
     toast('✅ 민원이 접수되었습니다');
+    try{ fcInvalidate(); }catch(e){}
     initVocForm();
     loadVocFromDB();
     vocTab(0);
@@ -31346,6 +31666,7 @@ async function confirmVocEdit(){
     }).eq('id',id);
     hideM('vocEditModal');
     toast('✅ 수정되었습니다');
+    try{ fcInvalidate(); }catch(e){}
     loadVocFromDB();
   }catch(e){ toast('⚠️ 수정 실패: '+_safeErrMsg(e)); }
 }
@@ -36478,11 +36799,12 @@ function renderToiletList(){
     var isPair=grp.length===2 && grp[0].number && (grp[0].gender||'')!==(grp[1].gender||'');
     if(isPair){
       var ordered=grp.slice().sort(function(a,b){ return ((a.gender||'').indexOf('남')>=0?0:1)-((b.gender||'').indexOf('남')>=0?0:1); });
-      h+='<div style="display:flex;gap:8px;margin-bottom:8px">'+ordered.map(tlPairCard).join('')+'</div>';
+      h+='<div class="fac-pairwrap" style="display:flex;gap:8px;margin-bottom:8px">'+ordered.map(tlPairCard).join('')+'</div>';
     }else{
       grp.forEach(function(r){ h+=tlFullCard(r); });
     }
   });
+  listEl.className='fac-grid';
   listEl.innerHTML=h;
 }
 function openToiletDetail(id){
@@ -37187,12 +37509,13 @@ function facRenderList(type){
       var isPair=grp.length===2 && (grp[0].gender||'') && (grp[1].gender||'') && (grp[0].gender||'')!==(grp[1].gender||'');
       if(isPair){
         var ordered=grp.slice().sort(function(a,b){ return ((a.gender||'').indexOf('남')>=0?0:1)-((b.gender||'').indexOf('남')>=0?0:1); });
-        h+='<div style="display:flex;gap:8px;margin-bottom:8px">'+ordered.map(facPairCard).join('')+'</div>';
+        h+='<div class="fac-pairwrap" style="display:flex;gap:8px;margin-bottom:8px">'+ordered.map(facPairCard).join('')+'</div>';
       }else{
         grp.forEach(function(r){ h+=facFullCard(r); });
       }
     });
   }
+  listEl.className='fac-grid';
   listEl.innerHTML=h;
 }
 function facOpenDetail(type,id){
@@ -37597,7 +37920,7 @@ function prfCanViewRecord(r){
 // ═══ FIELD ISSUE — 현장 돌발상황 작성·공유 ═══
 var FI={rows:[],mode:'live',d:'',y:0,m:0,period:'today',floor:'',editId:null,floor_sel:'',urg:'일반',photo:null,photoOld:null,clearPhoto:false};
 var FI_FLOORS=['B2F','B1F','1F','2F','3F','4F','집하장','기타'];
-function fiCan(){ return !!me&&(me.role==='master'||((me.role==='admin'||me.role==='manager'||me.role==='leader')&&menuAccess('fieldissue'))); }
+function fiCan(){ return !!me&&(me.role==='master'||((me.role==='admin'||me.role==='manager'||me.role==='leader')&&menuAccess('fieldissue'))||permGranted('fieldissue')); }
 function fiPushRoles(){ var c=(T1CFG.menu&&T1CFG.menu.fieldissue)||{on:true,roles:[]}; var r=['master']; if(c.on!==false) ['admin','manager','leader'].forEach(function(x){ if(c.roles.indexOf(x)!==-1) r.push(x); }); return r; }
 function fiZoneOf(){ if(!me||me.division_id!=='T1') return null; var m=String((me&&me.team)||'').match(/^(\d+)팀/); if(!m) return null; var n=parseInt(m[1],10); return [1,2,5,6,7].indexOf(n)>=0?'LS':([3,4,8,9,10].indexOf(n)>=0?'AS':null); }
 function fiZoneLbl(z){ return z==='LS'?'랜드':(z==='AS'?'에어':''); }
@@ -37703,10 +38026,10 @@ function fiRenderList(){
       +'<div class="fiTop"><span class="fiTime">'+fiFmt(x.created_at)+'</span>'+(x.urgency==='긴급'?'<span class="fiTag u">🔥 긴급</span>':'')+'<span class="fiTag">'+sfEsc(x.floor)+'</span>'+(z?'<span class="fiTag '+(x.zone==='LS'?'ls':'as')+'">'+z+'</span>':'')+'</div>'
       +'<div class="fiBody">'+sfEsc(x.content)+'</div>'
       +(x.result?'<div class="fiRes"><b>처리결과</b>'+sfEsc(x.result)+'</div>':'')
-      +(x.photo_path?'<img class="fiPhoto" id="fiP'+x.id+'" alt="현장 사진" onclick="fiViewPhoto(this)">':'')
+      +(fiPathsOf(x).length?'<div class="fiPhotos">'+fiPathsOf(x).map(function(p,k){ return '<img id="fiP'+x.id+'_'+k+'" alt="현장 사진" onclick="fiViewPhoto(this)">'; }).join('')+'</div>':'')
       +'<div class="fiFoot"><span>'+sfEsc(x.writer_team||'')+' '+sfEsc(x.writer||'')+'</span>'+(mine?'<button onclick="fiOpenEdit('+x.id+')">수정</button>':'')+'</div></div>';
   }).join('');
-  rows.forEach(function(x){ if(x.photo_path) getSignedFileUrl('fieldissue',x.photo_path).then(function(u){ var im=document.getElementById('fiP'+x.id); if(im&&u) im.src=u; }); });
+  rows.forEach(function(x){ fiPathsOf(x).forEach(function(p,k){ getSignedFileUrl('fieldissue',p).then(function(u){ var im=document.getElementById('fiP'+x.id+'_'+k); if(im&&u) im.src=u; }); }); });
 }
 function fiViewPhoto(img){ if(!img||!img.src) return; document.getElementById('fiPhotoViewImg').src=img.src; document.getElementById('fiPhotoView').style.display='flex'; }
 function fiAutoInfoHtml(){
@@ -37725,7 +38048,7 @@ function fiToLocalInput(iso){ var d=new Date(new Date(iso).getTime()+9*3600000);
 function fiSetUrg(u){ FI.urg=u; document.getElementById('fiUrg0').className=u==='일반'?'on':''; document.getElementById('fiUrg1').className=u==='긴급'?'on u':''; }
 function fiOpenNew(){
   if(!fiCan()){ toast('⚠️ 사용 권한이 없습니다'); return; }
-  FI.editId=null; FI.floor_sel=''; FI.photo=null; FI.photoOld=null; FI.clearPhoto=false; FI.zone_sel=fiZoneOf()||'';
+  FI.editId=null; FI.floor_sel=''; FI.keep=[]; FI.orig=[]; FI.newPh=[]; FI.zone_sel=fiZoneOf()||'';
   document.getElementById('fiModalTitle').textContent='🚨 FIELD ISSUE 작성';
   var _dt=document.getElementById('fiDT'); _dt.value=fiToLocalInput(new Date().toISOString()); _dt.max=_dt.value; document.getElementById('fiResult').value=''; fiRenderZoneG();
   document.getElementById('fiSaveBtn').textContent='💾 등록'; document.getElementById('fiDelBtn').style.display='none';
@@ -37735,35 +38058,39 @@ function fiOpenNew(){
 }
 function fiOpenEdit(id){
   var x=FI.rows.find(function(r){ return r.id===id; }); if(!x) return;
-  FI.editId=id; FI.floor_sel=x.floor; FI.photo=null; FI.photoOld=x.photo_path||null; FI.clearPhoto=false; FI.zone_sel=x.zone||'';
+  FI.editId=id; FI.floor_sel=x.floor; FI.orig=fiPathsOf(x); FI.keep=FI.orig.slice(); FI.newPh=[]; FI.zone_sel=x.zone||'';
   var _dt=document.getElementById('fiDT'); _dt.value=fiToLocalInput(x.created_at); _dt.max=fiToLocalInput(new Date().toISOString()); document.getElementById('fiResult').value=x.result||''; fiRenderZoneG();
   document.getElementById('fiModalTitle').textContent='🚨 FIELD ISSUE 수정';
   document.getElementById('fiSaveBtn').textContent='💾 수정 저장'; document.getElementById('fiDelBtn').style.display='block';
   document.getElementById('fiAutoInfo').innerHTML='<div>👤 작성자 <b>'+sfEsc(x.writer_team||'')+' '+sfEsc(x.writer||'')+'</b></div>';
   document.getElementById('fiContent').value=x.content||''; fiSetUrg(x.urgency||'일반'); fiRenderFloorG(); fiPhotoUi();
-  if(x.photo_path) getSignedFileUrl('fieldissue',x.photo_path).then(function(u){ var im=document.getElementById('fiPhotoPrev'); if(im&&u&&!FI.photo&&!FI.clearPhoto){ im.src=u; im.style.display='block'; } });
   showM('fiModal');
 }
+function fiPathsOf(x){ return (x&&x.photo_paths&&x.photo_paths.length)?x.photo_paths:((x&&x.photo_path)?[x.photo_path]:[]); }
+FI.keep=[]; FI.orig=[]; FI.newPh=[]; FI._urls={};
 function fiPhotoUi(){
-  var im=document.getElementById('fiPhotoPrev'), has=!!FI.photo||(!!FI.photoOld&&!FI.clearPhoto);
-  if(FI.photo){ im.src=URL.createObjectURL(FI.photo); im.style.display='block'; document.getElementById('fiPhotoInfo').textContent='저용량 '+Math.round(FI.photo.size/1024)+'KB'; }
-  else if(!has){ im.removeAttribute('src'); im.style.display='none'; document.getElementById('fiPhotoInfo').textContent=''; }
-  else document.getElementById('fiPhotoInfo').textContent='';
-  document.getElementById('fiPhotoDel').style.display=has?'inline-block':'none';
+  var box=document.getElementById('fiSlots'); if(!box) return;
+  var n=FI.keep.length+FI.newPh.length, h='';
+  FI.keep.forEach(function(p,i){ h+='<div class="fiSlot"><img data-p="'+sfEsc(p)+'" alt="사진"'+(FI._urls[p]?' src="'+FI._urls[p]+'"':'')+'><span class="x" onclick="fiDelPhoto(\'k\','+i+')">✕</span></div>'; });
+  FI.newPh.forEach(function(o,i){ h+='<div class="fiSlot"><img src="'+o.url+'" alt="사진"><span class="x" onclick="fiDelPhoto(\'n\','+i+')">✕</span></div>'; });
+  if(n<3) h+='<div class="fiSlot add" onclick="document.getElementById(\'fiPhotoIn\').click()"><b>＋</b>사진 추가</div>';
+  box.innerHTML=h;
+  document.getElementById('fiPhotoCnt').textContent=n+'/3';
+  box.querySelectorAll('img[data-p]').forEach(function(im){ if(im.getAttribute('src')) return; var p=im.getAttribute('data-p'); getSignedFileUrl('fieldissue',p).then(function(u){ if(u){ FI._urls[p]=u; im.src=u; } }); });
   document.getElementById('fiPhotoIn').value='';
 }
-function fiClearPhoto(){ FI.photo=null; if(FI.photoOld) FI.clearPhoto=true; fiPhotoUi(); }
-// 사진 1장: 긴 변 960px·JPEG로 줄이고 약 70KB 이하가 될 때까지 화질을 낮춘다
+function fiDelPhoto(k,i){ if(k==='k') FI.keep.splice(i,1); else{ var o=FI.newPh.splice(i,1)[0]; if(o&&o.url) URL.revokeObjectURL(o.url); } fiPhotoUi(); }
+// 사진: 긴 변 720px·JPEG로 줄이고 약 40KB 이하가 될 때까지 화질을 낮춘다 (최대 3장)
 function fiCompress(file){
   return new Promise(function(res,rej){
     var url=URL.createObjectURL(file), im=new Image();
     im.onload=function(){
-      var mx=960, sc=Math.min(1,mx/Math.max(im.width,im.height)), w=Math.round(im.width*sc), h=Math.round(im.height*sc);
+      var mx=720, sc=Math.min(1,mx/Math.max(im.width,im.height)), w=Math.round(im.width*sc), h=Math.round(im.height*sc);
       var cv=document.createElement('canvas'); cv.width=w; cv.height=h; cv.getContext('2d').drawImage(im,0,0,w,h);
-      var q=0.72, tries=0;
+      var q=0.66, tries=0;
       (function step(){ cv.toBlob(function(b){
         if(!b){ rej(new Error('변환 실패')); return; }
-        if(b.size>70*1024&&tries<6){ tries++; q-=0.08; if(tries>=3&&w>640){ w=Math.round(w*0.8); h=Math.round(h*0.8); cv.width=w; cv.height=h; cv.getContext('2d').drawImage(im,0,0,w,h); } step(); }
+        if(b.size>40*1024&&tries<8){ tries++; q-=0.07; if(tries>=3&&w>480){ w=Math.round(w*0.85); h=Math.round(h*0.85); cv.width=w; cv.height=h; cv.getContext('2d').drawImage(im,0,0,w,h); } step(); }
         else{ URL.revokeObjectURL(url); res(b); }
       },'image/jpeg',Math.max(q,0.3)); })();
     };
@@ -37772,9 +38099,16 @@ function fiCompress(file){
   });
 }
 async function fiPickPhoto(inp){
-  var f=inp.files&&inp.files[0]; if(!f) return;
-  try{ toast('사진 줄이는 중...'); FI.photo=await fiCompress(f); FI.clearPhoto=false; fiPhotoUi(); toast('✓ '+Math.round(FI.photo.size/1024)+'KB로 줄였습니다'); }
-  catch(e){ toast('⚠️ 사진 처리 실패: '+(e&&e.message||e)); }
+  var fs=Array.prototype.slice.call(inp.files||[]); if(!fs.length) return;
+  var room=3-FI.keep.length-FI.newPh.length;
+  if(room<=0){ toast('⚠️ 사진은 최대 3장입니다'); inp.value=''; return; }
+  if(fs.length>room){ toast('⚠️ 사진은 최대 3장 — 앞의 '+room+'장만 추가합니다'); fs=fs.slice(0,room); }
+  try{
+    toast('사진 줄이는 중...');
+    var tot=0;
+    for(var k=0;k<fs.length;k++){ var b=await fiCompress(fs[k]); tot+=b.size; FI.newPh.push({blob:b,url:URL.createObjectURL(b)}); }
+    fiPhotoUi(); toast('✓ '+fs.length+'장 · '+Math.round(tot/1024)+'KB로 줄였습니다');
+  }catch(e){ toast('⚠️ 사진 처리 실패: '+(e&&e.message||e)); fiPhotoUi(); }
 }
 async function fiUpload(blob){
   var d=new Date(Date.now()+9*3600000), path=d.getUTCFullYear()+fiPad(d.getUTCMonth()+1)+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.jpg';
@@ -37794,17 +38128,18 @@ async function fiSave(){
   if(!content){ toast('⚠️ 이슈 내용을 입력해주세요'); return; }
   var btn=document.getElementById('fiSaveBtn'); btn.disabled=true;
   try{
-    var photoPath=FI.photoOld||null;
-    if(FI.photo){ photoPath=await fiUpload(FI.photo); }
-    else if(FI.clearPhoto){ photoPath=null; }
+    var upl=[];
+    try{ for(var u=0;u<FI.newPh.length;u++) upl.push(await fiUpload(FI.newPh[u].blob)); }
+    catch(ue){ upl.forEach(fiRemoveFile); throw ue; }
+    var paths=FI.keep.concat(upl).slice(0,3), photoPath=paths[0]||null;
     var res;
     if(FI.editId){
-      res=await sb.from('field_issues').update({floor:FI.floor_sel,zone:FI.zone_sel||null,urgency:FI.urg,content:content,result:resultTxt,created_at:dtIso.toISOString(),photo_path:photoPath}).eq('id',FI.editId);
+      res=await sb.from('field_issues').update({floor:FI.floor_sel,zone:FI.zone_sel||null,urgency:FI.urg,content:content,result:resultTxt,created_at:dtIso.toISOString(),photo_path:photoPath,photo_paths:paths}).eq('id',FI.editId);
     }else{
-      res=await sb.from('field_issues').insert({writer:me.name||'',writer_team:fiMyTeamLbl(),zone:FI.zone_sel||null,floor:FI.floor_sel,urgency:FI.urg,content:content,result:resultTxt,created_at:dtIso.toISOString(),photo_path:photoPath});
+      res=await sb.from('field_issues').insert({writer:me.name||'',writer_team:fiMyTeamLbl(),zone:FI.zone_sel||null,floor:FI.floor_sel,urgency:FI.urg,content:content,result:resultTxt,created_at:dtIso.toISOString(),photo_path:photoPath,photo_paths:paths});
     }
-    if(res.error){ if(FI.photo&&photoPath) fiRemoveFile(photoPath); toast('저장 오류: '+_safeErrMsg(res.error)); return; }
-    if(FI.editId&&FI.photoOld&&(FI.photo||FI.clearPhoto)) fiRemoveFile(FI.photoOld);
+    if(res.error){ upl.forEach(fiRemoveFile); toast('저장 오류: '+_safeErrMsg(res.error)); return; }
+    if(FI.editId) FI.orig.forEach(function(p){ if(paths.indexOf(p)===-1) fiRemoveFile(p); });
     if(!FI.editId){
       var _z=fiZoneLbl(FI.zone_sel);
       pushSendNotification('field_issue','🚨 FIELD ISSUE'+(FI.urg==='긴급'?' · 긴급':''), FI.floor_sel+(_z?' · '+_z:'')+' · '+fiMyTeamLbl()+'\n'+content.replace(/\s+/g,' ').slice(0,60),'./index.html',fiPushRoles());
@@ -37821,7 +38156,7 @@ async function fiDelete(){
   var x=FI.rows.find(function(r){ return r.id===FI.editId; });
   var res=await sb.from('field_issues').delete().eq('id',FI.editId);
   if(res.error){ toast('삭제 오류: '+_safeErrMsg(res.error)); return; }
-  if(x&&x.photo_path) fiRemoveFile(x.photo_path);
+  if(x) fiPathsOf(x).forEach(fiRemoveFile);
   toast('삭제되었습니다'); hideM('fiModal'); fiLoadHome(); fiEnter();
 }
 
@@ -38823,7 +39158,9 @@ async function loadFacilityFromDB(){
 }
 
 // 인력현황 - DB 저장 (일별 누적)
+function mpActGuard(act){ if(actOk('mp',act,true)) return true; toast('⚠️ '+(act==='write'?'작성':act==='edit'?'수정':'삭제')+' 권한이 없습니다'); return false; }
 async function saveMpToDB(shift, teamCode, values, writer, proxyWriter, splitCols, draft){
+  if(!mpActGuard('write')) return {ok:false, error:'작성 권한이 없습니다'};
   // ★ 성공/실패 여부를 호출부에 그대로 반환 — 여기서 "완료" 토스트를 먼저 띄우지 않음
   //   (호출부가 실제 결과를 보고 완료/실패 메시지를 결정하도록 함)
   try{
@@ -42320,6 +42657,7 @@ function mpPastCollect(){
 
 // 1단계: 변경 내용 확인 표시 → 2단계: 저장
 async function mpPastSaveStep(){
+  if(!mpActGuard('edit')) return;
   var c=_mpPast.cur; if(!c) return;
   if(!mpPastCanEdit()||!mpPastDateOk(_mpPast.date)||!mpPastOwnTeam(c.team)){ toast(mpPastDeniedMsg()); return; }
   var reasonEl=document.getElementById('mpPastReason');
@@ -42418,6 +42756,7 @@ function mpPastNewReset(){
   var ta=document.getElementById('prepPastReason'); if(ta) ta.remove();
 }
 async function mpPastNewSave(){
+  if(!mpActGuard('edit')) return;
   var st=MPC;
   if(st.ctx!=='prep'||!st.past) return;
   if(!st.prepD||!st.prepD.ok){ toast('⚠️ 그날 근태 정보를 불러오지 못했습니다'); return; }
@@ -42538,6 +42877,7 @@ function mpPastFromCards(shift,team,row,cnt){
   return {kind:'mp',vals:m,split:{prefix:MP_ZONE_PREFIX[zi],toilet:t,both:b,common:cc,collect:kc},oldTotal:mpPastTotal(oldM),newTotal:mpPastTotal(m),changes:changes};
 }
 async function mpPastEditSave(){
+  if(!mpActGuard('edit')) return;
   var st=MPC;
   if(st.ctx!=='prep'||!st.past||!st.edit) return;
   if(!st.prepD||!st.prepD.ok){ toast('⚠️ 그날 근태 정보를 불러오지 못했습니다'); return; }
@@ -42620,8 +42960,8 @@ var FC_BLOCKS=[{a:6,b:10,shift:'오전'},{a:10,b:14,shift:'오전'},{a:14,b:18,s
 var FC_LV=[{n:'비바람',ic:'⛈️',bg:'#6F82B8',fg:'#fff',bar:'#6F82B8'},{n:'완전흐림',ic:'☁️',bg:'#C7D3E3',fg:'#2F4560',bar:'#9DB0C9'},{n:'흐림',ic:'🌥️',bg:'#E8EFF6',fg:'#51708C',bar:'#C5D4E3'},{n:'맑음',ic:'☀️',bg:'#FFF3C9',fg:'#8A6A12',bar:'#F2D56B'}]; // 0=가장 바쁨 … 3=한산
 var FC_WD=['일','월','화','수','목','금','토'];
 var FC={more:false,ready:false,wd:null,rows:[],lam:null,cuts:null,staff:null,span:null};
+function fcCanUse(){ return !!(me&&(me.role==='master'||permGranted('forecast')||permGranted('pax')||permGranted('cong')||me.role==='admin'||me.role==='manager'||me.role==='leader'||me.role==='acting_leader'||isExecRole(me.role))); }
 function fcIsT1(){ try{ return iaosDID()==='T1'; }catch(e){ return true; } } // 인력 비교·구역 고정 설정은 T1 전용
-function fcCanUse(){ return !!(me&&(me.role==='master'||me.role==='admin'||me.role==='manager'||me.role==='leader'||me.role==='acting_leader'||isExecRole(me.role))); }
 function fcKstParts(iso){ var d=new Date(new Date(iso).getTime()+9*3600000); return {h:d.getUTCHours(),m:d.getUTCMinutes(),ds:d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}; }
 function fcWdOf(ds){ return new Date(ds+'T00:00:00Z').getUTCDay(); }
 async function fcEnter(){
@@ -43715,25 +44055,31 @@ function rcXteam(on){ if(!RC) return; RC.xteam=!!on; rcRender(); }
 function rcChat(on){ if(!RC) return; RC.chat=!!on; rcRender(); }
 function rcMa(on){ if(!RC) return; RC.ma=!!on; rcRender(); }
 // ═══ 전체 메뉴 권한 (역할×메뉴 표) — 마스터 전용, 2026-11-02 ═══
-var RCM_ALL=['admin','manager','leader','acting_leader','group_leader','division_head','other'];
-var RCM_COLS=[['admin','총괄',['admin']],['manager','팀장',['manager']],['leader','조장',['leader']],['acting_leader','교육생',['acting_leader']],['exec','임원',['group_leader','division_head']],['other','기타',['other']]];
+var RCM_ALL=['admin','manager','leader','acting_leader','member','work_vehicle','vehicle_guest','group_leader','division_head','other'];
+var RCM_COLS=[['admin','Admin',['admin']],['manager','팀장',['manager']],['leader','조장',['leader']],['acting_leader','교육생',['acting_leader']],['member','조별공용',['member']],['work_vehicle','공사차량',['work_vehicle']],['vehicle_guest','게스트',['vehicle_guest']]];
 var RCM_GROUPS=[
- {id:'core',n:'① 핵심 업무',k:['notice','mp','ho','voc','lost','accident']},
- {id:'ref',n:'② 열람·자료',k:['chat','safety','manual','iso9001','news']},
- {id:'field',n:'③ 현장 작업',k:['jointwork','worklog','inspect','abnormal','equipment']},
- {id:'fac',n:'④ 시설 관리',k:['facility','toilet','shower','smoking','rest','storage','baby','office']},
- {id:'ops',n:'⑤ 운영 관리',k:['workschedule','specialwork','waste','warehouse','veh','workveh']},
- {id:'rep',n:'⑥ 보고·분석',k:['kpi']}
+ {id:'g_input',n:'✍️ 인력 입력',k:['mp','jointwork','worklog']},
+ {id:'g_leave',n:'📅 휴무·근태',k:['workschedule','specialwork']},
+ {id:'g_hr',n:'👔 인사·성과',k:['kpi'],note:'인사발령·포상·교육 보고서는 개별 지정(여기서 변경 안 됨)'},
+ {id:'g_recv',n:'📥 접수·처리',k:['voc','lost','accident','ho']},
+ {id:'g_veh',n:'🚗 차량·폐기물',k:['veh','workveh','waste']},
+ {id:'g_fac',n:'🏢 시설',k:['facility','toilet','shower','smoking','rest','baby','office','inspect']},
+ {id:'g_mat',n:'📦 자재·장비',k:['warehouse','storage','equipment']},
+ {id:'g_news',n:'📢 공지·소식',k:['notice','news']},
+ {id:'g_doc',n:'📖 규정·문서',k:['chat','iso9001','safety','manual']},
+ {id:'g_abn',n:'🚨 비정상상황',k:['abnormal']}
 ];
 var RCM_OPEN={};
 var RCM_BASE={notice:'111110',mp:'111110',ho:'111110',voc:'111110',lost:'111110',accident:'111110',chat:'111111',safety:'111111',manual:'111111',iso9001:'111111',news:'111111',jointwork:'111110',worklog:'111010',inspect:'111100',abnormal:'111110',equipment:'111110',facility:'111110',toilet:'111111',shower:'111111',smoking:'111111',rest:'111110',storage:'111110',baby:'111111',office:'111110',workschedule:'111100',specialwork:'111100',waste:'111110',warehouse:'111100',veh:'111111',workveh:'111001',kpi:'111110',downloadcenter:'100000'}; // 현재 앱에서 역할별로 실제 쓸 수 있는 메뉴(순서: 총괄·팀장·조장·교육생·임원·기타). 1=사용 가능, 0=원래 사용 불가(잠금)
+(function(){ var MEM={chat:1,safety:1,manual:1,iso9001:1,news:1,toilet:1,shower:1,smoking:1,baby:1}, WV={chat:1,safety:1,manual:1,iso9001:1,news:1,toilet:1,shower:1,smoking:1,baby:1,workveh:1}, GU={veh:1}; Object.keys(RCM_BASE).forEach(function(k){ var b=RCM_BASE[k]; RCM_BASE[k]=b.slice(0,4)+(MEM[k]?'1':'0')+(WV[k]?'1':'0')+(GU[k]?'1':'0'); }); })(); // 열 순서: 총괄·팀장·조장·교육생·조별공용·공사차량·게스트
 var RCM_PRESET={
  leader:{off:['workschedule','specialwork','waste','warehouse','veh','workveh','kpi','downloadcenter']},
  acting_leader:{off:['inspect','abnormal','equipment','facility','toilet','shower','smoking','rest','storage','baby','office','workschedule','specialwork','waste','warehouse','veh','workveh','kpi','downloadcenter']}
 };
 function rcmItem(k){ return ALL_MENU_ITEMS.find(function(x){ return x.key===k; })||{icon:'',title:k}; }
 function rcmKeys(){ var a=[]; RCM_GROUPS.forEach(function(g){ g.k.forEach(function(k){ a.push(k); }); }); return a; }
-function rcmFill(){ if(!RC) return; rcmKeys().forEach(function(k){ if(!RC.menu[k]) RC.menu[k]={on:true,roles:RCM_ALL.slice()}; }); }
+function rcmNorm(m){ var sp=['member','work_vehicle','vehicle_guest']; if(!sp.some(function(x){ return m.roles.indexOf(x)!==-1; })&&m.roles.indexOf('other')!==-1) sp.forEach(function(x){ m.roles.push(x); }); }
+function rcmFill(){ if(!RC) return; rcmKeys().forEach(function(k){ if(!RC.menu[k]) RC.menu[k]={on:true,roles:RCM_ALL.slice()}; rcmNorm(RC.menu[k]); }); }
 function rcmCol(id){ return RCM_COLS.find(function(c){ return c[0]===id; }); }
 function rcmCanUse(k,col){ var b=RCM_BASE[k]; return !b||b.charAt(RCM_COLS.indexOf(col))==='1'; }
 function rcmOn(k,col){ if(!rcmCanUse(k,col)) return false; var r=RC.menu[k].roles; return col[2].every(function(x){ return r.indexOf(x)!==-1; }); }
@@ -43743,7 +44089,7 @@ function rcmGroup(gid,id){ if(!RC) return; var g=RCM_GROUPS.find(function(x){ re
 function rcmOpen(gid){ RCM_OPEN[gid]=!RCM_OPEN[gid]; rcRender(); }
 function rcmPreset(id){
   if(!RC) return;
-  var cols=id==='all'?RCM_COLS.filter(function(c){ return ['admin','manager','exec'].indexOf(c[0])!==-1; }):[rcmCol(id)];
+  var cols=id==='all'?RCM_COLS.filter(function(c){ return ['admin','manager'].indexOf(c[0])!==-1; }):[rcmCol(id)];
   cols.forEach(function(c){ rcmKeys().forEach(function(k){ rcmSet(k,c,true); }); var p=RCM_PRESET[c[0]]; if(p) p.off.forEach(function(k){ if(RC.menu[k]) rcmSet(k,c,false); }); });
   rcRender(); toast('표에 적용했습니다 — 저장을 눌러야 반영됩니다');
 }
@@ -43751,10 +44097,221 @@ function rcmSaveMenu(){
   var out={}, keys=rcmKeys();
   Object.keys(RC.menu).forEach(function(k){
     if(keys.indexOf(k)===-1){ out[k]=RC.menu[k]; return; }
-    var m=RC.menu[k]; var full=RCM_ALL.every(function(r){ return m.roles.indexOf(r)!==-1; });
-    if(!full) out[k]={on:true,roles:m.roles};
+    var m=RC.menu[k]; var roles=m.roles.filter(function(x){ return x!=='other'; }); if(['member','work_vehicle','vehicle_guest'].every(function(x){ return roles.indexOf(x)!==-1; })) roles.push('other'); var full=RCM_ALL.every(function(r){ return roles.indexOf(r)!==-1; });
+    if(!full||m.act){ out[k]={on:true,roles:roles}; if(m.act) out[k].act=m.act; }
   });
   return out;
+}
+
+// ═══ 메뉴별 권한 시트 (마스터 전용) ═══
+var PS=null, _permCnt=null;
+function permActMap(){ var m={}; try{ ALL_MENU_ITEMS.forEach(function(it){ m[String(it.action).replace(/"/g,"'")]=it.key; }); }catch(e){} return m; }
+// ── 큰 메뉴 안의 나머지 메뉴들(2026-12-24): 기존 규칙(코드에 이미 있는 사용 가능 계정)을 '잠김'으로, 설정은 보기만 ──
+//   role=역할별 보기 설정 / person=계정별로 따로 열어주는 메뉴(안내만) — 설정이 없으면 기존 동작 그대로
+var PERM_X=[
+ {k:'attstats',t:'근태 통계',c:'1000000',go:'attstats'},
+ {k:'execdash',t:'현황판',c:'1110000',go:'execdash'},
+ {k:'statsdash',t:'통계 대시보드',c:'1111000'},
+ {k:'mreport',t:'월간·연간 리포트',c:'1111000'},
+ {k:'forecast',t:'T1청결예보',c:'1111000',go:'forecast'},
+ {k:'pax',t:'항공 여객',c:'1111000',go:'pax'},
+ {k:'cong',t:'터미널 실시간 현황',c:'1111000',go:'cong'},
+ {k:'park',t:'주차현황',c:'1111000',go:'park'},
+ {k:'traffic',t:'직원 교통정보',c:'1111110',go:'traffic'},
+ {k:'fieldissue',t:'FIELD ISSUE',c:'1110000',go:'fieldissue'},
+ {k:'eduevent',t:'교육·회의·출장',c:'1111100',go:'eduevent'},
+ {k:'perf',t:'주요 수행실적',c:'1111000',go:'perf'},
+ {k:'mtgmaterial',t:'회의자료',c:'1000000',go:'mtgmaterial'},
+ {k:'noticeconfirm',t:'공지 확인서',c:'1111000',go:'noticeconfirm'},
+ {k:'groupchat',t:'전체채팅',c:'1111110',go:'groupchat'},
+ {k:'campaign',t:'사업부 행사',c:'1111110',go:'campaign'},
+ {k:'risk',t:'위험성평가',c:'1111110',go:'risk'},
+ {k:'training',t:'교육자료',c:'1111000',go:'training'},
+ {k:'activeUsers',t:'현재 접속자',c:'1000000',go:'activeUsers'},
+ {k:'admconfirm',t:'관리자 확인사항',c:'1100000',go:'admconfirm'},
+ {k:'hr',t:'인사발령 이력',kind:'person',why:'마스터가 계정별로 열어 준 Admin·팀장만 볼 수 있습니다.'},
+ {k:'hradmin',t:'인사발령 관리',kind:'person',why:'마스터가 계정별로 열어 준 Admin만 쓸 수 있습니다.'},
+ {k:'awards',t:'포상관리',kind:'person',why:'마스터가 계정별로 열어 준 Admin·팀장만 볼 수 있습니다.'},
+ {k:'eduRpt',t:'교육 실적 보고서',kind:'person',why:'마스터가 계정별·기능별로 열어 준 Admin·팀장만 쓸 수 있습니다.'},
+ {k:'admin',t:'관리자',kind:'person',why:'가입 승인·인사발령 화면은 마스터가 계정별로 열어 준 경우에만 보입니다.'}
+];
+var PERM_XT={}, PERM_XGO={};
+PERM_X.forEach(function(x){ PERM_XT[x.t]=x; if(x.go) PERM_XGO[x.go]=x.k; if(!x.kind) RCM_BASE[x.k]=x.c; });
+(function(){ /* 2026-12-24 조별공용·공사차량·게스트 열 기본값을 앱 실제 동작에 맞춤(실제로 열리는 메뉴만 켜짐). 조교육생 '주요 수행실적'도 실제로는 조장 이상 */
+ var MEM={chat:1,iso9001:1,news:1,safety:1,manual:1,risk:1,waste:1,workveh:1,toilet:1,shower:1,smoking:1,rest:1,baby:1,eduevent:1,campaign:1}, WV={workveh:1}, GU={veh:1};
+ Object.keys(RCM_BASE).forEach(function(k){ var b=RCM_BASE[k]; if(b.length!==7) return; if(k==='perf') b=b.slice(0,3)+'0'+b.slice(4); RCM_BASE[k]=b.slice(0,4)+(MEM[k]||k==='traffic'?'1':'0')+(WV[k]||k==='traffic'?'1':'0')+(GU[k]?'1':'0'); }); })();
+function permXOf(key){ for(var i=0;i<PERM_X.length;i++){ if(PERM_X[i].k===key) return PERM_X[i]; } return null; }
+function permKeyOfBtn(b){ try{ var k=permActMap()[(b.getAttribute('onclick')||'').replace(/"/g,"'")]; if(k&&RCM_BASE[k]) return k; var x=PERM_XT[menuTitleOf(b)]; return x?x.k:null; }catch(e){ return null; } }
+function permChipHtml(key){ if(!me||me.role!=='master'||!key) return ''; return '<span class="perm-chip" onclick="event.stopPropagation();event.preventDefault();permSheetOpen(\''+key+'\')">권한 ›</span>'; }
+function permActCeilOld(key,a,role){ var d=ACT_DEF[key]; if(!d||!d.x) return true; return ((d.legacy&&d.legacy[a])||[]).indexOf(role)!==-1; }
+
+/* ═══ 다운로드 공통 차단 (2026-12-24) — 메뉴 권한 화면에서 '다운로드'를 끈 계정만 막음. 설정 없으면 기존과 동일 ═══ */
+function dlMenuNow(){ try{ var n=(typeof _curScreenName!=='undefined')?_curScreenName:''; if(!n) return ''; var m=ACT_SCREEN_MENU[n]||(PERM_XGO&&PERM_XGO[n])||n; return (RCM_BASE[m]!==undefined||ACT_DEF[m])?m:''; }catch(e){ return ''; } }
+function dlBlockedNow(){ try{ if(!me||me.role==='master') return false; var m=dlMenuNow(); if(!m||!actCfg(m,'dl')) return false; if(actOk(m,'dl',true)) return false; toast('⚠️ 다운로드 권한이 없습니다'); return true; }catch(e){ return false; } }
+var _dlHookN=0;
+function dlHookInstall(){ try{
+  if(window.XLSX&&XLSX.writeFile&&!XLSX.writeFile._dlh){ var _w=XLSX.writeFile; XLSX.writeFile=function(){ if(dlBlockedNow()) return; return _w.apply(this,arguments); }; XLSX.writeFile._dlh=1; }
+  var J=window.jspdf&&window.jspdf.jsPDF; if(J&&J.prototype.save&&!J.prototype.save._dlh){ var _s=J.prototype.save; J.prototype.save=function(){ if(dlBlockedNow()) return this; return _s.apply(this,arguments); }; J.prototype.save._dlh=1; }
+  if(!HTMLAnchorElement.prototype.click._dlh){ var _c=HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click=function(){ if(this.hasAttribute&&this.hasAttribute('download')&&dlBlockedNow()) return; return _c.apply(this,arguments); }; HTMLAnchorElement.prototype.click._dlh=1; }
+}catch(e){} if(++_dlHookN<20) setTimeout(dlHookInstall,3000); }
+setTimeout(dlHookInstall,1500);
+function permCeilOld(key,role){ var b=RCM_BASE[key]; var i=ACT_ROLES.map(function(r){ return r[0]; }).indexOf(role); return !b||b.charAt(i)==='1'; }
+function permSheetOpen(key){
+  if(!me||me.role!=='master') return;
+  var px=permXOf(key); if(px&&px.kind==='person'){ permInfoSheet(px); return; }
+  var it=null; try{ it=ALL_MENU_ITEMS.find(function(x){ return x.key===key; }); }catch(e){}
+  var def=permDef(key), acts=def.acts;
+  var cur=T1CFG.menu&&T1CFG.menu[key];
+  var dv=permDefView(key);
+  var roles=cur?cur.roles.slice():dv.concat(['group_leader','division_head']);
+  rcmNorm({roles:roles});
+  PS={key:key,title:it?it.title:(px?px.t:key),acts:acts,has:def.has,view:{},act:{},hasCur:!!cur,curRoles:cur?cur.roles.slice():null};
+  ACT_ROLES.forEach(function(r){ PS.view[r[0]]=roles.indexOf(r[0])!==-1; });
+  acts.forEach(function(a){ var arr=actCfg(key,a)||def.legacy[a]; PS.act[a]={}; ACT_ROLES.forEach(function(r){ PS.act[a][r[0]]=arr.indexOf(r[0])!==-1; }); });
+  var ov=document.getElementById('permSheet');
+  if(!ov){ ov=document.createElement('div'); ov.id='permSheet'; ov.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99990;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:10px'; ov.addEventListener('click',function(e){ if(e.target===ov) permSheetClose(); }); document.body.appendChild(ov); }
+  ov.style.display='flex';
+  permSheetRender();
+  permCountLoad();
+}
+var PA=null;
+function permActCeil(){ return true; }
+function permCeil(){ return true; }
+
+var PERM_ALIAS={workforce:'mp',park:'cong',traffic_rail:'traffic',traffic_bus:'traffic',traffic_shuttle:'traffic'};
+function permDefHas(key,role){ var b=RCM_BASE[key]; if(!b) return true; var i=ACT_ROLES.map(function(r){ return r[0]; }).indexOf(role); return i===-1?true:b.charAt(i)==='1'; }
+// ★ 2026-12-24 권한 부여 계정 화면 적용: 마스터가 켜 준 계정은 해당 화면을 기존 사용 가능 계정 중 가장 낮은 등급처럼 열어 줌 (화면 안의 기존 계정 확인을 통과시키기 위함).
+//   실제 권한(작성·수정·삭제·다운로드·메뉴 보기)은 me._rr(원래 계정)로 판단하고, DB 규칙도 원래 계정 기준으로 동작함. 설정이 없으면 아무것도 바꾸지 않음.
+var PERM_PRIV=['vehicle_guest','work_vehicle','member','acting_leader','leader','manager','admin'];
+var PERM_SUB={campaigndetail:'campaign',eduattend:'eduevent',mtgweekdetail:'mtgmaterial',mtgmonthdetail:'mtgmaterial',mtgweekwrite:'mtgmaterial',mtgmonthwrite:'mtgmaterial',mtgweekreport:'mtgmaterial',mtgmonthreport:'mtgmaterial',mtgmonthitemedit:'mtgmaterial',mtgweekitemedit:'mtgmaterial'};
+function rrole(){ return (me&&me._rr)||(me&&me.role); }
+function permLegacySet(key){ var b=RCM_BASE[key]; if(!b) return null; return ACT_ROLES.map(function(r){ return r[0]; }).filter(function(r,i){ return b.charAt(i)==='1'; }); }
+function permMinPriv(L){ var m=-1; (L||[]).forEach(function(r){ var i=PERM_PRIV.indexOf(r); if(i!==-1&&(m===-1||i<m)) m=i; }); return m===-1?PERM_PRIV.length-1:m; }
+function permProxyFor(name){ try{ if(!me||me.role==='master') return ''; var rr=rrole(); var pr=PERM_PRIV.indexOf(rr); if(pr===-1) return ''; var key=PERM_SUB[name]||PERM_ALIAS[name]||PERM_XGO[name]||name; var c=T1CFG.menu&&T1CFG.menu[key]; if(!c||c.on===false||!Array.isArray(c.roles)||c.roles.indexOf(rr)===-1) return ''; var need=-1; var V=permLegacySet(key); if(V&&V.indexOf(rr)===-1) need=permMinPriv(V); var def=permDef(key); ACT_KEYS.forEach(function(a){ var arr=c.act&&c.act[a]; if(def.has.indexOf(a)===-1||!Array.isArray(arr)||arr.indexOf(rr)===-1) return; var L=def.legacy[a]||[]; if(L.indexOf(rr)!==-1) return; var n=permMinPriv(L); if(n>need) need=n; }); if(need<=pr) return ''; return PERM_PRIV[need]; }catch(e){ return ''; } }
+var PERM_BTN={equipment:[['eqDownloadBtn','dl','block']]};
+function permBtnFix(name){ try{ var key=PERM_SUB[name]||PERM_ALIAS[name]||PERM_XGO[name]||name; (PERM_BTN[key]||[]).forEach(function(x){ var b=document.getElementById(x[0]); if(!b) return; var rr=rrole(); if(actOk(key,x[1],false)) b.style.display=x[2]; else if(((permDef(key).legacy[x[1]])||[]).indexOf(rr)===-1) b.style.display='none'; }); }catch(e){} }
+function permAnyGranted(){ try{ if(!me||!T1CFG.menu) return false; return Object.keys(T1CFG.menu).some(function(k){ return permGranted(k); }); }catch(e){ return false; } }
+(function(){ if(typeof go!=='function'||go._px) return; var _g=go; go=function(name){ var prev=(typeof _curScreenName!=='undefined')?_curScreenName:''; try{ if(me&&me._rr){ me.role=me._rr; delete me._rr; } var px=permProxyFor(name); if(px){ me._rr=me.role; me.role=px; } var r=_g.apply(this,arguments); permBtnFix(name); if(me&&me._rr&&name!==prev&&(typeof _curScreenName==='undefined'||_curScreenName===prev)){ me.role=me._rr; delete me._rr; } return r; }catch(e){ try{ if(me&&me._rr){ me.role=me._rr; delete me._rr; } }catch(_){} throw e; } }; go._px=1; })();
+function permGranted(key){ try{ if(!me||rrole()==='master'||!ACT_ROLES.some(function(r){ return r[0]===rrole(); })) return false; key=PERM_ALIAS[key]||PERM_XGO[key]||key; var c=T1CFG.menu&&T1CFG.menu[key]; if(!c||c.on===false||!Array.isArray(c.roles)||c.roles.indexOf(rrole())===-1) return false; return !permDefHas(key,rrole()); }catch(e){ return false; } }
+function permDef(key){ var d=ACT_DEF[key]||{acts:[],legacy:{}}; var o={acts:['write','edit','del','dl'],legacy:{},has:(d.acts||[]).slice()}; ACT_KEYS.forEach(function(a){ o.legacy[a]=((d.legacy&&d.legacy[a])||[]).slice(); }); if(o.has.indexOf('dl')===-1) o.legacy.dl=permDefView(key); return o; }
+function permDefView(key){ return ACT_ROLES.filter(function(r){ return permDefHas(key,r[0]); }).map(function(r){ return r[0]; }); }
+
+var PA_DEF={
+ hr:{list:'hr_access_list',set:'hr_access_set',cols:[['allowed','보기','p_on'],['can_upload','업로드','p_upload'],['can_edit','수정','p_edit'],['can_delete','삭제','p_delete']],first:'allowed',note:'인사발령 이력을 볼 수 있는 계정을 지정합니다. 업로드·수정·삭제는 보기가 켜진 계정만 줄 수 있습니다.'},
+ awards:{list:'aw_access_list',set:'aw_access_set',cols:[['allowed','보기','p_on'],['can_add','추가','p_add'],['can_edit','수정','p_edit'],['can_delete','삭제','p_delete']],first:'allowed',note:'포상관리에 들어올 수 있는 계정을 지정합니다. 추가에는 엑셀 업로드가 포함됩니다.'},
+ eduRpt:{list:'edu_rpt_access_list',set:'edu_rpt_access_set',cols:[['can_enter','교육 입력','p_enter'],['can_report','현황·보고서','p_report'],['can_isea','ISEA 제출','p_isea']],note:'교육 실적 보고서의 기능별 사용 계정을 지정합니다. ISEA 제출은 Admin만 가능합니다.',lock:function(u,c){ return c==='can_isea'&&u.role!=='admin'; }},
+ hradmin:{page:true,cols:[['hr','사용','hr']],only:'admin',note:'인사발령 관리(업로드·정정)를 쓸 수 있는 Admin 계정을 지정합니다.'},
+ admin:{page:true,cols:[['signup','가입 승인','signup'],['hr','인사발령','hr']],note:'관리자 화면의 가입 승인·인사발령 페이지를 열어 줄 계정을 지정합니다. 인사발령은 Admin만 가능합니다.',lock:function(u,c){ return c==='hr'&&u.role!=='admin'; }}
+};
+async function permAcLoad(key){
+  var d=PA_DEF[key]; PA={key:key,d:d,rows:[],err:null};
+  try{ var r=await sb.rpc(d.page?'page_access_list':d.list); if(r.error) throw r.error; var L=r.data||[]; if(d.only) L=L.filter(function(u){ return u.role===d.only; }); PA.rows=L; }catch(e){ PA.err=String(e&&e.message||e); }
+  permInfoRender();
+}
+async function permAcTog(i,c){
+  var d=PA&&PA.d; var u=PA&&PA.rows[i]; if(!u||!me||me.role!=='master') return;
+  if(d.lock&&d.lock(u,c)) return;
+  try{
+    if(d.page){ var on=!u[c]; var r=await sb.rpc('page_access_set',{p_uid:u.auth_uid,p_page:c,p_on:on}); if(r.error) throw r.error; u[c]=on; }
+    else{
+      var st={}; d.cols.forEach(function(x){ st[x[0]]=!!u[x[0]]; });
+      st[c]=!st[c];
+      if(d.first){ if(c===d.first&&!st[d.first]) d.cols.forEach(function(x){ st[x[0]]=false; }); else if(c!==d.first&&!st[d.first]) return; }
+      var a={p_uid:u.auth_uid}; d.cols.forEach(function(x){ a[x[2]]=st[x[0]]; });
+      var r2=await sb.rpc(d.set,a); if(r2.error) throw r2.error;
+      d.cols.forEach(function(x){ u[x[0]]=st[x[0]]; });
+    }
+    toast('✓ '+u.name+' 권한을 저장했습니다');
+  }catch(e){ toast('⚠️ 변경 실패: '+String(e&&e.message||e)); }
+  permInfoRender();
+}
+function permInfoRender(){
+  var ov=document.getElementById('permSheet'); if(!ov||!PA) return; var d=PA.d, px=permXOf(PA.key);
+  var RN={admin:'Admin',manager:'팀장'};
+  var h='<div style="background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.25)">'
+   +'<div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:19px;font-weight:900;color:#1F2937;white-space:nowrap">'+px.t+' 권한</div><div onclick="permSheetClose()" style="font-size:22px;color:#9CA3AF;cursor:pointer;padding:0 6px">×</div></div>'
+   +'<div style="font-size:12.5px;color:#6B7280;margin:4px 0 8px;line-height:1.45">'+d.note+' 마스터는 항상 모두 가능합니다.</div>';
+  if(PA.err) h+='<div style="color:#b42318;font-size:13px;padding:10px 0">불러오지 못했습니다: '+PA.err+'</div>';
+  else if(!PA.rows.length) h+='<div style="color:#6B7280;font-size:13px;padding:14px 0;text-align:center">지정할 수 있는 계정이 없습니다</div>';
+  else{
+    h+='<div style="display:flex;gap:4px;align-items:center;padding:6px 0"><div style="flex:1;min-width:0"></div>'+d.cols.map(function(c){ return '<div style="width:'+(d.cols.length>3?52:64)+'px;flex:none;text-align:center;font-size:11.5px;font-weight:900;color:#374151;white-space:nowrap">'+c[1]+'</div>'; }).join('')+'</div>';
+    PA.rows.forEach(function(u,i){
+      h+='<div style="display:flex;gap:4px;align-items:center;padding:7px 0;border-top:1px solid #EEF1F4"><div style="flex:1;min-width:0;line-height:1.25"><div style="font-size:14px;font-weight:800;color:#1F2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+eeEsc(u.name)+'</div><div style="font-size:11.5px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(RN[u.role]||eeEsc(u.role))+(u.team?' · '+eeEsc(u.team):'')+'</div></div>'
+       +d.cols.map(function(c){ var w=(d.cols.length>3?52:64);
+         if(d.lock&&d.lock(u,c[0])) return '<div style="width:'+w+'px;flex:none;height:38px;border-radius:10px;border:1.5px dashed #D5DAE0;color:#C3CAD3;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">잠김</div>';
+         var on=!!u[c[0]]; var dim=(d.first&&c[0]!==d.first&&!u[d.first]);
+         return '<div onclick="permAcTog('+i+',\''+c[0]+'\')" style="width:'+w+'px;flex:none;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;font-weight:900;'+(on?'background:#0E9488;color:#fff':'background:#E8EBEF;color:#fff')+(dim?';opacity:.45':'')+'">'+(on?'✓':'')+'</div>'; }).join('')+'</div>';
+    });
+  }
+  h+='<div style="display:flex;gap:8px;margin-top:14px"><div onclick="permSheetClose()" style="flex:1;height:46px;border-radius:12px;background:#F1F3F6;color:#4B5563;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer">닫기</div></div></div>';
+  ov.innerHTML=h;
+}
+function permInfoSheet(px){
+  var ov=document.getElementById('permSheet');
+  if(!ov){ ov=document.createElement('div'); ov.id='permSheet'; ov.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99990;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:10px'; ov.addEventListener('click',function(e){ if(e.target===ov) permSheetClose(); }); document.body.appendChild(ov); }
+  ov.style.display='flex'; PS=null; PA={key:px.k,d:PA_DEF[px.k],rows:[],err:null};
+  ov.innerHTML='<div style="background:#fff;border-radius:18px;width:100%;max-width:560px;padding:24px;text-align:center;color:#6B7280">불러오는 중...</div>';
+  permAcLoad(px.k);
+}
+function permSheetClose(){ var ov=document.getElementById('permSheet'); if(ov) ov.style.display='none'; PS=null; PA=null; }
+function permCountLoad(){
+  if(_permCnt){ permCountFill(); return; }
+  try{ sb.from('users').select('role').limit(2000).then(function(r){ if(!r||r.error||!r.data) return; var c={}; r.data.forEach(function(u){ c[u.role]=(c[u.role]||0)+1; }); _permCnt=c; permCountFill(); },function(){}); }catch(e){}
+}
+function permCountFill(){ if(!_permCnt) return; ACT_ROLES.forEach(function(r){ var e=document.getElementById('permCnt_'+r[0]); if(e) e.textContent=(_permCnt[r[0]]||0)+'명'; }); }
+function permCell(col,role){ if(!PS||!permCeil(PS.key,role)) return; if(col!=='view'&&!permActCeil(PS.key,col,role)) return; if(col==='view') PS.view[role]=!PS.view[role]; else PS.act[col][role]=!PS.act[col][role]; permSheetRender(); }
+function permRowAll(role){ if(!PS||!permCeil(PS.key,role)) return; var on=!PS.view[role]; PS.view[role]=on; PS.acts.forEach(function(a){ if(permActCeil(PS.key,a,role)) PS.act[a][role]=on; }); permSheetRender(); }
+function permSheetRender(){
+  var ov=document.getElementById('permSheet'); if(!ov||!PS) return;
+  var cols=[['view','보기']].concat(PS.acts.map(function(a){ return [a,ACT_NAMES[a]]; }));
+  var cell=function(col,role){
+    var ok=permCeil(PS.key,role)&&(col==='view'||permActCeil(PS.key,col,role));
+    if(!ok) return '<div style="flex:1;min-width:0;height:38px;border-radius:10px;border:1.5px dashed #D5DAE0;background:#fff;color:#C3CAD3;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap">잠김</div>';
+    var on=col==='view'?PS.view[role]:PS.act[col][role];
+    var dim=(col!=='view'&&!PS.view[role]);
+    return '<div onclick="permCell(\''+col+'\',\''+role+'\')" style="flex:1;min-width:0;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;font-weight:900;'+(on?'background:#0E9488;color:#fff':'background:#E8EBEF;color:#fff')+(dim?';opacity:.45':'')+'">'+(on?'✓':'')+'</div>';
+  };
+  var h='<div style="background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.25)">'
+   +'<div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:19px;font-weight:900;color:#1F2937;white-space:nowrap">'+PS.title+' 권한</div><div onclick="permSheetClose()" style="font-size:22px;color:#9CA3AF;cursor:pointer;padding:0 6px">×</div></div>'
+   +'<div style="font-size:12.5px;color:#6B7280;margin:4px 0 8px;line-height:1.45">칸을 누르면 켜짐(초록)·꺼짐(회색)입니다. 원래 쓰지 못하던 계정도 켜서 열어 줄 수 있습니다. 마스터는 항상 모두 가능합니다.</div>'
+   +'<div style="display:flex;gap:4px;align-items:center;padding:6px 0"><div style="width:84px;flex:none"></div>'+cols.map(function(c){ return '<div style="flex:1;min-width:0;text-align:center;font-size:11.5px;font-weight:900;color:#374151;white-space:nowrap">'+c[1]+'</div>'; }).join('')+'</div>';
+  ACT_ROLES.forEach(function(r){
+    h+='<div style="display:flex;gap:4px;align-items:center;padding:6px 0;border-top:1px solid #EEF1F4"><div onclick="permRowAll(\''+r[0]+'\')" style="width:84px;flex:none;cursor:pointer;line-height:1.2"><div style="font-size:14px;font-weight:800;color:#1F2937;white-space:nowrap">'+r[1]+'</div><div id="permCnt_'+r[0]+'" style="font-size:10.5px;color:#9AA3AD;font-weight:600"></div></div>'+cols.map(function(c){ return cell(c[0],r[0]); }).join('')+'</div>';
+  });
+  var _no=PS.acts.filter(function(a){ return PS.has.indexOf(a)===-1; }).map(function(a){ return ACT_NAMES[a]; });
+  if(_no.length) h+='<div style="font-size:12px;color:#6B7280;margin-top:10px;line-height:1.5">이 메뉴에는 '+_no.join('·')+' 기능이 따로 없습니다. 켜 두면 나중에 기능이 생길 때 그대로 적용됩니다.</div>';
+  h+='<div style="display:flex;gap:8px;margin-top:14px"><div onclick="permSheetClose()" style="flex:1;height:46px;border-radius:12px;background:#F1F3F6;color:#4B5563;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer">닫기</div><div onclick="permSheetSave()" style="flex:2;height:46px;border-radius:12px;background:#0E7C86;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer">저장</div></div></div>';
+  ov.innerHTML=h; permCountFill();
+}
+async function permSheetSave(){
+  if(!me||me.role!=='master'||!PS) return;
+  var key=PS.key, def=permDef(key);
+  var roles=[]; ACT_ROLES.forEach(function(r){ if(PS.view[r[0]]) roles.push(r[0]); });
+  ['group_leader','division_head'].forEach(function(x){ if(!PS.hasCur||PS.curRoles.indexOf(x)!==-1) roles.push(x); });
+  if(['member','work_vehicle','vehicle_guest'].every(function(x){ return roles.indexOf(x)!==-1; })) roles.push('other');
+  var entry={on:true,roles:roles};
+  var act={};
+  PS.acts.forEach(function(a){
+    var arr=ACT_ROLES.filter(function(r){ return PS.act[a][r[0]]; }).map(function(r){ return r[0]; });
+    var dflt=def.legacy[a];
+    var same=arr.length===dflt.length&&arr.every(function(x){ return dflt.indexOf(x)!==-1; });
+    if(!same) act[a]=arr;
+  });
+  if(Object.keys(act).length) entry.act=act;
+  var _dv=permDefView(key); var isDefault=ACT_ROLES.every(function(r){ return (roles.indexOf(r[0])!==-1)===(_dv.indexOf(r[0])!==-1); })&&!entry.act;
+  try{
+    var r0=await sb.from('app_settings').select('value').eq('key','refresh').maybeSingle();
+    var val=(r0&&r0.data&&r0.data.value&&typeof r0.data.value==='object')?r0.data.value:{};
+    if(!val.menu||typeof val.menu!=='object') val.menu={};
+    if(isDefault) delete val.menu[key]; else val.menu[key]=entry;
+    var r=await sb.from('app_settings').upsert({key:'refresh',value:val,updated_by:me.name,updated_at:new Date().toISOString()},{onConflict:'key'});
+    if(r&&r.error){ toast('⚠️ 저장 실패: '+(r.error.message||'오류')); return; }
+    t1cfgApply(val); try{ localStorage.setItem('t1cfg',JSON.stringify(val)); }catch(e){}
+    try{ menuPermApply(); }catch(e){} try{ applyRoleUI(); }catch(e){}
+    try{ if(_folderOpen&&_folderIdx!==null){ var _fi=_folderIdx; openMenuFolder(_fi,true); } }catch(e){}
+    permSheetClose();
+    toast('✓ 저장했습니다 — 다른 기기는 앱을 다시 열면 적용됩니다');
+  }catch(e){ toast('⚠️ 저장 실패: '+String(e&&e.message||e)); }
 }
 function rcDlToggle(k,r){ if(!RC) return; if(!RC.dl) RC.dl=dlDefaults(); var a=RC.dl[k]||(RC.dl[k]=[]), i=a.indexOf(r); if(i===-1) a.push(r); else a.splice(i,1); rcRender(); }
 function rcDlOut(){ var o={}; DL_ITEMS.forEach(function(it){ o[it[0]]=((RC&&RC.dl&&RC.dl[it[0]])||[]).filter(function(x){ return DL_ROLES.some(function(r){ return r[0]===x; }); }); }); return o; }
@@ -43767,6 +44324,10 @@ function rcDlHtml(card){
   return '<div style="'+card+'"><div style="font-size:16px;font-weight:900;color:#1F2937">전체 다운로드 권한 (항목별)</div><div style="font-size:12.5px;color:#6B7280;margin:2px 0 8px;line-height:1.45">칸을 누르면 그 역할이 해당 항목을 내려받을 수 있습니다(✓). 하나라도 허용된 역할에게만 「전체 다운로드」 메뉴가 보입니다. 최고관리자는 항상 모든 항목이 가능합니다. 저장을 눌러야 적용됩니다.</div>'+head+rows+'</div>';
 }
 function rcmHtml(card){
+  return '<div style="'+card+'"><div style="font-size:16px;font-weight:900;color:#1F2937">메뉴별 권한 (보기·작성·수정·삭제·다운로드)</div>'
+    +'<div style="font-size:13px;color:#4B5563;margin-top:6px;line-height:1.6">전체 메뉴에서 큰 메뉴를 열면 각 메뉴 오른쪽에 「권한」 글자가 보입니다(마스터에게만). 눌러서 계정 종류별로 정합니다. 현황·통계·공항 정보 메뉴는 아래 「통계·현황 메뉴 사용 설정」에서 정합니다.</div></div>';
+}
+function rcmHtmlOld(card){
   if(!RC) return '';
   var keys=rcmKeys();
   var lock='<div style="width:36px;height:34px;border-radius:9px;border:1.5px dashed #D5DAE0;background:#fff;color:#CBD2DA;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:none">×</div>';
@@ -43776,7 +44337,7 @@ function rcmHtml(card){
   var rows='';
   RCM_GROUPS.forEach(function(g){
     var open=!!RCM_OPEN[g.id];
-    rows+='<div style="display:flex;gap:3px;align-items:center;padding:7px 0;border-top:1px solid #EEF1F4"><div onclick="rcmOpen(\''+g.id+'\')" style="flex:1;min-width:0;cursor:pointer"><div style="font-size:14px;font-weight:900;color:#111827;white-space:nowrap">'+g.n+'</div><div style="font-size:11.5px;color:#6B7280">'+g.k.length+'개 '+(open?'▲ 접기':'▼ 펼치기')+'</div></div>'
+    rows+='<div style="display:flex;gap:3px;align-items:center;padding:7px 0;border-top:1px solid #EEF1F4"><div onclick="rcmOpen(\''+g.id+'\')" style="flex:1;min-width:0;cursor:pointer"><div style="font-size:14px;font-weight:900;color:#111827;white-space:nowrap">'+g.n+'</div><div style="font-size:11.5px;color:#6B7280">'+g.k.length+'개 '+(open?'▲ 접기':'▼ 펼치기')+'</div>'+(g.note?'<div style="font-size:11px;color:#B45309;line-height:1.3">'+g.note+'</div>':'')+'</div>'
       +RCM_COLS.map(function(c){ var ks=g.k.filter(function(k){ return rcmCanUse(k,c); }); if(!ks.length) return lock; var n=ks.filter(function(k){ return rcmOn(k,c); }).length; return cell(n===ks.length,(n>0&&n<ks.length)?(n+'/'+ks.length):'',"rcmGroup('"+g.id+"','"+c[0]+"')"); }).join('')+'</div>';
     if(open) rows+='<div style="display:flex;gap:3px;align-items:center;padding:5px 0 5px 8px;background:#E6F5F3;border-radius:8px;margin-bottom:2px"><div style="flex:1;font-size:12px;font-weight:800;color:#0F766E">'+g.n.replace(/^\S+\s*/,'')+' · 메뉴별 설정</div>'+RCM_COLS.map(function(c){ return '<div style="width:36px;text-align:center;font-size:12.5px;font-weight:900;color:#0F766E;flex:none">'+c[1]+'</div>'; }).join('')+'</div>';
     if(open) g.k.forEach(function(k){ var it=rcmItem(k);
@@ -43787,7 +44348,7 @@ function rcmHtml(card){
     +'<div style="font-size:12.5px;color:#6B7280;margin:2px 0 8px;line-height:1.45">칸을 누르면 그 역할에게 메뉴가 보이거나(✓) 숨겨집니다(–). 숨기면 홈 메뉴·탭·즐겨찾기·직접 진입이 모두 막힙니다. 최고관리자는 항상 전체가 보입니다. 사원·차량 계정은 「기타」입니다. 점선 칸(×)은 원래 그 역할이 쓸 수 없는 메뉴라 바꿀 수 없습니다. 처음 상태는 현재 앱에서 실제로 쓰는 그대로입니다.</div>'
     +'<div style="font-size:12.5px;font-weight:800;color:#374151;margin-bottom:6px">기본 구성 적용 (해당 역할 열만 바뀝니다)</div><div style="display:flex;flex-wrap:wrap">'+btn('조장용','leader','#E6F5F3')+btn('교육생용','acting_leader','#E6F5F3')+btn('팀장·총괄·임원 전체','all','#F1F3F6')+'</div>'
     +head+cnt+rows
-    +'<div style="font-size:11.5px;color:#6B7280;margin-top:8px;line-height:1.45">현황판·통계·청결예보·항공여객·주차·출국장·교통정보는 위쪽 「통계·현황 메뉴 사용 설정」에서 정합니다. 「팀장·총괄·임원 전체」는 해당 열을 모두 켭니다.</div></div>';
+    +'<div style="font-size:11.5px;color:#6B7280;margin-top:8px;line-height:1.45">큰 메뉴 줄의 칸을 누르면 그 폴더의 메뉴가 그 역할에게 한 번에 켜지고 꺼집니다(▼로 펼치면 메뉴별 조정). 현황·통계·공항 정보 메뉴는 위쪽 「통계·현황 메뉴 사용 설정」에서 정합니다. 「팀장·총괄·임원 전체」는 해당 열을 모두 켭니다.</div></div>';
 }
 var RC_MENU=[['attstats','근태 통계','ERP 근태 신청(승인분)의 월·연 통계 분석. 마스터는 항상 사용',['admin']],['quotatab','정원입력(정원·현원 현황)','인력현황의 정원입력 탭 — 정원·현원·출근 현황 보기와 정원(계약 인원) 수정. 마스터는 항상 사용',['admin']],['fieldissue','FIELD ISSUE','현장 돌발상황 작성·조회·푸시알림·현황판/통계 카드 (처음에는 마스터만)',['admin','manager','leader']],['execdash','현황판','경영진 실시간 운영 현황판 (기존과 같이 관리자·팀장·조장만 선택 가능)',['admin','manager','leader']],['forecast','T1청결예보','민원 기반 청소수요 예보 (앱을 열 때 1회 팝업)',['admin','manager','leader','acting_leader']],['floorrpt','층별 인력현황 리포트','매일 08:20·14:00 전체화면 팝업과 푸시 알림. 끄면 팝업만 멈추고 누적 기록은 계속 쌓입니다.',['admin','manager','leader']],['pax','항공 여객','공항 엑셀 업로드·여객 통계',['admin','manager','leader','acting_leader']],['statsdash','통계 대시보드','일간·월간·연간 운영 통계',null],['mreport','월간·연간 리포트','항목별 종합 리포트',null],['park','주차현황','T1·T2 주차 현황과 청결예보 "지금 현황"의 주차 카드 (처음에는 마스터만)',['admin','manager','leader','acting_leader']],['cong','터미널 실시간 현황','T1·T2 출국장·입국장 대기·공기질 현황과 청결예보 "지금 현황"의 출국장 카드 (처음에는 마스터만)',['admin','manager','leader','acting_leader']],['traffic','직원 교통정보','공항철도·공항버스·셔틀버스 시간 정보 (처음에는 마스터만)',null]];
 var RC_ROLES=[['admin','관리자'],['manager','팀장'],['leader','조장'],['acting_leader','조장대행'],['group_leader','그룹장'],['division_head','본부장'],['other','기타 계정']];
@@ -44584,6 +45145,8 @@ function mgrAttUpdateCenterLabel(dateStr, todayStr){
   var center=document.getElementById('mgrAttDateCenter');
   var dp=document.getElementById('mgrAttDatePick');
   if(dp) dp.value=dateStr;
+  var tb=document.getElementById('mgrAttTodayBtn');
+  if(tb){ var isT=(dateStr===todayStr); tb.disabled=isT; tb.style.opacity=isT?'.35':'1'; tb.style.cursor=isT?'default':'pointer'; }
   if(!center) return;
   if(dateStr===todayStr){
     center.textContent='당일';
@@ -44606,6 +45169,10 @@ function mgrAttStepDay(delta){
   var base=mgrAttCurrentDateStr||todayStr;
   var next=mgrDateAddDays(base, delta);
   mgrAttGoToDate(next);
+}
+function mgrAttGoToday(){
+  var todayStr=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  mgrAttGoToDate(todayStr);
 }
 function mgrAttGoToDate(dateStr){
   if(!dateStr) return;
@@ -46282,7 +46849,9 @@ function kmaBaseDateTime(){
   var h=String(now.getUTCHours()).padStart(2,'0');
   return {date:y+m+d, time:h+'00'};
 }
+var KMA_WSD=null;
 async function fetchKmaCurrentWeather(omPrecip, omIsDay){
+  KMA_WSD=null;
   try{
     var grid=latLonToKmaGrid(T1_LAT, T1_LNG);
     var bt=kmaBaseDateTime();
@@ -46303,6 +46872,7 @@ async function fetchKmaCurrentWeather(omPrecip, omIsDay){
     ncstItems.forEach(function(it){
       if(it.category==='T1H') temp=parseFloat(it.obsrValue);
       if(it.category==='PTY') pty=parseInt(it.obsrValue)||0;
+      if(it.category==='WSD'){ var _wv=parseFloat(it.obsrValue); if(isFinite(_wv)) KMA_WSD=_wv; }
     });
     var sky=1;
     if(fcstItems&&fcstItems.length){
@@ -46367,6 +46937,8 @@ async function checkHeatAlert(){
   if(now-_heatCheckedAt<13*60000) return; // 13분 이내 재조회 방지
   _heatCheckedAt=now;
   try{
+    await wxLoadRules();
+    await offLoad();
     var url='https://api.open-meteo.com/v1/forecast?latitude='+T1_LAT+'&longitude='+T1_LNG
       +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,is_day,wind_speed_10m,wind_gusts_10m'
       +'&wind_speed_unit=ms'
@@ -47970,7 +48542,7 @@ async function erSessionOpen(id){
 }
 async function erRosterReload(){ if(!ER.sid) await erLoadRoster(false); }
 async function erLoadRoster(existing){
-  var date=document.getElementById('erSmDate').value||new Date().toISOString().slice(0,10);
+  var date=document.getElementById('erSmDate').value||new Date(Date.now()+9*3600000).toISOString().slice(0,10);
   try{
     var r=await sb.rpc('edu_rpt_roster',{p_team:ER.team,p_date:date});
     if(r.error) throw r.error;
@@ -49051,7 +49623,7 @@ async function awCheckAccess(force){
 }
 function awEsc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function awApplyBtns(){
-  var m={awBtnAdd:awPerm('add'),awBtnUp:awPerm('add'),awBtnDl:true,awBtnAc:awMaster()};
+  var m={awBtnAdd:awPerm('add'),awBtnUp:awPerm('add'),awBtnDl:awMaster(),awBtnAc:awMaster()};
   Object.keys(m).forEach(function(i){ var e=document.getElementById(i); if(e) e.style.display=m[i]?'':'none'; });
 }
 function awKindLbl(k){ return k==='external'?'외부':'사내'; }
@@ -49218,6 +49790,7 @@ async function awDel(id){
 }
 // 엑셀 다운로드: 사내포상/외부포상 2시트 (업로드 양식과 동일)
 function awDownload(){
+  if(!awMaster()){ toast('⚠️ 다운로드는 최고관리자만 할 수 있습니다'); return; }
   if(!AW.rows.length){ toast('⚠️ 다운로드할 포상 내역이 없습니다'); return; }
   try{
     var wb=XLSX.utils.book_new(), td=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
@@ -50138,7 +50711,8 @@ async function hrUpSave(){
 var HW={rows:[],items:[],since:'',busy:false,loading:false};
 function hrWfParseOrg(s){
   s=String(s||'');
-  var other=!(/T1\s?(여객터미널)?\s?환경미화/.test(s)||/환경미화\s?\d{1,2}\s?팀|환경\s?\d{1,2}\s?팀/.test(s));
+  var dv=s.match(/([A-Za-z0-9가-힣]+)\s?사업부/);   // 발령서에 적힌 사업부 이름
+  var other=dv ? !/^T1\s?(여객터미널)?\s?환경미화$/.test(dv[1]) : !(/T1\s?(여객터미널)?\s?환경미화/.test(s)||/환경미화\s?\d{1,2}\s?팀|환경\s?\d{1,2}\s?팀/.test(s));
   var tm=s.match(/환경(?:미화)?\s?(\d{1,2})\s?팀/), gm=s.match(/([A-C])\s?조/);
   var pos=/팀장/.test(s)?'팀장':(/조장/.test(s)?'조장':'');
   return {other:other, team:tm?(+tm[1])+'팀':'', group:gm?gm[1]+'조':'', pos:pos};
@@ -50163,7 +50737,20 @@ function hrWfPlan(orders, emps, leaves, peers, today, accts){
     } else if(o.order_type==='수습해제'){
       it.kind='note'; it.status='noop'; it.msg='휴무계획에 바꿀 항목 없음 (기록만 표시)'; it.can=true; it.sel=true;
     } else if(!e){
-      it.kind='note'; it.status='skip'; it.msg='휴무계획에 없는 직원입니다 (신규 전입은 직접 추가)';
+      var nx=hrWfParseOrg(o.new_org), ox=hrWfParseOrg(o.old_org), wasHere=(peers||[]).some(function(p){ return String(p.emp_no)===String(o.emp_no); });
+      if(nx.other){
+        it.kind='note'; it.status='noop'; it.can=true; it.sel=true;
+        it.msg=wasHere?'타 사업부 이동 — 이미 이동(퇴사) 처리되어 있습니다':'우리 사업부와 관계없는 발령입니다 (기록만 표시)';
+      } else if(!nx.team){
+        it.kind='note'; it.status='skip'; it.msg='새 팀·조를 읽지 못했습니다 — 휴무계획 수정에서 직접 추가하세요';
+      } else {
+        // 우리 사업부로 전입(또는 휴무계획에서 빠진 직원) → 휴무계획에 자동 등록
+        var ppos=nx.pos||ox.pos||'사원', pmj=peerMajor(nx.team,nx.group);
+        it.kind='hire'; it.changes=[{f:'휴무계획 등록',from:'(없음)',to:nx.team+(nx.group?' '+nx.group:'')+' '+ppos}];
+        it.act={t:'hire_ins',team:nx.team,group:nx.group,position:ppos,shift:pmj.shift||'',tm:pmj.tm||'',entry:ox.other?'사업부전입':null};
+        it.can=true; it.sel=true; it.msg='휴무계획에 없는 직원 — 반영하면 새로 등록됩니다 (고정휴무는 휴무계획 수정에서 입력)';
+        if(date>today){ it.can=false; it.sel=false; it.status='future'; it.msg='시행일('+date+')이 되면 반영할 수 있습니다'; }
+      }
     } else if(o.order_type==='휴직'){
       it.kind='leave'; var m=String(o.detail||'').match(/(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})/);
       if(!m){ it.status='skip'; it.msg='휴직기간을 읽지 못했습니다'; }
@@ -50224,14 +50811,14 @@ async function hrWfLoad(){
     var accts={}; try{ var ur=await sb.from('users').select('id,name,role,team,employee_id,status').in('role',['manager','leader','acting_leader']).eq('status','active'); (ur.data||[]).forEach(function(u){ if(u.employee_id) accts[String(u.employee_id)]={id:u.id,role:u.role,team:u.team||'',name:u.name}; }); }catch(e){}
     HW.res=[]; try{ var rr=await sb.from('wf_hr_reservations').select('id,emp_no,name,effective_date,act,acct,status').eq('status','pending').order('effective_date'); HW.res=rr.data||[]; }catch(e){}
     var today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
-    HW.items=hrWfPlan(orders,emps,leaves,peers,today,accts);
+    HW.items=hrWfPlan(orders,emps,leaves,peers,today,accts).filter(function(i){ return !(i.status==='noop'&&!i.act&&!(i.changes&&i.changes.length)); });  // 휴무계획이 실제로 바뀌는 건·직접 처리할 건만 표시
   }catch(e){ HW.items=[]; body.innerHTML='<div style="padding:18px;color:#b42318">⚠️ 불러오기 실패: '+hrEsc(String(_safeErrMsg(e)||e))+'</div>'; HW.loading=false; return; }
   HW.loading=false; hrWfRender();
 }
 function hrWfRender(){
   var items=HW.items, body=document.getElementById('hrWfBody'), sel=items.filter(function(i){ return i.sel&&i.can; }).length;
   var cnt={move:0,leave:0,ret:0,hire:0};
-  var h='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px"><span style="font-size:13px;color:var(--g5);font-weight:700">발령일</span><input type="date" value="'+HW.since+'" onchange="HW.since=this.value;hrWfLoad()" style="padding:7px 9px;border:1.5px solid var(--g2);border-radius:8px;font-size:14px"><span style="font-size:13px;color:var(--g5);font-weight:700">이후 · 반영 대기 '+items.length+'건</span>'
+  var h='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px"><span style="font-size:15px;color:var(--g7);font-weight:800">반영 대기 '+items.length+'건</span>'
    +'<button class="aw-b aw-b1" id="hrWfGo" onclick="hrWfApply()" style="margin-left:auto">선택 '+sel+'건 휴무계획에 반영</button></div>';
   h+='<div class="hw-eff"><div class="hw-eff-t">📅 반영 시행일</div>'
    +'<div class="hw-eff-r"><label><input type="radio" name="hwEff" '+(HW.effMode!=='fixed'?'checked':'')+' onchange="HW.effMode=\'doc\';hrWfRender()"> 발령서 날짜대로</label>'
@@ -50292,6 +50879,12 @@ async function hrWfApply(){
         var a=it.act, logs=a.ch.map(function(x){ return {emp_no:it.emp_no,emp_name:it.name,quarter:q,field_name:x.f,old_value:x.from,new_value:x.to,changed_by:who}; });
         var lr=await sb.from('wf_employee_edit_log').insert(logs); if(lr.error) throw lr.error;
         var u=await sb.from('wf_employees').update({team:a.team||null,group_name:a.group||null,position:a.position||null,shift_type:a.shift||null,tm_code_base:a.tm||null,updated_at:new Date().toISOString()}).eq('emp_no',it.emp_no); if(u.error) throw u.error;
+      } else if(it.act&&it.act.t==='hire_ins'){
+        var h=it.act, dupc=await sb.from('wf_employees').select('emp_no').eq('emp_no',it.emp_no); if(dupc.error) throw dupc.error;
+        if(!(dupc.data&&dupc.data.length)){
+          var hi=await sb.from('wf_employees').insert({emp_no:it.emp_no,name:it.name,position:h.position||'사원',team:h.team||null,group_name:h.group||null,shift_type:h.shift||null,tm_code_base:h.tm||null,entry_type:h.entry||null}); if(hi.error) throw hi.error;
+          var hl=await sb.from('wf_employee_edit_log').insert({emp_no:it.emp_no,emp_name:it.name,quarter:q,field_name:'신규등록',old_value:'(없음)',new_value:it.name+' 신규 등록 ('+h.team+(h.group?' '+h.group:'')+' '+(h.position||'사원')+')',changed_by:who}); if(hl.error) throw hl.error;
+        }
       } else if(it.act&&it.act.t==='leave_ins'){
         var l1=await sb.from('wf_employee_edit_log').insert({emp_no:it.emp_no,emp_name:it.name,quarter:q,field_name:'휴직',old_value:'(없음)',new_value:'휴직 '+it.act.s+'~'+it.act.e,changed_by:who}); if(l1.error) throw l1.error;
         var i1=await sb.from('wf_leave').insert({emp_no:it.emp_no,leave_type:'휴직',start_date:it.act.s,end_date:it.act.e,updated_by:me?me.name:''}); if(i1.error) throw i1.error;
@@ -52810,7 +53403,7 @@ function wfSpOpenReportPreview(){
     h+='</tr>';
   });
   h+='</tbody></table>';
-  h+='<div style="margin-top:16px;font-size:12px;color:#666">작성일: '+new Date().toISOString().slice(0,10)+(me?('  ·  작성자: '+eeEsc(me.name)):'')+'</div>';
+  h+='<div style="margin-top:16px;font-size:12px;color:#666">작성일: '+new Date(Date.now()+9*3600000).toISOString().slice(0,10)+(me?('  ·  작성자: '+eeEsc(me.name)):'')+'</div>';
   document.getElementById('wfSpReportPrintArea').innerHTML=h;
   showM('wfSpReportModal');
 }
@@ -56976,6 +57569,17 @@ if('serviceWorker' in navigator){
     if(_swReloaded) return;
     _swPendingReload=true;
   });
+  // 앱 화면을 저장본으로 먼저 열었는데 서버에 더 새 버전이 있으면 알려준다.
+  // 열린 직후(4초 이내)에는 자동으로 새 버전으로 바꾸고, 사용 중이면 아래에 안내 띠만 띄운다.
+  navigator.serviceWorker.addEventListener('message', function(ev){
+    if(!ev.data || ev.data.type!=='t1-update' || _swReloaded) return;
+    if(performance.now()<4000){ _swReloaded=true; location.reload(); return; }
+    if(document.getElementById('t1UpdBar')) return;
+    var b=document.createElement('div'); b.id='t1UpdBar';
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:14px;z-index:2147483000;background:#12384A;color:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';
+    b.innerHTML='<span>새 버전이 있습니다</span><button style="padding:10px 18px;border:0;border-radius:10px;background:#fff;color:#12384A;font-size:16px;font-weight:800" onclick="location.reload()">새로고침</button>';
+    document.body.appendChild(b);
+  });
   document.addEventListener('visibilitychange', function(){
     if(_swPendingReload && document.visibilityState==='visible' && !_swReloaded){
       _swReloaded=true;
@@ -59567,16 +60171,16 @@ function wv2Sort(rows){
   });
 }
 /* 차량별 × 폐기물 종류별 표 (kg) */
-function wv2MatrixHtml(A,cls){
-  var vl=wv2VehList(A), ik=wv2ItemKeys(A.byItem);
+function wv2MatrixHtml(A,cls,ton){
+  var vl=wv2VehList(A), ik=wv2ItemKeys(A.byItem), F=ton?wv2t:wv2f, FT=ton?wv2tt:wv2f;
   var h='<table class="'+cls+'"><tr><th>폐기물 종류</th>'+vl.map(function(v){return '<th>'+eeEsc(v)+'</th>';}).join('')+'<th>합계</th></tr>';
   ik.forEach(function(k){
     var s=0;
     h+='<tr><td class="l"><i class="d" style="background:'+wv2Color(k)+'"></i>'+eeEsc(k)+'</td>';
-    vl.forEach(function(v){ var x=(A.byVeh[v].w[k])||0; s+=x; h+=x?'<td>'+wv2f(x)+'</td>':'<td class="z">-</td>'; });
-    h+='<td><b>'+wv2f(s)+'</b></td></tr>';
+    vl.forEach(function(v){ var x=(A.byVeh[v].w[k])||0; s+=x; h+=x?'<td>'+F(x)+'</td>':'<td class="z">-</td>'; });
+    h+='<td><b>'+F(s)+'</b></td></tr>';
   });
-  h+='<tr class="tot"><td class="l">합계 (kg)</td>'+vl.map(function(v){return '<td>'+wv2f(A.byVeh[v].kg)+'</td>';}).join('')+'<td>'+wv2f(A.kg)+'</td></tr></table>';
+  h+='<tr class="tot"><td class="l">합계 ('+(ton?'톤':'kg')+')</td>'+vl.map(function(v){return '<td>'+FT(A.byVeh[v].kg)+'</td>';}).join('')+'<td>'+FT(A.kg)+'</td></tr></table>';
   return h;
 }
 /* 누적 막대 */
@@ -59739,7 +60343,7 @@ async function loadWorkVehicleFromDB(){
         start:r.start_time, end:r.end_time, dest:r.dest, purpose:r.purpose,
         co_rider:r.co_rider, fuel:r.fuel, washed:r.washed, etc:r.etc,
         fuel_l:(r.fuel_l==null?null:Number(r.fuel_l)),
-        waste:Array.isArray(r.waste)?r.waste:[], chk:r.chk||null
+        waste:Array.isArray(r.waste)?r.waste:[], chk:r.chk||null, repair_vendor:r.repair_vendor||'', repair_note:r.repair_note||''
       };
     });
     window.WVMSG='✅ 서버에서 '+all.length+'건 불러옴 ('+new Date().toLocaleTimeString('ko-KR')+')';
@@ -59795,6 +60399,7 @@ function subWorkVeh(){
     purpose=String(WVW.w.purpose||'').trim();
     if(!purpose){ toast('목적을 입력해주세요'); return; }
   }
+  var _rep=wvRepGet(false); if(_rep.on&&!_rep.note){ toast('수리 내용을 입력해주세요 (수리가 아니면 수리 업체 선택을 해제해주세요)'); var _rn=document.getElementById('wvRepNote'); if(_rn) _rn.focus(); return; }
   var chk=null;
   if(wvChkNeeded(vehicle,date)){ chk={}; WV2_CHK_KEYS.forEach(function(k){ chk[k]=WVC[k]||'○'; }); }
   var dept=(dept2||(me?me.team:'T1운영'));
@@ -59805,7 +60410,8 @@ function subWorkVeh(){
         date: date, vehicle: vehicle, driver: name, team: dept||'T1운영',
         start_km: before, end_km: after, start_time: start||null, end_time: end||null,
         dest: dest, purpose: purpose, etc: etc||null, co_rider: coRider||null,
-        fuel_l: fuelL, waste: waste, chk: chk, washed: washed||null
+        fuel_l: fuelL, waste: waste, chk: chk, washed: washed||null,
+        repair_vendor: _rep.on?(_rep.vendor||null):null, repair_note: _rep.on?(_rep.note||null):null
       });
       if(res.error){ console.error('공사업무용차량 저장 오류:', res.error); toast('저장 오류: '+_safeErrMsg(res.error)); _wvSaving=false; return; }
       toast('운행 기록이 저장되었습니다');
@@ -59814,7 +60420,7 @@ function subWorkVeh(){
       ['wvDate','wvBefore','wvAfter','wvStart','wvEnd','wvCoRider','wvFuel','wvEtc'].forEach(function(id){
         var e=document.getElementById(id);if(e){e.value='';e.style.borderColor='';e.style.background='';}
       });
-      wvResetDest('#wvDestGrp','wvDestEtc');
+      wvResetDest('#wvDestGrp','wvDestEtc'); wvRepClear(false);
       document.querySelectorAll('#wvWashGrp .rp').forEach(function(b){b.classList.remove('on');});
       WVW.w={mode:'waste',sel:'',name:'',kg:'',items:[],purpose:''}; wvChkReset();
       t1TodayFill('wvDate');
@@ -59864,7 +60470,7 @@ function wv2SheetHtml(date,veh,rows,edit){
   /* PC·인쇄용 표 */
   h+='<table class="wv2-t wv2-trtbl"><tr><th>연번</th><th>운전자</th><th>선탑자</th><th>행선지</th><th>출발</th><th>도착</th><th>거리</th><th>폐기물 (품목 · 실중량)</th>'+(edit?'<th class="wv2-noprint">관리</th>':'')+'</tr>';
   rows.forEach(function(r,i){
-    h+='<tr><td>'+(i+1)+'</td><td>'+eeEsc(r.name)+'</td><td>'+eeEsc(r.co_rider||'-')+'</td><td class="l">'+eeEsc(r.dest||'')+'</td><td>'+eeEsc(r.start||'')+'</td><td>'+eeEsc(r.end||'')+'</td><td>'+wv2f(r.dist)+' km</td><td class="l">'+(r.waste&&r.waste.length?r.waste.map(function(w){return '<span class="wv2-wc" style="--c:'+wv2Color(w.k)+'">'+eeEsc(w.k)+' <b>'+wv2f1(w.kg)+'kg</b>'+(w.at?'<em class="wv2-at">'+eeEsc(w.at)+'</em>':'')+'</span>';}).join(''):'<span style="color:var(--g4)">'+eeEsc(r.purpose||'-')+'</span>')+'</td>'
+    h+='<tr><td>'+(i+1)+'</td><td>'+eeEsc(r.name)+'</td><td>'+eeEsc(r.co_rider||'-')+'</td><td class="l">'+eeEsc(r.dest||'')+wv2RepLine(r)+'</td><td>'+eeEsc(r.start||'')+'</td><td>'+eeEsc(r.end||'')+'</td><td>'+wv2f(r.dist)+' km</td><td class="l">'+(r.waste&&r.waste.length?r.waste.map(function(w){return '<span class="wv2-wc" style="--c:'+wv2Color(w.k)+'">'+eeEsc(w.k)+' <b>'+wv2f1(w.kg)+'kg</b>'+(w.at?'<em class="wv2-at">'+eeEsc(w.at)+'</em>':'')+'</span>';}).join(''):'<span style="color:var(--g4)">'+eeEsc(r.purpose||'-')+'</span>')+'</td>'
       +(edit?'<td class="wv2-noprint">'+wv2RowBtns(r)+'</td>':'')+'</tr>';
   });
   h+='<tr class="tot"><td colspan="6">합계</td><td>'+wv2f(A.km)+' km</td><td class="l">'+wv2f1(A.kg)+' kg</td>'+(edit?'<td class="wv2-noprint"></td>':'')+'</tr></table>';
@@ -59874,11 +60480,12 @@ function wv2SheetHtml(date,veh,rows,edit){
     h+='<div class="wv2-trip"><div class="t1"><span class="n">'+(i+1)+'</span>'+eeEsc(r.dest||'')+'<span class="km">'+wv2f(r.dist)+' km</span></div>'
       +'<div class="t2">'+eeEsc(r.start||'')+' → '+eeEsc(r.end||'')+' · 운전자 '+eeEsc(r.name)+(r.co_rider?' · 선탑자 '+eeEsc(r.co_rider):'')+'</div>'
       +'<div class="t2" style="margin-top:0">'+(r.waste&&r.waste.length?r.waste.map(function(w){return '<span class="wv2-wc" style="--c:'+wv2Color(w.k)+'">'+eeEsc(w.k)+' <b>'+wv2f1(w.kg)+'kg</b>'+(w.at?'<em class="wv2-at">'+eeEsc(w.at)+'</em>':'')+'</span>';}).join(''):'<span style="color:var(--g4)">'+eeEsc(r.purpose||'')+'</span>')+'</div>'
+      +wv2RepLine(r,true)
       +(edit?'<div class="wv2-noprint" style="margin:6px 0 0 32px">'+wv2RowBtns(r)+'</div>':'')+'</div>';
   });
   h+='</div>';
   h+='<div class="wv2-h">◎ 이날 폐기물 합계 <span style="font-size:15px;color:var(--g7)">'+wv2f1(A.kg)+' kg</span></div><div>'+(A.kg?wv2Chips(A.byItem):'<span style="color:var(--g4);font-size:13px">입력된 폐기물이 없습니다</span>')+'</div>';
-  h+='<table class="wv2-t" style="margin-top:12px"><tr><th style="width:22%">세차</th><td class="l">'+(washed?'세차완료':'-')+'</td></tr><tr><th>특이사항</th><td class="l" style="height:40px">'+(etcs.length?eeEsc(etcs.join(' / ')):'')+'</td></tr></table></div>';
+  h+='<table class="wv2-t" style="margin-top:12px"><tr><th style="width:22%">세차</th><td class="l">'+(washed?'세차완료':'-')+'</td></tr><tr><th>특이사항</th><td class="l" style="height:40px">'+(etcs.length?eeEsc(etcs.join(' / ')):'')+'</td></tr>'+wv2RepRows(rows)+'</table></div>';
   return h;
 }
 function wv2RowBtns(r){
@@ -59928,14 +60535,15 @@ async function wv2XlsxSheet(){
   if(!rows.length){ toast('이 날 이 차량의 운행 기록이 없습니다'); return; }
   var A=wv2Agg(rows);
   var aoa=[['차량운행일지'],['일자',WV2S.date,'차량번호',WV2S.veh],['전일 계기판(km)',rows[0].before,'금일 계기판(km)',rows[rows.length-1].after,'운행거리(km)',A.km],['주유량(L)',A.fuel||''],[],
-    ['연번','운전자','선탑자','행선지','출발','도착','거리(km)','폐기물 품목','실중량(kg)']];
+    ['연번','운전자','선탑자','행선지','출발','도착','거리(km)','폐기물 품목','실중량(kg)','수리 업체','수리 내용']];
   rows.forEach(function(r,i){
-    if(r.waste&&r.waste.length){ r.waste.forEach(function(w,j){ aoa.push([j?'':i+1,j?'':r.name,j?'':(r.co_rider||''),j?'':r.dest,j?'':r.start,j?'':r.end,j?'':r.dist,w.k,w.kg]); }); }
-    else aoa.push([i+1,r.name,r.co_rider||'',r.dest,r.start,r.end,r.dist,r.purpose||'','']);
+    var rp=wv2RepOf(r), rv=rp.on?rp.vendor:'', rn=rp.on?rp.note:'';
+    if(r.waste&&r.waste.length){ r.waste.forEach(function(w,j){ aoa.push([j?'':i+1,j?'':r.name,j?'':(r.co_rider||''),j?'':r.dest,j?'':r.start,j?'':r.end,j?'':r.dist,w.k,w.kg,j?'':rv,j?'':rn]); }); }
+    else aoa.push([i+1,r.name,r.co_rider||'',r.dest,r.start,r.end,r.dist,r.purpose||'','',rv,rn]);
   });
   aoa.push(['합계','','','','','',A.km,'',A.kg]);
   var ws=XLSX.utils.aoa_to_sheet(aoa);
-  ws['!cols']=[{wch:14},{wch:10},{wch:10},{wch:22},{wch:8},{wch:8},{wch:10},{wch:16},{wch:12}];
+  ws['!cols']=[{wch:14},{wch:10},{wch:10},{wch:22},{wch:8},{wch:8},{wch:10},{wch:16},{wch:12},{wch:14},{wch:30}];
   var wb={SheetNames:['운행일지'],Sheets:{'운행일지':ws}};
   await dlSaveWorkbook(wb,'차량운행일지_'+WV2S.veh.replace(/\s/g,'')+'_'+WV2S.date+'.xlsx');
   toast('운행일지 다운로드 완료');
@@ -59967,30 +60575,31 @@ function wv2A4Html(){
     title='공사업무용차량 연간 운행 보고서'; period=WV2S.ry+'년 (1월~'+((WV2S.ry===cy)?cm:12)+'월)';
   }
   var h='<div class="a4 '+(mode==='month'?'a4m':'a4y')+'"><div class="hd"><div><h1>'+title+'</h1><div class="sub">T1환경미화사업부 · 대상 차량 '+vl.length+'대</div></div><div class="r">'+period+'<small>출력일 '+wv2Today()+'</small></div></div>'
-   +'<div class="kp"><div><small>총 운행</small><b>'+wv2f(A.trips)+'</b><i> 회</i></div><div><small>총 주행거리</small><b>'+wv2f(A.km)+'</b><i> km</i></div><div><small>주유량</small><b>'+wv2f1(A.fuel)+'</b><i> L</i></div><div><small>폐기물 처리</small><b>'+wv2f(A.kg)+'</b><i> kg</i></div></div>';
+   +'<div class="kp"><div><small>총 운행</small><b>'+wv2f(A.trips)+'</b><i> 회</i></div><div><small>총 주행거리</small><b>'+wv2f(A.km)+'</b><i> km</i></div><div><small>주유량</small><b>'+wv2f1(A.fuel)+'</b><i> L</i></div><div><small>폐기물 처리</small><b>'+wv2tt(A.kg)+'</b><i> 톤</i></div></div>';
   var ik=wv2ItemKeys(A.byItem), mx=0; ik.forEach(function(k){ if((A.byItem[k]||0)>mx) mx=A.byItem[k]; });
-  h+='<div class="two"><div><div class="st">차량별 · 폐기물 종류별 처리량 (kg)</div>'+wv2MatrixHtml(A,'')+'</div>'
-    +'<div><div class="st">종류별 구성비</div>'+ik.map(function(k){ var v=A.byItem[k]||0; return '<div class="br"><span class="l">'+eeEsc(k)+'</span><span class="b"><i style="width:'+(mx?v/mx*100:0)+'%;background:'+wv2Color(k)+'"></i></span><span class="v">'+wv2f(v)+' kg ('+(A.kg?Math.round(v/A.kg*100):0)+'%)</span></div>'; }).join('')+'</div></div>';
-  h+='<div class="st">차량별 요약</div><table style="margin-bottom:12px"><tr><th>차량</th><th>운행(회)</th><th>주행거리(km)</th><th>주유(L)</th><th>폐기물(kg)</th><th>1회당(kg)</th><th>세차(회)</th><th>수리(회)</th></tr>'
-    +vl.map(function(v){ var b=A.byVeh[v]; return '<tr><td class="l">'+eeEsc(v)+'</td><td>'+wv2f(b.t)+'</td><td>'+wv2f(b.k)+'</td><td>'+wv2f1(b.f)+'</td><td><b>'+wv2f(b.kg)+'</b></td><td>'+(b.t?wv2f(b.kg/b.t):'-')+'</td><td>'+b.wash+'</td><td>'+b.rep+'</td></tr>'; }).join('')
-    +'<tr class="tot"><td>합계</td><td>'+wv2f(A.trips)+'</td><td>'+wv2f(A.km)+'</td><td>'+wv2f1(A.fuel)+'</td><td>'+wv2f(A.kg)+'</td><td>'+(A.trips?wv2f(A.kg/A.trips):'-')+'</td><td>'+A.wash+'</td><td>'+A.repair+'</td></tr></table>';
+  h+='<div class="two"><div><div class="st">차량별 · 폐기물 종류별 처리량 (톤)</div>'+wv2MatrixHtml(A,'',true)+'</div>'
+    +'<div><div class="st">종류별 구성비</div>'+ik.map(function(k){ var v=A.byItem[k]||0; return '<div class="br"><span class="l">'+eeEsc(k)+'</span><span class="b"><i style="width:'+(mx?v/mx*100:0)+'%;background:'+wv2Color(k)+'"></i></span><span class="v">'+wv2tt(v)+' 톤 ('+(A.kg?Math.round(v/A.kg*100):0)+'%)</span></div>'; }).join('')+'</div></div>';
+  h+='<div class="st">차량별 요약</div><table style="margin-bottom:12px"><tr><th>차량</th><th>운행(회)</th><th>주행거리(km)</th><th>주유(L)</th><th>폐기물(톤)</th><th>1회당(톤)</th><th>세차(회)</th><th>수리(회)</th></tr>'
+    +vl.map(function(v){ var b=A.byVeh[v]; return '<tr><td class="l">'+eeEsc(v)+'</td><td>'+wv2f(b.t)+'</td><td>'+wv2f(b.k)+'</td><td>'+wv2f1(b.f)+'</td><td><b>'+wv2tt(b.kg)+'</b></td><td>'+(b.t?wv2tt(b.kg/b.t):'-')+'</td><td>'+b.wash+'</td><td>'+b.rep+'</td></tr>'; }).join('')
+    +'<tr class="tot"><td>합계</td><td>'+wv2f(A.trips)+'</td><td>'+wv2f(A.km)+'</td><td>'+wv2f1(A.fuel)+'</td><td>'+wv2tt(A.kg)+'</td><td>'+(A.trips?wv2tt(A.kg/A.trips):'-')+'</td><td>'+A.wash+'</td><td>'+A.repair+'</td></tr></table>';
+  h+=wv2RepairHtml(rows,mode);
   if(mode==='month'){
     var dim2=new Date(Date.UTC(WV2S.ry,WV2S.rm,0)).getUTCDate(), half=Math.ceil(dim2/2);
     var pre=WV2S.ry+'-'+wvPad(WV2S.rm)+'-';
-    var dayRows=function(a,b){ var s=''; for(var d=a;d<=b;d++){ var rr=rows.filter(function(r){ return r.date===pre+wvPad(d); }), B=wv2Agg(rr); s+='<tr><td>'+d+'일</td><td>'+(B.trips||'-')+'</td><td>'+(B.km?wv2f(B.km):'-')+'</td><td>'+(B.kg?wv2f(B.kg):'-')+'</td></tr>'; } return s; };
-    var hd='<tr><th>일자</th><th>운행(회)</th><th>거리(km)</th><th>폐기물(kg)</th></tr>';
+    var dayRows=function(a,b){ var s=''; for(var d=a;d<=b;d++){ var rr=rows.filter(function(r){ return r.date===pre+wvPad(d); }), B=wv2Agg(rr); s+='<tr><td>'+d+'일</td><td>'+(B.trips||'-')+'</td><td>'+(B.km?wv2f(B.km):'-')+'</td><td>'+wv2t(B.kg)+'</td></tr>'; } return s; };
+    var hd='<tr><th>일자</th><th>운행(회)</th><th>거리(km)</th><th>폐기물(톤)</th></tr>';
     h+='<div class="st">일자별 내역</div><div class="cols"><table>'+hd+dayRows(1,half)+'</table><table>'+hd+dayRows(half+1,dim2)+'</table></div>';
   }else{
     var rm='', ml=[];
     for(var m=1;m<=12;m++){
       ml.push([m,m+'월']);
       var rr=rows.filter(function(r){ return +r.date.slice(5,7)===m; }), B=wv2Agg(rr);
-      rm+='<tr><td>'+m+'월</td><td>'+(B.trips||'-')+'</td><td>'+(B.km?wv2f(B.km):'-')+'</td><td>'+(B.fuel?wv2f1(B.fuel):'-')+'</td>'+vl.map(function(v){ return '<td>'+(B.byVeh[v]&&B.byVeh[v].kg?wv2f(B.byVeh[v].kg):'-')+'</td>'; }).join('')+'<td><b>'+(B.kg?wv2f(B.kg):'-')+'</b></td></tr>';
+      rm+='<tr><td>'+m+'월</td><td>'+(B.trips||'-')+'</td><td>'+(B.km?wv2f(B.km):'-')+'</td><td>'+(B.fuel?wv2f1(B.fuel):'-')+'</td>'+vl.map(function(v){ return '<td>'+wv2t(B.byVeh[v]&&B.byVeh[v].kg)+'</td>'; }).join('')+'<td><b>'+wv2t(B.kg)+'</b></td></tr>';
     }
-    h+='<div class="st">월별 내역</div><table><tr><th>월</th><th>운행(회)</th><th>거리(km)</th><th>주유(L)</th>'+vl.map(function(v){return '<th>'+eeEsc(v)+' (kg)</th>';}).join('')+'<th>합계(kg)</th></tr>'+rm+'</table>'
+    h+='<div class="st">월별 내역</div><table><tr><th>월</th><th>운행(회)</th><th>거리(km)</th><th>주유(L)</th>'+vl.map(function(v){return '<th>'+eeEsc(v)+' (톤)</th>';}).join('')+'<th>합계(톤)</th></tr>'+rm+'</table>'
       +'<div class="st" style="margin-top:12px">월별 폐기물 처리량 (종류별 누적)</div>'+wv2StackHtml(rows,function(r){ return +r.date.slice(5,7); },ml,92,'chart')+'<div class="xl">'+ml.map(function(l){return '<span>'+l[1]+'</span>';}).join('')+'</div>';
   }
-  h+='<div class="ft"><span>※ 폐기물 처리량은 운행일지에 실중량을 입력한 기록만 집계됩니다</span><span>T1환경미화사업부</span></div></div>';
+  h+='<div class="ft"><span>※ 폐기물 처리량은 운행일지에 실중량을 입력한 기록만 집계됩니다 (단위: 톤)</span><span>T1환경미화사업부</span></div></div>';
   return h;
 }
 function wv2A4Over(a){
@@ -60029,19 +60638,26 @@ async function wv2XlsxReport(){
   var rows=wv2RRows(); if(!rows.length){ toast('해당 기간에 운행 기록이 없습니다'); return; }
   var A=wv2Agg(rows), vl=wv2VehList(A), ik=wv2ItemKeys(A.byItem);
   var period=WV2S.rmode==='month'?(WV2S.ry+'-'+wvPad(WV2S.rm)):String(WV2S.ry);
-  var a1=[['공사업무용차량 '+(WV2S.rmode==='month'?'월간':'연간')+' 운행 보고서 ('+period+')'],[],['폐기물 종류\\차량'].concat(vl).concat(['합계(kg)'])];
-  ik.forEach(function(k){ var s=0; var r=[k]; vl.forEach(function(v){ var x=A.byVeh[v].w[k]||0; s+=x; r.push(x||''); }); r.push(s); a1.push(r); });
-  a1.push(['합계(kg)'].concat(vl.map(function(v){return A.byVeh[v].kg;})).concat([A.kg]));
-  a1.push([]); a1.push(['차량','운행(회)','주행거리(km)','주유량(L)','폐기물(kg)','세차(회)','수리(회)']);
-  vl.forEach(function(v){ var b=A.byVeh[v]; a1.push([v,b.t,b.k,Math.round(b.f*10)/10,b.kg,b.wash,b.rep]); });
-  a1.push(['합계',A.trips,A.km,Math.round(A.fuel*10)/10,A.kg,A.wash,A.repair]);
+  var T=function(kg){ return kg?Math.round(kg/10)/100:''; };
+  var a1=[['공사업무용차량 '+(WV2S.rmode==='month'?'월간':'연간')+' 운행 보고서 ('+period+')'],[],['폐기물 종류\\차량'].concat(vl).concat(['합계(톤)'])];
+  ik.forEach(function(k){ var s=0; var r=[k]; vl.forEach(function(v){ var x=A.byVeh[v].w[k]||0; s+=x; r.push(T(x)); }); r.push(T(s)); a1.push(r); });
+  a1.push(['합계(톤)'].concat(vl.map(function(v){return T(A.byVeh[v].kg);})).concat([T(A.kg)]));
+  a1.push([]); a1.push(['차량','운행(회)','주행거리(km)','주유량(L)','폐기물(톤)','세차(회)','수리(회)']);
+  vl.forEach(function(v){ var b=A.byVeh[v]; a1.push([v,b.t,b.k,Math.round(b.f*10)/10,T(b.kg),b.wash,b.rep]); });
+  a1.push(['합계',A.trips,A.km,Math.round(A.fuel*10)/10,T(A.kg),A.wash,A.repair]);
   var ws1=XLSX.utils.aoa_to_sheet(a1); ws1['!cols']=[{wch:16}].concat(vl.map(function(){return {wch:14};})).concat([{wch:12},{wch:10},{wch:10}]);
   var keyOf=WV2S.rmode==='month'?function(r){return r.date;}:function(r){return r.date.slice(0,7);};
   var groups={}; rows.forEach(function(r){ var k=keyOf(r); (groups[k]=groups[k]||[]).push(r); });
-  var a2=[[WV2S.rmode==='month'?'일자':'월','운행(회)','주행거리(km)','주유량(L)'].concat(ik.map(function(k){return k+'(kg)';})).concat(['폐기물 합계(kg)'])];
-  Object.keys(groups).sort().forEach(function(k){ var B=wv2Agg(groups[k]); a2.push([k,B.trips,B.km,Math.round(B.fuel*10)/10].concat(ik.map(function(x){return B.byItem[x]||'';})).concat([B.kg])); });
+  var a2=[[WV2S.rmode==='month'?'일자':'월','운행(회)','주행거리(km)','주유량(L)'].concat(ik.map(function(k){return k+'(톤)';})).concat(['폐기물 합계(톤)'])];
+  Object.keys(groups).sort().forEach(function(k){ var B=wv2Agg(groups[k]); a2.push([k,B.trips,B.km,Math.round(B.fuel*10)/10].concat(ik.map(function(x){return T(B.byItem[x]||0);})).concat([T(B.kg)])); });
   var ws2=XLSX.utils.aoa_to_sheet(a2);
   var wb={SheetNames:['차량별 폐기물','기간별 내역'],Sheets:{'차량별 폐기물':ws1,'기간별 내역':ws2}};
+  var rl=wv2RepList(rows);
+  if(rl.length){
+    var a3=[['일자','차량','수리 업체','수리 내용']]; rl.forEach(function(x){ a3.push([x.r.date,x.r.vehicle||'',x.p.vendor||'',x.p.note||'']); });
+    var ws3=XLSX.utils.aoa_to_sheet(a3); ws3['!cols']=[{wch:12},{wch:12},{wch:16},{wch:40}];
+    wb.SheetNames.push('수리 내역'); wb.Sheets['수리 내역']=ws3;
+  }
   await dlSaveWorkbook(wb,'공사업무용차량_'+(WV2S.rmode==='month'?'월간':'연간')+'보고서_'+period+'.xlsx');
   toast('보고서 다운로드 완료');
 }
@@ -60082,6 +60698,93 @@ function wvRenderStats(){
     };
   }
 })();
+/* ═══ 차량 수리 : 입력 칸·표시 도우미 ═══ */
+function wvRepEl(id){ return document.getElementById(id); }
+function wvRepVendors(isEdit){
+  var grp=isEdit?'#wveDestGrp':'#wvDestGrp', etcEl=wvRepEl(isEdit?'wveDestEtc':'wvDestEtc'), out=[];
+  var on=[].slice.call(document.querySelectorAll(grp+' .rp.on'));
+  on.sort(function(a,b){ return (parseInt(a.dataset.ord)||999)-(parseInt(b.dataset.ord)||999); });
+  on.forEach(function(b){
+    var l=(b.dataset.label||b.textContent).trim();
+    if(l==='기타'){
+      String(etcEl?etcEl.value:'').split(/\s*(?:,|→|->)\s*/).forEach(function(x){ x=x.trim(); if(x&&WV_REPAIR_TYPES.indexOf(wvNormDest(x))!==-1&&out.indexOf(x)===-1) out.push(x); });
+    }else if(WV_REPAIR_TYPES.indexOf(l)!==-1&&out.indexOf(l)===-1) out.push(l);
+  });
+  return out;
+}
+function wvRepRefresh(isEdit){
+  var p=isEdit?'wve':'wv', box=wvRepEl(p+'RepBox'), vEl=wvRepEl(p+'RepVendor'); if(!box) return;
+  var vs=wvRepVendors(isEdit);
+  if(!vs.length){ box.style.display='none'; return; }
+  box.style.display='block';
+  if(vEl&&vEl.dataset.touched!=='1') vEl.value=vs.join(', ');
+}
+function wvRepClear(isEdit){
+  var p=isEdit?'wve':'wv', box=wvRepEl(p+'RepBox'), v=wvRepEl(p+'RepVendor'), n=wvRepEl(p+'RepNote');
+  if(box) box.style.display='none';
+  if(v){ v.value=''; delete v.dataset.touched; }
+  if(n) n.value='';
+}
+function wvRepGet(isEdit){
+  var p=isEdit?'wve':'wv', box=wvRepEl(p+'RepBox'), v=wvRepEl(p+'RepVendor'), n=wvRepEl(p+'RepNote');
+  var on=!!box&&box.style.display!=='none';
+  return {on:on, vendor:on&&v?v.value.trim():'', note:on&&n?n.value.trim():''};
+}
+(function(){
+  var o=window.selWvDest;
+  if(typeof o==='function'){ window.selWvDest=function(el,isEdit){ o(el,isEdit); wvRepRefresh(!!isEdit); }; }
+  document.addEventListener('input',function(e){
+    var id=e.target&&e.target.id;
+    if(id==='wvDestEtc') wvRepRefresh(false); else if(id==='wveDestEtc') wvRepRefresh(true);
+  });
+  var oe=window.openWvEdit;
+  if(typeof oe==='function'){
+    window.openWvEdit=function(id){
+      oe(id);
+      var r=(workVehData||[]).find(function(x){ return x.id===id; }); if(!r) return;
+      wvRepClear(true); wvRepRefresh(true);
+      var box=wvRepEl('wveRepBox'), v=wvRepEl('wveRepVendor'), n=wvRepEl('wveRepNote');
+      if(r.repair_vendor||r.repair_note){
+        if(box) box.style.display='block';
+        if(v){ v.value=r.repair_vendor||v.value; if(r.repair_vendor) v.dataset.touched='1'; }
+        if(n) n.value=r.repair_note||'';
+      }
+    };
+  }
+})();
+/* 수리 정보: 저장된 값이 있으면 그 값, 없으면 목적지에서 수리 업체를 찾아 보여줌 */
+function wv2RepOf(r){
+  var vs=[];
+  String((r&&r.dest)||'').split(/\s*(?:→|->)\s*/).forEach(function(d){ d=wvNormDest(d.trim()); if(d&&WV_REPAIR_TYPES.indexOf(d)!==-1&&vs.indexOf(d)===-1) vs.push(d); });
+  var vendor=(r&&r.repair_vendor)||vs.join(', '), note=(r&&r.repair_note)||'';
+  return {on:!!(vs.length||vendor||note), vendor:vendor, note:note};
+}
+function wv2RepLine(r,card){
+  var p=wv2RepOf(r); if(!p.on) return '';
+  return '<div class="wv2-rl"'+(card?' style="margin-left:32px"':'')+'><b>🔧 수리</b> · '+eeEsc(p.vendor||'-')+(p.note?' — '+eeEsc(p.note):'')+'</div>';
+}
+function wv2RepRows(rows){
+  var ls=[]; rows.forEach(function(r){ var p=wv2RepOf(r); if(p.on) ls.push(eeEsc(p.vendor||'-')+(p.note?' — '+eeEsc(p.note):'')); });
+  if(!ls.length) return '';
+  return '<tr><th style="background:#ffedd5;color:#7c2d12">🔧 수리</th><td class="l">'+ls.join('<br>')+'</td></tr>';
+}
+function wv2RepList(rows){
+  return wv2Sort(rows).map(function(r){ return {r:r,p:wv2RepOf(r)}; }).filter(function(x){ return x.p.on; });
+}
+function wv2RepairHtml(rows,mode){
+  var ls=wv2RepList(rows); if(!ls.length) return '';
+  var cap=(mode==='year'?5:8), extra=ls.length-cap;
+  var h='<div class="st rep">🔧 수리 내역</div><table class="rep" style="margin-bottom:12px"><tr><th style="width:10%">일자</th><th style="width:19%">차량</th><th style="width:21%">수리 업체</th><th>수리 내용</th></tr>';
+  ls.slice(0,cap).forEach(function(x){
+    var d=String(x.r.date||'').split('-');
+    h+='<tr><td>'+(+d[1])+'/'+(+d[2])+'</td><td>'+eeEsc(x.r.vehicle||'')+'</td><td>'+eeEsc(x.p.vendor||'-')+'</td><td class="l">'+eeEsc(x.p.note||'-')+'</td></tr>';
+  });
+  if(extra>0) h+='<tr><td colspan="4" class="l">외 '+extra+'건 (엑셀에서 전체 확인)</td></tr>';
+  return h+'</table>';
+}
+/* 보고서 폐기물 단위 : 톤 (소수 둘째 자리) */
+function wv2t(kg){ kg=Number(kg)||0; return kg?(Math.round(kg/10)/100).toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2}):'-'; }
+function wv2tt(kg){ kg=Number(kg)||0; return (Math.round(kg/10)/100).toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
 async function saveWvEdit(){
   if(!canWrite()) return;
   var id=document.getElementById('workVehEditModal').dataset.editId;
@@ -60115,11 +60818,13 @@ async function saveWvEdit(){
   var waste=WVW.e.items.length?WVW.e.items.map(function(i){ var o={k:i.k,kg:i.kg}; if(i.at) o.at=i.at; return o; }):null;
   if(!purpose&&waste) purpose=wvwPurposeFrom(waste);
   if(!purpose){toast('목적을 입력해주세요');return;}
+  var _rep=wvRepGet(true);
   try{
     var res=await sb.from('work_vehicle_log').update({
       date:date, vehicle:vehicle, driver:name, team:dept||'T1운영',
       start_km:before, end_km:after, start_time:start||null, end_time:end||null,
-      dest:dest, purpose:purpose, co_rider:coRider||null, fuel_l:fuelL, waste:waste, washed:washed||null, etc:etc||null
+      dest:dest, purpose:purpose, co_rider:coRider||null, fuel_l:fuelL, waste:waste, washed:washed||null, etc:etc||null,
+      repair_vendor:_rep.on?(_rep.vendor||null):null, repair_note:_rep.on?(_rep.note||null):null
     }).eq('id',id);
     if(res.error){ toast('수정 오류: '+_safeErrMsg(res.error)); return; }
     toast('운행 기록이 수정되었습니다');
@@ -60138,7 +60843,7 @@ async function dlWorkVeh(){
   if(to)filtered=filtered.filter(function(r){return r.date.slice(0,7)<=to;});
   filtered=wv2Sort(filtered);
   if(!filtered.length){toast('해당 기간에 운행 기록이 없습니다');return;}
-  var header=['사용일자','차량번호','소속','성명','주행 전 계기판(km)','주행 후 계기판(km)','주행거리','출발 시간','도착 시간','목적지','목적','선탑자','주유량(L)','주유(기존 기록)','폐기물 품목·실중량','폐기물 합계(kg)','세차','운행 전 점검','특이사항'];
+  var header=['사용일자','차량번호','소속','성명','주행 전 계기판(km)','주행 후 계기판(km)','주행거리','출발 시간','도착 시간','목적지','목적','선탑자','주유량(L)','주유(기존 기록)','폐기물 품목·실중량','폐기물 합계(kg)','세차','운행 전 점검','특이사항','수리 업체','수리 내용'];
   var NC=header.length;
   var range=(typeof dlDateRangeStr==='function')?dlDateRangeStr(filtered.map(function(r){return r.date;})):'';
   var vehOrder=[]; var vehGroups={};
@@ -60154,12 +60859,13 @@ async function dlWorkVeh(){
       var wt=(r.waste||[]).reduce(function(s,w){ return s+(Number(w.kg)||0); },0);
       var wtxt=(r.waste||[]).map(function(w){ return w.k+' '+w.kg+'kg'; }).join(', ');
       var ck=r.chk?WV2_CHK_KEYS.map(function(k){ return k+' '+(r.chk[k]||''); }).join(' / '):'';
-      rows.push([r.date, r.vehicle||'', r.dept||'T1운영', r.name, r.before||0, r.after||0, r.dist||0, r.start||'', r.end||'', r.dest||'', r.purpose||'', r.co_rider||'', (r.fuel_l==null?'':r.fuel_l), r.fuel||'', wtxt, wt||'', r.washed||'', ck, r.etc||'']);
+      var _rp=wv2RepOf(r);
+      rows.push([r.date, r.vehicle||'', r.dept||'T1운영', r.name, r.before||0, r.after||0, r.dist||0, r.start||'', r.end||'', r.dest||'', r.purpose||'', r.co_rider||'', (r.fuel_l==null?'':r.fuel_l), r.fuel||'', wtxt, wt||'', r.washed||'', ck, r.etc||'', _rp.on?_rp.vendor:'', _rp.on?_rp.note:'']);
     });
     var wrap=(typeof dlWithTitle==='function')?dlWithTitle(rows,'T1환경미화사업부 공사업무용차량 운행일지 - '+v,range,NC):{rows:rows,merges:[]};
     var ws=XLSX.utils.aoa_to_sheet(wrap.rows);
     ws['!merges']=wrap.merges;
-    ws['!cols']=[{wch:11},{wch:12},{wch:9},{wch:9},{wch:14},{wch:14},{wch:9},{wch:9},{wch:9},{wch:16},{wch:26},{wch:10},{wch:10},{wch:12},{wch:24},{wch:12},{wch:9},{wch:24},{wch:14}];
+    ws['!cols']=[{wch:11},{wch:12},{wch:9},{wch:9},{wch:14},{wch:14},{wch:9},{wch:9},{wch:9},{wch:16},{wch:26},{wch:10},{wch:10},{wch:12},{wch:24},{wch:12},{wch:9},{wch:24},{wch:14},{wch:14},{wch:30}];
     var headerRowIdx=wrap.rows.indexOf(header);
     for(var ri=headerRowIdx+1; ri<wrap.rows.length; ri++){
       [4,5].forEach(function(ci){ var addr=XLSX.utils.encode_cell({r:ri,c:ci}); if(ws[addr]) ws[addr].z='#,##0'; });

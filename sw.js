@@ -32,7 +32,7 @@ self.addEventListener('push', function(e){
 });
 
 // 알림 탭하면 앱으로 이동
-var CHECKIN_CONFIRM_URL = ''; // ON_이음: 출근확인 푸시 미사용 (TOPS 서버 호출 차단)
+var CHECKIN_CONFIRM_URL = 'https://ydheycuffbeefljgxemm.supabase.co/functions/v1/checkin-confirm';
 self.addEventListener('notificationclick', function(e){
   e.notification.close();
   var targetUrl = (e.notification.data && e.notification.data.url) || './index.html';

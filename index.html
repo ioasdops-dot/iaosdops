@@ -57717,7 +57717,7 @@ if('serviceWorker' in navigator){
 
 // ── 푸시 알림 (앱이 꺼져있어도 소리로 수신) ──
 var PUSH_VAPID_PUBLIC_KEY = 'BE29j6zbX9hjKhvmIkG1_Bq2ZPmDigcGVtTA5DPgaxl2fOHMHUiKSiQdrV57A-bh5w_8dJdvTGCA-bozWWgbF5o';
-var PUSH_TOPICS = ['handover','notice','companynews','lost_found','campaign','edu','chat','floor_report','field_issue'];
+var PUSH_TOPICS = ['handover','notice','companynews','lost_found','campaign','edu','chat','floor_report','field_issue','checkin'];
 function pushUrlB64ToUint8Array(base64String){
   var padding='='.repeat((4-base64String.length%4)%4);
   var base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');

@@ -654,6 +654,10 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 @media(min-width:1500px){#p-es .es-grid{grid-template-columns:1fr 1fr 1fr}
 #p-es .es-ins{grid-template-columns:1fr 1fr 1fr}
 #p-es .es-kp b{font-size:30px}}
+
+#gnav button span,#gmore .gr button span,#gside button span{display:inline-flex;align-items:center;justify-content:center;color:var(--mut)}
+#gnav button span svg{width:24px;height:24px}#gmore .gr button span svg{width:26px;height:26px}#gside button span svg{width:20px;height:20px}
+#gnav button.on span,#gmore .gr button.on span,#gside button.on span{color:#fff}
 </style>
 </head>
 <body>
@@ -4979,14 +4983,16 @@ window.rcmOpen=rcmOpen;window.rcmPreset=rcmPreset;window.rcMenuRole=rcMenuRole;w
 window.__mn={rcmCell:rcmCell,rcmGroup:rcmGroup,rcmOpen:rcmOpen,rcmPreset:rcmPreset,rcMenuOn:rcMenuOn,rcMenuRole:rcMenuRole,rcFrSlot:rcFrSlot,rcReset:rcReset,rcSave:rcSave};
 
 /* ===== 하단 메뉴 + 더보기 ===== */
+var GIC={"now": "<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/>", "div": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2\"/>", "at": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "ab": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18v.5\"/>", "mn": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 018 0v3\"/>", "sp": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "sc": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path d=\"M8 15h2M14 15h2\"/>", "lb": "<path d=\"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z\"/>", "stat": "<path d=\"M5 20V11M12 20V4M19 20v-6\"/>", "vh": "<path d=\"M4 16v-4l2-5h12l2 5v4z\"/><circle cx=\"8\" cy=\"17\" r=\"1.5\"/><circle cx=\"16\" cy=\"17\" r=\"1.5\"/>", "fc": "<path d=\"M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"/>", "px": "<path d=\"M21 15l-8-4V5a1 1 0 00-2 0v6l-8 4v2l8-2v4l-2 1v1l3-.5 3 .5v-1l-2-1v-4l8 2z\"/>", "hr": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0113 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14.5a5 5 0 014.5 5\"/>", "oh": "<path d=\"M4 8h14l-3-3M20 16H6l3 3\"/>", "aw": "<circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M8.5 14L7 21l5-3 5 3-1.5-7\"/>", "fi": "<path d=\"M5 21V4M5 4h12l-2 4 2 4H5\"/>", "es": "<path d=\"M3 3v18h18\"/><path d=\"M7 15l4-4 3 3 5-6\"/>", "qt": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4h6v3H9zM9 14l2 2 4-4\"/>", "wl": "<path d=\"M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2z\"/><path d=\"M5 18a2 2 0 012-2h12\"/>", "rv": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path d=\"M9 15l2 2 4-4\"/>", "wv": "<path d=\"M2 6h12v10H2zM14 10h4l3 3v3h-7\"/><circle cx=\"7\" cy=\"18\" r=\"1.8\"/><circle cx=\"17\" cy=\"18\" r=\"1.8\"/>", "rep": "<path d=\"M6 3h8l5 5v13H6z\"/><path d=\"M14 3v5h5M9 13h7M9 17h7\"/>", "pk": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"3\"/><path d=\"M10 17V8h3a2.5 2.5 0 010 5h-3\"/>", "dc": "<path d=\"M4 18a8 8 0 1116 0\"/><path d=\"M12 18l4-6\"/>", "tr": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"14\" rx=\"3\"/><path d=\"M5 11h14M8 21l2-4M16 21l-2-4\"/>", "fa": "<path d=\"M4 21V8l8-5 8 5v13zM9 21v-6h6v6\"/>", "eq": "<path d=\"M15 5a4 4 0 00-4 5L4 17l3 3 7-7a4 4 0 005-4l-3 3-3-1-1-3z\"/>", "sv": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4h6v3H9zM9 12h6M9 16h6\"/>", "adm": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/>", "more": "<path d=\"M4 7h16M4 12h16M4 17h16\"/>"};
+function gic(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(GIC[k]||'')+'</svg>';}
 var GNAV_MAIN=[['now','현황판','🏠'],['div','사업부','🏢'],['at','근태','🗓️'],['ab','비정상상황','🚨']];
 var GNAV_MORE=[['mn','메뉴 권한','🔐'],['sp','특별근무','⏰'],['sc','일정','📅'],['lb','자료실','📁'],['stat','통계','📈'],['vh','차량','🚗'],['fc','청결예보','🧹'],['px','여객','🛫'],['hr','인사·파견','👥'],['oh','인사발령','🗂️'],['aw','포상','🏅'],['fi','FIELD ISSUE','🚨'],['es','근태 통계','📈'],['qt','정원·배치확정','👥'],['wl','작업일지·이동예약','📒'],['rv','예약·인사 현황','🗓️'],['wv','폐기물·운행일지','🚛'],['rep','리포트','📝'],['pk','주차 현황','🅿️'],['dc','출국장 혼잡도','🛃'],['tr','교통정보','🚆'],['fa','시설 현황','🏢'],['eq','장비 현황','🔧'],['sv','이용 설문','🗳️'],['adm','관리','⚙️']];
 function gnavOk(k){ if(k==='adm'){var b=$('tabAdm');return !!b&&b.style.display!=='none';} return featOk(k); }
 function gnavDraw(){
   var box=document.querySelector('#gnav .in'); if(!box) return;
-  var h=GNAV_MAIN.filter(function(x){return gnavOk(x[0]);}).map(function(x){return '<button type="button" data-g="'+x[0]+'" class="'+(state.tab===x[0]?'on':'')+'"><span>'+x[2]+'</span>'+x[1]+'</button>';}).join('');
+  var h=GNAV_MAIN.filter(function(x){return gnavOk(x[0]);}).map(function(x){return '<button type="button" data-g="'+x[0]+'" class="'+(state.tab===x[0]?'on':'')+'"><span>'+gic(x[0])+'</span>'+x[1]+'</button>';}).join('');
   var moreOn=GNAV_MORE.some(function(x){return x[0]===state.tab;});
-  h+='<button type="button" data-g="more" class="'+(moreOn?'on':'')+'"><span>☰</span>더보기</button>';
+  h+='<button type="button" data-g="more" class="'+(moreOn?'on':'')+'"><span>'+gic('more')+'</span>더보기</button>';
   gsideDraw();
   box.innerHTML=h;
   box.querySelectorAll('button').forEach(function(b){b.onclick=function(){ if(b.dataset.g==='more') gmoreOpen(); else showTab(b.dataset.g); };});
@@ -4998,14 +5004,14 @@ function gsideDraw(){
   var h='<div class="gs-brand"><b>ON_이음</b><small>환경미화운영그룹</small></div>';
   GSIDE.forEach(function(g){
     var items=g[1].filter(function(k){return all[k]&&gnavOk(k);}); if(!items.length) return;
-    h+='<div class="gs-t">'+g[0]+'</div>'+items.map(function(k){var x=all[k];return '<button type="button" data-g="'+k+'" class="'+(state.tab===k?'on':'')+'"><span>'+x[2]+'</span>'+x[1]+'</button>';}).join('');
+    h+='<div class="gs-t">'+g[0]+'</div>'+items.map(function(k){var x=all[k];return '<button type="button" data-g="'+k+'" class="'+(state.tab===k?'on':'')+'"><span>'+gic(x[0])+'</span>'+x[1]+'</button>';}).join('');
   });
   box.innerHTML=h;
   box.querySelectorAll('button').forEach(function(b){b.onclick=function(){showTab(b.dataset.g);};});
 }
 function gmoreOpen(){
   var g=document.querySelector('#gmore .gr');
-  g.innerHTML=GNAV_MORE.filter(function(x){return gnavOk(x[0]);}).map(function(x){return '<button type="button" data-g="'+x[0]+'" class="'+(state.tab===x[0]?'on':'')+'"><span>'+x[2]+'</span>'+x[1]+'</button>';}).join('');
+  g.innerHTML=GNAV_MORE.filter(function(x){return gnavOk(x[0]);}).map(function(x){return '<button type="button" data-g="'+x[0]+'" class="'+(state.tab===x[0]?'on':'')+'"><span>'+gic(x[0])+'</span>'+x[1]+'</button>';}).join('');
   g.querySelectorAll('button').forEach(function(b){b.onclick=function(){gmoreClose();showTab(b.dataset.g);};});
   $('gmore').classList.add('on');
 }

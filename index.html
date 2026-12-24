@@ -46966,7 +46966,7 @@ async function checkHeatAlert(){
     }catch(e){}
     renderWeatherAlerts({
       feels:cur.apparent_temperature, temp:cur.temperature_2m, hum:cur.relative_humidity_2m,
-      wind:cur.wind_speed_10m, gust:cur.wind_gusts_10m, rain3h:rain3h, rain12h:rain12h
+      wind:(KMA_WSD!=null?KMA_WSD:cur.wind_speed_10m), gust:Math.max(cur.wind_gusts_10m||0,KMA_WSD!=null?KMA_WSD:0), windSrc:(KMA_WSD!=null?'기상청 관측':'예측값'), rain3h:rain3h, rain12h:rain12h
     });
   }catch(e){ /* 네트워크 오류 시 조용히 무시 */ }
 }
@@ -46987,9 +46987,10 @@ function confirmOpenKma(){
   }
 }
 function renderWeatherAlerts(w){
+  WX_LAST=w;
   var wrap=document.getElementById('weatherAlertWrap');
   if(!wrap) return;
-  var html='';
+  var html=offHtml(), _offBase=html;
   var heat=HEAT_LEVELS.find(function(l){ return w.feels>=l.min; });
   if(heat) html+=weatherBannerHtml(heat, '체감온도 '+Math.round(w.feels)+'℃', '기온 '+Math.round(w.temp)+'℃ · 습도 '+Math.round(w.hum)+'%');
   // 한파: 기상청 기준은 '아침 최저기온'이나, 실시간 판단이라 현재기온으로 근사
@@ -46997,11 +46998,11 @@ function renderWeatherAlerts(w){
   if(cold) html+=weatherBannerHtml(cold, '기온 '+Math.round(w.temp)+'℃', '체감온도 '+Math.round(w.feels)+'℃ · 습도 '+Math.round(w.hum)+'%');
   // 강풍: 평균풍속 또는 순간풍속(돌풍) 둘 중 하나라도 기준 이상이면 해당 단계
   var wind=WIND_LEVELS.find(function(l){ return w.wind>=l.min || (w.gust!=null && w.gust>=l.gustMin); });
-  if(wind) html+=weatherBannerHtml(wind, '풍속 '+Math.round(w.wind)+'m/s', '순간최대풍속 '+Math.round(w.gust||w.wind)+'m/s');
+  if(wind) html+=weatherBannerHtml(wind, '풍속 '+(Math.round(w.wind*10)/10)+'m/s', '순간최대풍속 '+(Math.round((w.gust||w.wind)*10)/10)+'m/s'+(w.windSrc?' · 풍속 출처: '+w.windSrc:''));
   // 호우: 3시간 또는 12시간 누적 강수량 둘 중 하나라도 기준 이상이면 해당 단계
   var rain=RAIN_LEVELS.find(function(l){ return w.rain3h>=l.min3h || w.rain12h>=l.min12h; });
   if(rain) html+=weatherBannerHtml(rain, '3시간 '+Math.round(w.rain3h)+'mm · 12시간 '+Math.round(w.rain12h)+'mm', '기상청 호우특보 기준(3시간·12시간 누적 중 큰 쪽)');
-  if(html) html+='<div style="font-size:9.5px;color:var(--g3);text-align:center;padding:2px 4px">※ 실시간 관측값 기준 간이 판단이며, 공식 기상특보는 기상청 발표를 따르세요</div>';
+  if(html!==_offBase) html+='<div style="font-size:9.5px;color:var(--g3);text-align:center;padding:2px 4px">※ 실시간 관측값 기준 간이 판단이며, 공식 기상특보는 기상청 발표를 따르세요</div>';
   wrap.innerHTML=html;
   try{ var _b=wrap.querySelectorAll('.wxb'); if(_b.length%2===1) _b[_b.length-1].classList.add('wxw'); for(var _i=0;_i<_b.length;_i++){ if(_b.length>1 && !_b[_i].classList.contains('wxw')) _b[_i].classList.add('wxh'); } }catch(e){}
 }

@@ -715,6 +715,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Gen29p8bEbT5FwoQzgJnxg_tduW0wMZ';
     <button data-t="qt" role="tab" style="display:none">정원·배치확정</button>
     <button data-t="wl" role="tab" style="display:none">작업일지·이동예약</button>
     <button data-t="rv" role="tab" style="display:none">예약·인사 현황</button>
+    <button data-t="gs" role="tab" style="display:none">기성·입사예비·보안</button>
     <button data-t="wv" role="tab" style="display:none">폐기물·운행일지</button>
     <button data-t="pk" role="tab">주차 현황</button>
     <button data-t="dc" role="tab">출국장 혼잡도</button>
@@ -763,6 +764,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Gen29p8bEbT5FwoQzgJnxg_tduW0wMZ';
   <section class="pane" id="p-qt"></section>
   <section class="pane" id="p-wl"></section>
   <section class="pane" id="p-rv"></section>
+  <section class="pane" id="p-gs"></section>
   <section class="pane" id="p-wv"></section>
   <section class="pane" id="p-mn"></section>
 </div>
@@ -963,12 +965,12 @@ var AT_GRP={id:'ALL',short:'그룹',name:'그룹 소속 관리자',color:'#6B728
 function admCanUse(){return state.role==='master'||state.role==='admin';}
 /* 기능 권한: 직급 기본값 + 개인 지정 (최고관리자가 관리 탭에서 지정) */
 var FEATS=[['now','현황판'],['div','사업부'],['at','근태'],['sp','특별근무'],['sc','일정'],['lb','자료실'],['stat','통계'],['vh','차량'],['fc','청결예보'],['px','여객'],['hr','인사·파견'],['ab','비정상상황'],['rep','리포트'],['sum','종합'],['rec','내역'],['ins','현장점검'],['wh','창고'],['en','교육·공지']];
-function featOk(k){ if(k==='mn'||k==='oh'||k==='aw'||k==='fi'||k==='es'||k==='qt'||k==='wl'||k==='rv') return state.role==='master'; if((k==='sum'||k==='rec'||k==='ins'||k==='wh'||k==='en'||k==='ab'||k==='hr'||k==='pk'||k==='dc'||k==='tr'||k==='fa'||k==='eq'||k==='sv'||k==='wv')&&(state.role==='master'||state.role==='group_viewer')) return true; return !state.feats||state.feats.indexOf(k)>=0; }
+function featOk(k){ if(k==='mn'||k==='oh'||k==='aw'||k==='fi'||k==='es'||k==='qt'||k==='wl'||k==='rv'||k==='gs') return state.role==='master'; if((k==='sum'||k==='rec'||k==='ins'||k==='wh'||k==='en'||k==='ab'||k==='hr'||k==='pk'||k==='dc'||k==='tr'||k==='fa'||k==='eq'||k==='sv'||k==='wv')&&(state.role==='master'||state.role==='group_viewer')) return true; return !state.feats||state.feats.indexOf(k)>=0; }
 function applyFeats(){
   document.querySelectorAll('.tabs button').forEach(function(b){ var k=b.dataset.t; if(k==='adm') return; b.style.display=featOk(k)?'':'none'; });
   if(!featOk(state.tab)){ var f=FEATS.filter(function(x){return featOk(x[0]);})[0]; state.tab=f?f[0]:'now'; }
   document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===state.tab); });
-  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','es','qt','wl','rv','wv','adm'].forEach(function(k){ var e=$('p-'+k); if(e) e.classList.toggle('on',k===state.tab); });
+  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','es','qt','wl','rv','gs','wv','adm'].forEach(function(k){ var e=$('p-'+k); if(e) e.classList.toggle('on',k===state.tab); });
 }
 function atCanEdit(){return state.role==='master'||(state.role==='admin'&&state.myDiv==='ALL');}
 function atIsGroupMe(){return state.role!=='group_viewer'&&state.role!=='group_staff'&&(state.myDiv==='ALL'||state.role==='master');}
@@ -3813,6 +3815,44 @@ function renderRv(){
   el.innerHTML=chips+kc+bar+cards;
 }
 function rvDiv(d){RVG.div=d;renderRv();}
+/* ---------- 기성·입사예비·휴무계획 신규자리·비밀번호 정책 (사업부 입력 취합 · 마스터 전용) ---------- */
+var GSG={div:'ALL',data:null};
+var GS_KN={short:'단축근무',etc:'결근·기타',emerg:'비상대근',early:'조퇴',late:'지각',pemerg:'비상대근(급여)'};
+function loadGs(){
+  $('p-gs').innerHTML='<div class="card empty">불러오는 중…</div>';
+  return rpc('grp_tops1229_summary',{}).then(function(r){
+    if(!r||r.ok===false||r.error){$('p-gs').innerHTML='<div class="card empty">'+esc((r&&(r.error||r.message))||'불러오지 못했어요')+'<br><small>SQL 90번을 실행했는지 확인해 주세요.</small></div>';return;}
+    GSG.data=r;renderGs();
+  }).catch(function(){$('p-gs').innerHTML='<div class="card empty">불러오지 못했어요<br><small>SQL 90번을 실행했는지 확인해 주세요.</small></div>';});
+}
+function gsList(){return GSG.div==='ALL'?divs:divs.filter(function(d){return d.id===GSG.div;});}
+function gsOf(key,d){return ((GSG.data||{})[key]||[]).filter(function(x){return x.division_id===d;});}
+function renderGs(){
+  var el=$('p-gs'),D=GSG.data;if(!D)return;
+  var chips='<div class="chips"><button type="button" class="'+(GSG.div==='ALL'?'on':'')+'" onclick="gsDiv(\'ALL\')">통합</button>'+divs.map(function(d){return '<button type="button" class="'+(d.id===GSG.div?'on':'')+'" onclick="gsDiv(\''+d.id+'\')">'+esc(d.short||d.name)+'</button>';}).join('')+'</div>';
+  function sum(key,f){var n=0;gsList().forEach(function(d){gsOf(key,d.id).forEach(function(x){n+=f(x);});});return n;}
+  var tG=sum('gisung',function(x){return +x.n||0;}),tP=sum('pre',function(x){return x.status==='pre'?+x.n||0:0;}),tS=sum('slots',function(x){return +x.open||0;}),tR=sum('resv',function(x){return +x.n||0;});
+  var tw=sum('pw',function(x){return +x.total||0;}),ts=sum('pw',function(x){return +x.strong||0;});
+  var top='<div class="card"><div class="kg" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+kcell('기성 입력',n0(tG),'건')+kcell('입사 예비 대기',n0(tP),'명',(tP>0?'wn':''))+kcell('신규 자리 미배치',n0(tS),'자리',(tS>0?'wn':''))+kcell('휴무·인사 예약 대기',n0(tR),'건')+'</div>'
+    +'<div style="font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5">각 사업부 앱에서 입력한 내용을 그대로 모은 것입니다. 사업부를 눌러 개별로도 볼 수 있습니다. 기성·급여 자료는 사업부 앱의 「기성자료」「급여자료」 화면에서 만듭니다.</div></div>';
+  var cards=gsList().map(function(d){
+    var g=gsOf('gisung',d.id),pre=gsOf('pre',d.id),sl=gsOf('slots',d.id),rv=gsOf('resv',d.id)[0],pw=gsOf('pw',d.id)[0];
+    var gk=Object.keys(GS_KN).map(function(k){var x=g.filter(function(y){return y.kind===k;})[0];return '<span style="display:inline-block;margin:3px 6px 3px 0;padding:5px 10px;border-radius:14px;background:'+(x?'#EEF3FB':'#F4F4F4')+';font-size:13px;font-weight:800">'+GS_KN[k]+' '+(x?x.n:0)+'</span>';}).join('');
+    var gl=g.reduce(function(m,x){return String(x.last||'')>m?String(x.last).slice(0,10):m;},'');
+    var preN=function(st){var x=pre.filter(function(y){return y.status===st;})[0];return x?x.n:0;};
+    var slt=sl.length?sl.map(function(x){return '<div style="display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px"><b style="min-width:70px">'+esc(x.quarter)+'</b><span>미배치 '+x.open+' · 배치 '+x.filled+'</span></div>';}).join(''):'<div style="font-size:13px;color:var(--mut)">등록된 신규 자리가 없습니다</div>';
+    var pwt=pw?('<div class="kg" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+kcell('전체 계정',n0(pw.total),'명')+kcell('강한 비밀번호',n0(pw.strong),'명')+kcell('미확인',n0(pw.unknown),'명',(pw.unknown>0?'wn':''))+'</div>'):'<div style="font-size:13px;color:var(--mut)">계정 정보가 없습니다</div>';
+    return '<div class="card"><h3><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+d.color+';margin-right:6px"></i>'+esc(d.name)+'</span></h3>'
+      +'<div style="font-weight:800;font-size:13px;margin:4px 0">기성 자료 입력'+(gl?' <small style="font-weight:700;color:var(--mut)">최근 '+esc(gl.slice(5))+'</small>':'')+'</div>'+gk
+      +'<div style="font-weight:800;font-size:13px;margin:14px 0 4px">입사 예비 명단</div><div class="kg" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+kcell('입사 대기',n0(preN('pre')),'명',(preN('pre')>0?'wn':''))+kcell('확정',n0(preN('confirmed')),'명')+kcell('취소',n0(preN('cancelled')),'명')+'</div>'
+      +'<div style="font-weight:800;font-size:13px;margin:14px 0 4px">휴무계획 신규 자리</div>'+slt
+      +'<div style="font-weight:800;font-size:13px;margin:14px 0 4px">인사·휴무 예약 대기</div><div style="font-size:13px">'+(rv?('<b>'+rv.n+'건</b> · 가장 빠른 적용일 '+esc(String(rv.next||'').slice(5,10))):'대기 중인 예약이 없습니다')+'</div>'
+      +'<div style="font-weight:800;font-size:13px;margin:14px 0 4px">비밀번호 정책 (2027-01-04부터 강한 비밀번호 필수)</div>'+pwt+'</div>';
+  }).join('');
+  el.innerHTML=chips+top+cards;
+}
+function gsDiv(d){GSG.div=d;renderGs();}
+
 function rvKind(k){RVG.kind=k;renderRv();}
 function rvSet(k,v){if(!v)return;RVG[k]=v;if(RVG.from>RVG.to){var t=RVG.from;RVG.from=RVG.to;RVG.to=t;}loadRv();}
 function rvXlsx(){
@@ -4793,7 +4833,7 @@ document.addEventListener('click',function(e){
 
 function load(){
   stamp(); wxLoad();
-  var p = state.tab==='sum' ? loadSum() : state.tab==='rec' ? loadRec() : state.tab==='ins' ? loadIns() : state.tab==='wh' ? loadWh() : state.tab==='en' ? loadEn() : state.tab==='oh' ? loadOh() : state.tab==='aw' ? loadAg() : state.tab==='fi' ? loadFg() : state.tab==='es' ? loadEs() : state.tab==='qt' ? loadQt() : state.tab==='wl' ? loadWl() : state.tab==='rv' ? loadRv() : state.tab==='wv' ? loadWv() : state.tab==='pk' ? loadPk() : state.tab==='dc' ? loadDc() : state.tab==='fa' ? loadFa() : state.tab==='eq' ? loadEq() : state.tab==='tr' ? loadTr() : state.tab==='sv' ? loadSv() : state.tab==='mn' ? loadMn() : state.tab==='now' ? loadNow() : (state.tab==='div' ? loadDiv() : state.tab==='at' ? loadAt() : state.tab==='sp' ? loadSp() : state.tab==='sc' ? loadSc() : state.tab==='lb' ? loadLb() : state.tab==='vh' ? loadVh() : state.tab==='fc' ? loadFc() : state.tab==='px' ? loadPx() : state.tab==='ab' ? loadAb() : state.tab==='hr' ? loadHr() : state.tab==='adm' ? loadAdm() : (state.tab==='stat' ? loadStat() : loadRep()));
+  var p = state.tab==='sum' ? loadSum() : state.tab==='rec' ? loadRec() : state.tab==='ins' ? loadIns() : state.tab==='wh' ? loadWh() : state.tab==='en' ? loadEn() : state.tab==='oh' ? loadOh() : state.tab==='aw' ? loadAg() : state.tab==='fi' ? loadFg() : state.tab==='es' ? loadEs() : state.tab==='qt' ? loadQt() : state.tab==='wl' ? loadWl() : state.tab==='rv' ? loadRv() : state.tab==='gs' ? loadGs() : state.tab==='wv' ? loadWv() : state.tab==='pk' ? loadPk() : state.tab==='dc' ? loadDc() : state.tab==='fa' ? loadFa() : state.tab==='eq' ? loadEq() : state.tab==='tr' ? loadTr() : state.tab==='sv' ? loadSv() : state.tab==='mn' ? loadMn() : state.tab==='now' ? loadNow() : (state.tab==='div' ? loadDiv() : state.tab==='at' ? loadAt() : state.tab==='sp' ? loadSp() : state.tab==='sc' ? loadSc() : state.tab==='lb' ? loadLb() : state.tab==='vh' ? loadVh() : state.tab==='fc' ? loadFc() : state.tab==='px' ? loadPx() : state.tab==='ab' ? loadAb() : state.tab==='hr' ? loadHr() : state.tab==='adm' ? loadAdm() : (state.tab==='stat' ? loadStat() : loadRep()));
   return p.catch(function(e){
     var msg=(e&&e.message)||'알 수 없는 오류';
     $('p-'+state.tab).innerHTML='<div class="card empty">데이터를 불러오지 못했어요.<br>'+esc(msg)+'<br>잠시 후 새로고침을 눌러 주세요.</div>';
@@ -4803,7 +4843,7 @@ function showTab(t){
   if(t!=='adm'&&!featOk(t)) return;
   state.tab=t;
   document.querySelectorAll('.tabs button').forEach(function(b){var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
-  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','es','qt','wl','rv','wv','pk','dc','tr','fa','eq','sv','mn','adm'].forEach(function(k){$('p-'+k).classList.toggle('on',k===t);});
+  ['now','div','at','sp','sc','lb','vh','fc','px','stat','hr','ab','rep','sum','rec','ins','wh','en','oh','aw','fi','es','qt','wl','rv','gs','wv','pk','dc','tr','fa','eq','sv','mn','adm'].forEach(function(k){$('p-'+k).classList.toggle('on',k===t);});
   load();
 }
 
@@ -4983,10 +5023,10 @@ window.rcmOpen=rcmOpen;window.rcmPreset=rcmPreset;window.rcMenuRole=rcMenuRole;w
 window.__mn={rcmCell:rcmCell,rcmGroup:rcmGroup,rcmOpen:rcmOpen,rcmPreset:rcmPreset,rcMenuOn:rcMenuOn,rcMenuRole:rcMenuRole,rcFrSlot:rcFrSlot,rcReset:rcReset,rcSave:rcSave};
 
 /* ===== 하단 메뉴 + 더보기 ===== */
-var GIC={"now": "<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/>", "div": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2\"/>", "at": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "ab": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18v.5\"/>", "mn": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 018 0v3\"/>", "sp": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "sc": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path d=\"M8 15h2M14 15h2\"/>", "lb": "<path d=\"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z\"/>", "stat": "<path d=\"M5 20V11M12 20V4M19 20v-6\"/>", "vh": "<path d=\"M4 16v-4l2-5h12l2 5v4z\"/><circle cx=\"8\" cy=\"17\" r=\"1.5\"/><circle cx=\"16\" cy=\"17\" r=\"1.5\"/>", "fc": "<path d=\"M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"/>", "px": "<path d=\"M21 15l-8-4V5a1 1 0 00-2 0v6l-8 4v2l8-2v4l-2 1v1l3-.5 3 .5v-1l-2-1v-4l8 2z\"/>", "hr": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0113 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14.5a5 5 0 014.5 5\"/>", "oh": "<path d=\"M4 8h14l-3-3M20 16H6l3 3\"/>", "aw": "<circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M8.5 14L7 21l5-3 5 3-1.5-7\"/>", "fi": "<path d=\"M5 21V4M5 4h12l-2 4 2 4H5\"/>", "es": "<path d=\"M3 3v18h18\"/><path d=\"M7 15l4-4 3 3 5-6\"/>", "qt": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4h6v3H9zM9 14l2 2 4-4\"/>", "wl": "<path d=\"M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2z\"/><path d=\"M5 18a2 2 0 012-2h12\"/>", "rv": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path d=\"M9 15l2 2 4-4\"/>", "wv": "<path d=\"M2 6h12v10H2zM14 10h4l3 3v3h-7\"/><circle cx=\"7\" cy=\"18\" r=\"1.8\"/><circle cx=\"17\" cy=\"18\" r=\"1.8\"/>", "rep": "<path d=\"M6 3h8l5 5v13H6z\"/><path d=\"M14 3v5h5M9 13h7M9 17h7\"/>", "pk": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"3\"/><path d=\"M10 17V8h3a2.5 2.5 0 010 5h-3\"/>", "dc": "<path d=\"M4 18a8 8 0 1116 0\"/><path d=\"M12 18l4-6\"/>", "tr": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"14\" rx=\"3\"/><path d=\"M5 11h14M8 21l2-4M16 21l-2-4\"/>", "fa": "<path d=\"M4 21V8l8-5 8 5v13zM9 21v-6h6v6\"/>", "eq": "<path d=\"M15 5a4 4 0 00-4 5L4 17l3 3 7-7a4 4 0 005-4l-3 3-3-1-1-3z\"/>", "sv": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4h6v3H9zM9 12h6M9 16h6\"/>", "adm": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/>", "more": "<path d=\"M4 7h16M4 12h16M4 17h16\"/>"};
+var GIC={"now": "<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/>", "div": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2\"/>", "at": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "ab": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18v.5\"/>", "mn": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 018 0v3\"/>", "sp": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "sc": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path d=\"M8 15h2M14 15h2\"/>", "lb": "<path d=\"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z\"/>", "stat": "<path d=\"M5 20V11M12 20V4M19 20v-6\"/>", "vh": "<path d=\"M4 16v-4l2-5h12l2 5v4z\"/><circle cx=\"8\" cy=\"17\" r=\"1.5\"/><circle cx=\"16\" cy=\"17\" r=\"1.5\"/>", "fc": "<path d=\"M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"/>", "px": "<path d=\"M21 15l-8-4V5a1 1 0 00-2 0v6l-8 4v2l8-2v4l-2 1v1l3-.5 3 .5v-1l-2-1v-4l8 2z\"/>", "hr": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0113 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14.5a5 5 0 014.5 5\"/>", "oh": "<path d=\"M4 8h14l-3-3M20 16H6l3 3\"/>", "aw": "<circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M8.5 14L7 21l5-3 5 3-1.5-7\"/>", "fi": "<path d=\"M5 21V4M5 4h12l-2 4 2 4H5\"/>", "es": "<path d=\"M3 3v18h18\"/><path d=\"M7 15l4-4 3 3 5-6\"/>", "qt": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4h6v3H9zM9 14l2 2 4-4\"/>", "wl": "<path d=\"M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2z\"/><path d=\"M5 18a2 2 0 012-2h12\"/>", "rv": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path d=\"M9 15l2 2 4-4\"/>", "wv": "<path d=\"M2 6h12v10H2zM14 10h4l3 3v3h-7\"/><circle cx=\"7\" cy=\"18\" r=\"1.8\"/><circle cx=\"17\" cy=\"18\" r=\"1.8\"/>", "gs": "<path d=\"M6 3h8l5 5v13H6z\"/><path d=\"M14 3v5h5M9 12h7M9 16h4\"/><circle cx=\"17\" cy=\"17\" r=\"2.5\"/>", "rep": "<path d=\"M6 3h8l5 5v13H6z\"/><path d=\"M14 3v5h5M9 13h7M9 17h7\"/>", "pk": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"3\"/><path d=\"M10 17V8h3a2.5 2.5 0 010 5h-3\"/>", "dc": "<path d=\"M4 18a8 8 0 1116 0\"/><path d=\"M12 18l4-6\"/>", "tr": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"14\" rx=\"3\"/><path d=\"M5 11h14M8 21l2-4M16 21l-2-4\"/>", "fa": "<path d=\"M4 21V8l8-5 8 5v13zM9 21v-6h6v6\"/>", "eq": "<path d=\"M15 5a4 4 0 00-4 5L4 17l3 3 7-7a4 4 0 005-4l-3 3-3-1-1-3z\"/>", "sv": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4h6v3H9zM9 12h6M9 16h6\"/>", "adm": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/>", "more": "<path d=\"M4 7h16M4 12h16M4 17h16\"/>"};
 function gic(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(GIC[k]||'')+'</svg>';}
 var GNAV_MAIN=[['now','현황판','🏠'],['div','사업부','🏢'],['at','근태','🗓️'],['ab','비정상상황','🚨']];
-var GNAV_MORE=[['mn','메뉴 권한','🔐'],['sp','특별근무','⏰'],['sc','일정','📅'],['lb','자료실','📁'],['stat','통계','📈'],['vh','차량','🚗'],['fc','청결예보','🧹'],['px','여객','🛫'],['hr','인사·파견','👥'],['oh','인사발령','🗂️'],['aw','포상','🏅'],['fi','FIELD ISSUE','🚨'],['es','근태 통계','📈'],['qt','정원·배치확정','👥'],['wl','작업일지·이동예약','📒'],['rv','예약·인사 현황','🗓️'],['wv','폐기물·운행일지','🚛'],['rep','리포트','📝'],['pk','주차 현황','🅿️'],['dc','출국장 혼잡도','🛃'],['tr','교통정보','🚆'],['fa','시설 현황','🏢'],['eq','장비 현황','🔧'],['sv','이용 설문','🗳️'],['adm','관리','⚙️']];
+var GNAV_MORE=[['mn','메뉴 권한','🔐'],['sp','특별근무','⏰'],['sc','일정','📅'],['lb','자료실','📁'],['stat','통계','📈'],['vh','차량','🚗'],['fc','청결예보','🧹'],['px','여객','🛫'],['hr','인사·파견','👥'],['oh','인사발령','🗂️'],['aw','포상','🏅'],['fi','FIELD ISSUE','🚨'],['es','근태 통계','📈'],['qt','정원·배치확정','👥'],['wl','작업일지·이동예약','📒'],['rv','예약·인사 현황','🗓️'],['gs','기성·입사예비·보안','📄'],['wv','폐기물·운행일지','🚛'],['rep','리포트','📝'],['pk','주차 현황','🅿️'],['dc','출국장 혼잡도','🛃'],['tr','교통정보','🚆'],['fa','시설 현황','🏢'],['eq','장비 현황','🔧'],['sv','이용 설문','🗳️'],['adm','관리','⚙️']];
 function gnavOk(k){ if(k==='adm'){var b=$('tabAdm');return !!b&&b.style.display!=='none';} return featOk(k); }
 function gnavDraw(){
   var box=document.querySelector('#gnav .in'); if(!box) return;
@@ -4997,7 +5037,7 @@ function gnavDraw(){
   box.innerHTML=h;
   box.querySelectorAll('button').forEach(function(b){b.onclick=function(){ if(b.dataset.g==='more') gmoreOpen(); else showTab(b.dataset.g); };});
 }
-var GSIDE=[['인력·근태',['now','div','at','sp','hr','oh','aw','fi','es','qt','wl','rv']],['운영',['ab','vh','wv','fc','px','pk','dc','tr','fa','eq','stat','rep']],['기타',['sc','lb','sv','mn','adm']]];
+var GSIDE=[['인력·근태',['now','div','at','sp','hr','oh','aw','fi','es','qt','wl','rv','gs']],['운영',['ab','vh','wv','fc','px','pk','dc','tr','fa','eq','stat','rep']],['기타',['sc','lb','sv','mn','adm']]];
 function gsideDraw(){
   var box=$('gside'); if(!box) return;
   var all={}; GNAV_MAIN.concat(GNAV_MORE).forEach(function(x){all[x[0]]=x;});

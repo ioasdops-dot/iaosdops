@@ -1740,6 +1740,26 @@ function onDateChange(){
 // ── 대장 머리글: 조장·팀장 선택 / 하단 도장 ──
 var WK_USERS=[], HDR_PAIR={1:6,2:7,3:8,4:9,6:1,7:2,8:3,9:4};
 function wkLoadUsers(){ return sbFetch('/users?select=name,team,role&role=in.(leader,manager)').then(function(r){return r.json();}).then(function(u){ WK_USERS=Array.isArray(u)?u:[]; hdrFill(); }).catch(function(){}); }
+// 인사발령 반영: 전날 담당자를 이월할 때, 퇴사했거나 팀이 바뀐 담당자는 이월하지 않고 현재 계정 기준 기본값을 사용
+var WK_GONE=null;   // 퇴사자 명단 (불러오지 못하면 null → 기존 동작 유지)
+function wkLoadGone(){ return sbFetch('/wf_employees?select=name,resign_date&resign_date=not.is.null').then(function(r){return r.json();}).then(function(a){ WK_GONE=Array.isArray(a)?a:null; }).catch(function(){}); }
+// 저장된 팀 문구(예: '9팀 B조', '9팀 A·B조')의 각 조에 해당하는 현재 조장 이름들 — 한 조라도 못 찾으면 null
+function whCurLeaders(teamTxt){
+  var names=[], ok=true, re=/(\d+)\s*팀\s*([A-C](?:\s*[·,]\s*[A-C])*)\s*조/g, m, any=false;
+  while((m=re.exec(String(teamTxt||'')))){ any=true; (m[2].match(/[A-C]/g)||[]).forEach(function(L){
+    var u=WK_USERS.filter(function(x){return x.role==='leader'&&x.team===m[1]+'팀 '+L+'조';})[0]; if(u){ if(names.indexOf(u.name)<0) names.push(u.name); } else ok=false; }); }
+  return (any&&ok&&names.length)?names.join(' · '):null;
+}
+function whLeaderStale(teamTxt,leaderTxt){
+  var names=String(leaderTxt||'').split(/\s*[·,]\s*/).filter(Boolean); if(!names.length) return false;
+  var past=curDate<todayStr();
+  return names.some(function(n){
+    var act=WK_USERS.filter(function(u){return u.name===n;});
+    if(!act.length) return !!(WK_GONE&&WK_GONE.some(function(g){return g.name===n&&String(g.resign_date).slice(0,10)<=curDate;}));
+    if(past) return false;
+    return !act.some(function(u){ var m=/(\d+)\s*팀/.exec(u.team||''); return !m||new RegExp('(^|\\D)'+m[1]+'\\s*팀').test(teamTxt||''); });
+  });
+}
 function hdrTeams(){ var all=[1,2,3,4,5,6,7,8,9,10]; if(!me) return []; if(me.role==='master'||me.role==='admin') return all;
   var m=/(\d+)\s*팀/.exec(me.team||''); if(!m) return all; var n=parseInt(m[1],10); return HDR_PAIR[n]?[n,HDR_PAIR[n]].sort(function(a,b){return a-b;}):[n]; }
 function hdrOptions(){ var out=[]; hdrTeams().forEach(function(n){
@@ -1797,13 +1817,18 @@ function loadDailyHeader(){
       } else {
         var go=function(){
           var d=whDefHdr(curWarehouse);
-          if(lastH&&((lastH.team_am||'').trim()||(lastH.team_pm||'').trim())) d={am:lastH.team_am||d.am,amL:lastH.leader_am||d.amL,pm:lastH.team_pm||d.pm,pmL:lastH.leader_pm||d.pmL,nt:lastH.team_night||d.nt,ntL:lastH.leader_night||d.ntL};
+          if(lastH&&((lastH.team_am||'').trim()||(lastH.team_pm||'').trim())){
+            // 퇴사·팀 변경된 담당자는 이월하지 않음 → 저장된 팀(조)은 유지하고 그 조의 현재 조장으로 교체, 현재 조장을 못 찾으면 계정 기준 기본값
+            function pick(tt,ll,dt,dl){ if(!(tt||ll)) return [dt,dl]; if(!whLeaderStale(tt,ll)) return [tt||dt,ll||dl]; var f=whCurLeaders(tt); return f?[tt,f]:[dt,dl]; }
+            var pa=pick(lastH.team_am,lastH.leader_am,d.am,d.amL), pp=pick(lastH.team_pm,lastH.leader_pm,d.pm,d.pmL), pn=pick(lastH.team_night,lastH.leader_night,d.nt,d.ntL);
+            d={am:pa[0],amL:pa[1],pm:pp[0],pmL:pp[1],nt:pn[0],ntL:pn[1]};
+          }
           document.getElementById('teamAm').value=d.am; document.getElementById('leaderAm').value=d.amL;
           document.getElementById('teamPm').value=d.pm; document.getElementById('leaderPm').value=d.pmL;
           document.getElementById('teamNight').value=d.nt; document.getElementById('leaderNight').value=d.ntL;
           hdrFill(); try{ ledInfoSum(); }catch(e){}
         };
-        var lastH=null,ready=function(){ if(WK_USERS.length) go(); else wkLoadUsers().then(go); };
+        var lastH=null,ready=function(){ var p=[]; if(!WK_USERS.length) p.push(wkLoadUsers()); if(WK_GONE===null) p.push(wkLoadGone()); Promise.all(p).then(go); };
         sbFetch('/warehouse_daily?warehouse_id=eq.'+curWarehouse.id+'&ledger_date=lt.'+curDate+'&or=(team_am.neq.,team_pm.neq.)&order=ledger_date.desc&limit=1&select=*').then(function(r){return r.json();}).then(function(a){ if(Array.isArray(a)&&a[0]) lastH=a[0]; ready(); }).catch(ready);
       }
     }).catch(function(){});
@@ -3173,10 +3198,12 @@ async function recalcItemLedgerChain(warehouseId, itemId){
   rows.forEach(function(r, idx){
     var newPrev = idx===0 ? (r.prev_qty!=null ? r.prev_qty : 0) : runningPrev;
     var newRemain = newPrev + (r.in_qty||0) - (r.out_qty||0);
-    updates.push({id:r.id, prev_qty:newPrev, remain_qty:newRemain});
+    // 값이 실제로 달라진 줄만 수정한다(2026-11-13) — 전체 줄을 매번 다시 쓰면 요청이 수백 건씩 나가 서버가 느려졌음. 계산식은 그대로.
+    var chg = (r.prev_qty==null || r.remain_qty==null || Number(r.prev_qty)!==newPrev || Number(r.remain_qty)!==newRemain);
+    updates.push({id:r.id, prev_qty:newPrev, remain_qty:newRemain, chg:chg});
     runningPrev = newRemain;
   });
-  await Promise.all(updates.map(function(u){
+  await Promise.all(updates.filter(function(u){ return u.chg; }).map(function(u){
     return sbFetch('/warehouse_ledger?id=eq.'+u.id,{method:'PATCH',body:{prev_qty:u.prev_qty,remain_qty:u.remain_qty},headers:{'Prefer':'return=minimal'}});
   }));
   // warehouse_item의 current_qty도 최신 재고로 동기화
